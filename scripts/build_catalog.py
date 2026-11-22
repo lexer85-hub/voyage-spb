@@ -30,7 +30,7 @@ def replace_block(page, name, body):
 
 
 def add_analytics(page):
-    script = '    <script src="analytics.js?v=20261113-metrika" defer></script>'
+    script = '    <script src="analytics.js?v=20261122-catalog-calls" defer></script>'
     if script not in page:
         page = page.replace("  </head>", script + "\n  </head>")
     if 'id="analytics-banner"' not in page:

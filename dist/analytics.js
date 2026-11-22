@@ -125,6 +125,15 @@ function initAnalyticsConsent(counterId = VOYAGE_METRIKA_ID) {
     });
   });
 
+  window.addEventListener("click", (event) => {
+    if (!allowed || !initialized || !document.documentElement.classList.contains("catalog-root")) return;
+    const phone = event.target.closest('a[href^="tel:"]');
+    if (!phone) return;
+    window.ym(counterId, "reachGoal", "catalog_phone_click", {
+      "Страница каталога": location.pathname,
+    });
+  });
+
   // Смена выбора в другой вкладке останавливает счётчик и здесь.
   window.addEventListener("storage", (event) => {
     if (event.key !== storageKey && event.key !== null) return;

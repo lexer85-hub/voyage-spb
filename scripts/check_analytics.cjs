@@ -8,7 +8,7 @@ const key = "voyage-spb-analytics-consent-v1";
 const saved = (choice, id = 12345, expiry = Date.now() + 60000) =>
   JSON.stringify({ choice, counterId: id, expiresAt: expiry });
 
-function page({ value = null, id = 12345, storageBlocked = false } = {}) {
+function page({ value = null, id = 12345, storageBlocked = false, catalog = true } = {}) {
   const elements = new Map();
   const scripts = [];
   const calls = [];
@@ -42,6 +42,7 @@ function page({ value = null, id = 12345, storageBlocked = false } = {}) {
     querySelector: (name) => elements.get(name) || null,
     querySelectorAll: () => [settings],
     createElement: () => element(`script-${scripts.length}`),
+    documentElement: { classList: { contains: () => catalog } },
     body: { classList: { add() {}, remove() {} } },
     head: { append: (script) => scripts.push(script) },
   };
@@ -64,6 +65,7 @@ function page({ value = null, id = 12345, storageBlocked = false } = {}) {
   const context = vm.createContext({
     window,
     localStorage,
+    location: { pathname: "/catalog/brake-pads-discs.html" },
     document: {
       querySelector: () => null,
       querySelectorAll: () => [],
@@ -80,6 +82,9 @@ function page({ value = null, id = 12345, storageBlocked = false } = {}) {
     settings,
     scripts,
     calls,
+    clickPhone(phone = true) {
+      events.click({ target: { closest: () => phone ? {} : null } });
+    },
     stored: () => stored,
     focused: () => focused,
     load() {
@@ -153,3 +158,26 @@ assert.equal(p.scripts.length, 2, "После ошибки загрузки до
 console.log(
   "OK: согласие, отказ, сохранение, отзыв, гонка загрузки, смена вкладки, срок и ошибки хранилища/сети.",
 );
+
+p = page();
+p.clickPhone();
+assert.equal(p.calls.length, 0, "До согласия клики не передаются");
+p.accept.click();
+p.clickPhone();
+assert.equal(p.calls.length, 0, "До инициализации клики не передаются");
+p.load();
+p.clickPhone(false);
+assert.equal(p.calls.length, 1, "Обычные клики не создают звонок");
+p.clickPhone();
+assert.equal(p.calls.at(-1)[1], "reachGoal");
+assert.equal(p.calls.at(-1)[2], "catalog_phone_click");
+assert.equal(p.calls.at(-1)[3]["Страница каталога"], "/catalog/brake-pads-discs.html");
+p.reject.click();
+const afterReject = p.calls.length;
+p.clickPhone();
+assert.equal(p.calls.length, afterReject, "После отзыва согласия клики не передаются");
+p = page({ value: saved("accepted"), catalog: false });
+p.load();
+p.clickPhone();
+assert.equal(p.calls.length, 1, "Главная не попадает в отчёт каталога");
+console.log("OK: телефонная цель с адресом страницы, согласие и фильтр каталога");

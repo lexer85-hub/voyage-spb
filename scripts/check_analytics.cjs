@@ -42,7 +42,7 @@ function page({ value = null, id = 12345, storageBlocked = false, catalog = true
     querySelector: (name) => elements.get(name) || null,
     querySelectorAll: () => [settings],
     createElement: () => element(`script-${scripts.length}`),
-    documentElement: { classList: { contains: () => catalog } },
+    documentElement: { dataset: { catalogGroup: "Тормозные колодки и диски" }, classList: { contains: () => catalog } },
     body: { classList: { add() {}, remove() {} } },
     head: { append: (script) => scripts.push(script) },
   };
@@ -171,7 +171,7 @@ assert.equal(p.calls.length, 1, "Обычные клики не создают �
 p.clickPhone();
 assert.equal(p.calls.at(-1)[1], "reachGoal");
 assert.equal(p.calls.at(-1)[2], "catalog_phone_click");
-assert.equal(p.calls.at(-1)[3]["Страница каталога"], "/catalog/brake-pads-discs.html");
+assert.equal(p.calls.at(-1)[3]["Страница каталога"]["/catalog/brake-pads-discs.html"], "Тормозные колодки и диски");
 p.reject.click();
 const afterReject = p.calls.length;
 p.clickPhone();

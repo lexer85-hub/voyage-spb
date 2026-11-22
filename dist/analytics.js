@@ -130,7 +130,9 @@ function initAnalyticsConsent(counterId = VOYAGE_METRIKA_ID) {
     const phone = event.target.closest('a[href^="tel:"]');
     if (!phone) return;
     window.ym(counterId, "reachGoal", "catalog_phone_click", {
-      "Страница каталога": location.pathname,
+      "Страница каталога": {
+        [location.pathname]: document.documentElement.dataset.catalogGroup,
+      },
     });
   });
 

@@ -37,6 +37,7 @@
         ]
       }
     </script>
+    <script src="analytics.js?v=20261113-metrika" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -128,6 +129,33 @@
         <a href="index.html#contacts">Маршала Говорова, 10 · круглосуточно</a>
         <a href="tel:+78127472670">Позвонить в магазин</a>
       </div>
+      <div class="container footer-privacy">
+        <a href="privacy.html">Конфиденциальность</a>
+        <button class="analytics-settings" type="button" hidden>Настройки аналитики</button>
+      </div>
     </footer>
+    <section
+      class="analytics-banner"
+      id="analytics-banner"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="analytics-title"
+      aria-describedby="analytics-description"
+      hidden
+    >
+      <div class="analytics-banner-copy">
+        <h2 id="analytics-title">Аналитика сайта</h2>
+        <p id="analytics-description">
+          Разрешить Яндекс Метрику, чтобы помочь нам улучшить сайт? Можно продолжить без аналитики.
+          <a href="privacy.html">Подробнее</a>
+        </p>
+      </div>
+      <div class="analytics-banner-actions">
+        <button class="button analytics-reject" type="button" id="analytics-reject">
+          Без аналитики
+        </button>
+        <button class="button button-primary" type="button" id="analytics-accept">Разрешить</button>
+      </div>
+    </section>
   </body>
 </html>

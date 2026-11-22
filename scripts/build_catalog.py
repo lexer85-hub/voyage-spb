@@ -29,6 +29,21 @@ def replace_block(page, name, body):
     return f"{before}{start}\n{body}\n    {end}{after}"
 
 
+def add_analytics(page):
+    script = '    <script src="analytics.js?v=20261113-metrika" defer></script>'
+    if script not in page:
+        page = page.replace("  </head>", script + "\n  </head>")
+    if 'id="analytics-banner"' not in page:
+        page = page.replace("  </body>", (DATA / "analytics.html").read_text() + "  </body>")
+    if 'class="analytics-settings"' not in page:
+        page = page.replace("    </footer>", '''      <div class="container footer-privacy">
+        <a href="privacy.html">Конфиденциальность</a>
+        <button class="analytics-settings" type="button" hidden>Настройки аналитики</button>
+      </div>
+    </footer>''')
+    return page
+
+
 def render_sections():
     sections = []
     for key, section in SECTIONS.items():
@@ -80,6 +95,7 @@ def render_group(slug, group, section, layout):
         parent_link=parent_link, schema=json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c"),
         links_title="Группы в этом разделе" if children else "Смежные группы",
         related_links=related_list(children or group["related"]), toolbar=layout["toolbar"].replace('action="catalog.html"', 'action="../catalog.html"'),
+        analytics=(DATA / "analytics.html").read_text().replace('href="privacy.html"', 'href="../privacy.html"'),
         header=layout["header"], footer=layout["footer"], phone=layout["phone"], messenger=layout["messenger"],
     )
 
@@ -94,7 +110,7 @@ def build():
         if any(other not in GROUPS or other == slug for other in group["related"]):
             raise ValueError(f"Проверьте связи группы {slug}")
     index = SITE / "catalog.html"
-    html = replace_block(index.read_text(), "catalog-groups", render_sections())
+    html = replace_block(add_analytics(index.read_text()), "catalog-groups", render_sections())
     options = ['            <option value="">Все категории</option>'] + [
         f'            <option value="{key}">{escape(section["title"])}</option>'
         for key, section in SECTIONS.items()
@@ -112,7 +128,7 @@ def build():
     contact = (SITE / BATTERY).read_text()
     layout = dict(template=Template((DATA / "group.html").read_text()), toolbar=toolbar,
                   header=header.replace('href="./"', 'href="../"').replace('src="assets/', 'src="../assets/'),
-                  footer=footer.replace('href="index.html', 'href="../index.html'),
+                  footer=footer.replace('href="index.html', 'href="../index.html').replace('href="privacy.html"', 'href="../privacy.html"'),
                   phone=re.search(r'href="(tel:[^"]+)"', header)[1],
                   messenger=re.search(r'href="(https://max.ru/[^"]+)"', contact)[1])
     (SITE / "catalog").mkdir(exist_ok=True)
@@ -122,7 +138,7 @@ def build():
                 (SITE / group_path(slug)).write_text(render_group(slug, group, section, layout))
     for path in [BATTERY, KIT]:
         page = SITE / path
-        page.write_text(replace_block(page.read_text(), "group-toolbar", toolbar))
+        page.write_text(replace_block(add_analytics(page.read_text()), "group-toolbar", toolbar))
     sitemap = SITE / "sitemap.xml"
     sitemap.write_text(replace_block(sitemap.read_text(), "groups",
         "\n".join(f"  <url><loc>{BASE}{group_path(slug)}</loc></url>"

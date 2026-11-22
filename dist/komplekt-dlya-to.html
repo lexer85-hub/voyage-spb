@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="catalog-root">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,7 +8,9 @@
     <link rel="canonical" href="https://xn----btbbq3bin3i.xn--p1ai/komplekt-dlya-to.html" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=single-cyan" />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="catalog.css?v=category-pages" />
+    <link rel="stylesheet" href="catalog.css?v=sticky-search" />
+    <link rel="stylesheet" href="group.css?v=1" />
+    <script src="group.js?v=1" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -46,10 +48,43 @@
         <a href="tel:+78127472670">+7 (812) 747-26-70</a>
       </div>
     </header>
-    <main class="container catalog-page" id="main">
+    <!-- group-toolbar:start -->
+    <div class="catalog-tools">
+      <form class="container catalog-filters" action="catalog.html" method="get" role="search" aria-label="Поиск по каталогу">
+        <label class="catalog-query">
+          <span class="catalog-field-label">Поиск по каталогу</span>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>
+          <input id="catalog-search" name="q" type="search" enterkeyhint="search" placeholder="Название детали или группы" />
+        </label>
+        <label class="catalog-select">
+          <span class="catalog-field-label">Категория</span>
+          <select id="catalog-category" name="category">
+    <!-- category-options:start -->
+            <option value="">Все категории</option>
+            <option value="engine">Двигатель и компоненты</option>
+            <option value="maintenance">Расходные материалы</option>
+            <option value="electrical">Электрооборудование</option>
+            <option value="brakes">Тормозная система</option>
+            <option value="chassis">Ходовая часть</option>
+            <option value="gearbox">Трансмиссия</option>
+            <option value="cooling">Система охлаждения</option>
+            <option value="climate">Система отопления и кондиционирования</option>
+            <option value="exhaust">Система выпуска</option>
+            <option value="bodywork">Кузовные элементы</option>
+            <option value="equipment">Аксессуары и оборудование</option>
+            <option value="car-care">Автохимия</option>
+            <option value="assortment-overview">Автозапчасти</option>
+    <!-- category-options:end -->
+          </select>
+        </label>
+        <button class="group-submit" type="submit">Найти</button>
+      </form>
+    </div>
+    <!-- group-toolbar:end -->
+    <main class="container catalog-page group-page" id="main">
       <nav class="catalog-breadcrumbs" aria-label="Путь к странице">
         <a href="index.html">Главная</a>
-        <a href="catalog.html">Каталог</a>
+        <a data-catalog-return href="catalog.html#maintenance-kit-link">Каталог</a>
         <span aria-current="page">Комплект для ТО</span>
       </nav>
       <div class="catalog-detail">
@@ -73,35 +108,35 @@
           <article class="catalog-card">
             <img src="assets/catalog/oils-coolant-brake-fluid.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
-              <h3><a href="catalog.html#oils-coolant-brake-fluid">Моторное масло</a></h3>
+              <h3><a href="catalog/oils-coolant-brake-fluid.html">Моторное масло</a></h3>
               <p>Подбираем вязкость, допуск и объём по двигателю.</p>
             </div>
           </article>
           <article class="catalog-card">
             <img src="assets/catalog/oil-and-air-filters.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
-              <h3><a href="catalog.html#oil-and-air-filters">Масляный фильтр</a></h3>
+              <h3><a href="catalog/oil-and-air-filters.html">Масляный фильтр</a></h3>
               <p>Подбираем по двигателю, VIN или номеру детали.</p>
             </div>
           </article>
           <article class="catalog-card">
             <img src="assets/catalog/air-ducts-cabin-filters.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
-              <h3><a href="catalog.html#air-ducts-cabin-filters">Салонный фильтр</a></h3>
+              <h3><a href="catalog/air-ducts-cabin-filters.html">Салонный фильтр</a></h3>
               <p>Подбираем по модели и комплектации, если фильтр предусмотрен.</p>
             </div>
           </article>
           <article class="catalog-card">
             <img src="assets/catalog/brake-pads-discs.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
-              <h3><a href="catalog.html#brake-pads-discs">Тормозные колодки</a></h3>
+              <h3><a href="catalog/brake-pads-discs.html">Тормозные колодки</a></h3>
               <p>По необходимости подберём передние или задние колодки.</p>
             </div>
           </article>
           <article class="catalog-card">
             <img src="assets/catalog/antifreeze-and-coolant.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
-              <h3><a href="catalog.html#antifreeze-and-coolant">Антифриз</a></h3>
+              <h3><a href="catalog/antifreeze-and-coolant.html">Антифриз</a></h3>
               <p>По необходимости подберём охлаждающую жидкость по допуску и нужному объёму.</p>
             </div>
           </article>

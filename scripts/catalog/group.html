@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru" class="catalog-root">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>$name в Санкт-Петербурге — Вояж-СПб</title>
+    <meta name="description" content="$meta" />
+    <link rel="canonical" href="$canonical" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=single-cyan" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../catalog.css?v=sticky-search" />
+    <link rel="stylesheet" href="../group.css?v=1" />
+    <script src="../group.js?v=1" defer></script>
+    <script type="application/ld+json">$schema</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+$header
+$toolbar
+    <main class="container catalog-page group-page" id="main">
+      <nav class="catalog-breadcrumbs" aria-label="Путь к странице">
+        <a href="../index.html">Главная</a>
+        <a data-catalog-return href="../catalog.html#$slug">Каталог</a>
+$parent_link        <span aria-current="page">$name</span>
+      </nav>
+      <div class="catalog-detail">
+        <div class="catalog-intro">
+          <h1>$name</h1>
+          <p>$description</p>
+          <section class="group-selection" aria-labelledby="selection-title">
+            <h2 id="selection-title">Что уточнить при подборе</h2>
+            <p>$selection</p>
+          </section>
+          <div class="catalog-detail-actions">
+            <a class="button button-dark" href="$phone">Уточнить цену и наличие</a>
+            <a href="$messenger">Написать в MAX</a>
+          </div>
+          <p class="group-location"><a href="../index.html#contacts">Маршала Говорова, 10</a> · Санкт-Петербург · круглосуточно</p>
+        </div>
+        <figure class="catalog-detail-photo">
+          <img src="../assets/catalog/$slug.jpg" width="512" height="512" alt="$name" />
+          <figcaption>Иллюстрация ассортимента</figcaption>
+        </figure>
+      </div>
+      <section class="catalog-section" aria-labelledby="group-links-title">
+        <h2 id="group-links-title">$links_title</h2>
+        <ul class="group-links">
+$related_links
+        </ul>
+      </section>
+    </main>
+$footer
+  </body>
+</html>

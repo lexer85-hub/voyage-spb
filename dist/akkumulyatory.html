@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="catalog-root">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,7 +8,9 @@
     <link rel="canonical" href="https://xn----btbbq3bin3i.xn--p1ai/akkumulyatory.html" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=single-cyan" />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="catalog.css?v=category-pages" />
+    <link rel="stylesheet" href="catalog.css?v=sticky-search" />
+    <link rel="stylesheet" href="group.css?v=1" />
+    <script src="group.js?v=1" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -46,10 +48,43 @@
         <a href="tel:+78127472670">+7 (812) 747-26-70</a>
       </div>
     </header>
-    <main class="container catalog-page" id="main">
+    <!-- group-toolbar:start -->
+    <div class="catalog-tools">
+      <form class="container catalog-filters" action="catalog.html" method="get" role="search" aria-label="Поиск по каталогу">
+        <label class="catalog-query">
+          <span class="catalog-field-label">Поиск по каталогу</span>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>
+          <input id="catalog-search" name="q" type="search" enterkeyhint="search" placeholder="Название детали или группы" />
+        </label>
+        <label class="catalog-select">
+          <span class="catalog-field-label">Категория</span>
+          <select id="catalog-category" name="category">
+    <!-- category-options:start -->
+            <option value="">Все категории</option>
+            <option value="engine">Двигатель и компоненты</option>
+            <option value="maintenance">Расходные материалы</option>
+            <option value="electrical">Электрооборудование</option>
+            <option value="brakes">Тормозная система</option>
+            <option value="chassis">Ходовая часть</option>
+            <option value="gearbox">Трансмиссия</option>
+            <option value="cooling">Система охлаждения</option>
+            <option value="climate">Система отопления и кондиционирования</option>
+            <option value="exhaust">Система выпуска</option>
+            <option value="bodywork">Кузовные элементы</option>
+            <option value="equipment">Аксессуары и оборудование</option>
+            <option value="car-care">Автохимия</option>
+            <option value="assortment-overview">Автозапчасти</option>
+    <!-- category-options:end -->
+          </select>
+        </label>
+        <button class="group-submit" type="submit">Найти</button>
+      </form>
+    </div>
+    <!-- group-toolbar:end -->
+    <main class="container catalog-page group-page" id="main">
       <nav class="catalog-breadcrumbs" aria-label="Путь к странице">
         <a href="index.html">Главная</a>
-        <a href="catalog.html">Каталог</a>
+        <a data-catalog-return href="catalog.html#accumulators">Каталог</a>
         <span aria-current="page">Аккумуляторы</span>
       </nav>
       <div class="catalog-detail">
@@ -78,6 +113,14 @@
       <section class="catalog-section" aria-labelledby="battery-contact">
         <h2 id="battery-contact">Что сообщить при звонке</h2>
         <p>Подготовьте модель, год выпуска и двигатель. Если сохранился старый аккумулятор, сообщите его маркировку или пришлите фото этикетки и клемм в MAX. По этим данным проверим варианты и назовём цену.</p>
+      </section>
+      <section class="catalog-section" aria-labelledby="battery-related">
+        <h2 id="battery-related">Смежные группы</h2>
+        <ul class="group-links">
+          <li><a href="catalog/battery-chargers.html"><img src="assets/catalog/battery-chargers.jpg" width="56" height="56" loading="lazy" alt="" />Зарядные устройства и инверторы</a></li>
+          <li><a href="catalog/alternators-and-starters.html"><img src="assets/catalog/alternators-and-starters.jpg" width="56" height="56" loading="lazy" alt="" />Генераторы и стартеры</a></li>
+          <li><a href="catalog/electrical-system.html"><img src="assets/catalog/electrical-system.jpg" width="56" height="56" loading="lazy" alt="" />Электрооборудование</a></li>
+        </ul>
       </section>
     </main>
     <footer class="catalog-footer">

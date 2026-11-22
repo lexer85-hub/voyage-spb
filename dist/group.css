@@ -1,0 +1,77 @@
+.group-page .catalog-breadcrumbs {
+  gap: 5px 12px;
+  font-size: .875rem;
+}
+
+.group-page h1,
+.group-links a {
+  overflow-wrap: anywhere;
+}
+
+.group-selection {
+  margin-top: 24px;
+  padding-left: 16px;
+  border-left: 3px solid var(--accent);
+}
+
+.group-selection h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.group-selection p {
+  margin-top: 4px;
+}
+
+.group-page .group-location {
+  font-size: .875rem;
+}
+
+.group-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.group-links a {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.group-links a:hover {
+  border-color: var(--purple);
+  text-decoration: underline;
+}
+
+.group-links img {
+  flex: none;
+  object-fit: contain;
+}
+
+.group-submit {
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  padding-inline: 16px;
+  background: var(--dark);
+  color: white;
+  font-weight: 700;
+}
+
+@media (max-width: 690px) {
+  .group-page .catalog-intro h1 {
+    font-size: clamp(27px, 8vw, 40px);
+  }
+}

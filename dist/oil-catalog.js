@@ -3,7 +3,9 @@
   const controls = catalog.querySelector('[data-oil-controls]');
   const query = controls.querySelector('[data-oil-query]');
   const volumeField = controls.querySelector('[data-oil-volumes]');
-  const categoryButtons = [...controls.querySelectorAll('[data-oil-category]')];
+  const volumeMenu = controls.querySelector('[data-oil-volume-menu]');
+  const volumeValue = controls.querySelector('#oil-volume-value');
+  const category = controls.querySelector('[data-oil-category]');
   const status = controls.querySelector('[data-oil-status]');
   const reset = controls.querySelector('[data-oil-reset]');
   const empty = catalog.querySelector('[data-oil-empty]');
@@ -44,7 +46,6 @@
     return check;
   });
 
-  let category = '';
   let sortKey = 'name';
   let direction = 1;
 
@@ -77,19 +78,20 @@
     const chosenVolumes = new Set(volumeInputs.filter((input) => input.checked).map((input) => input.value));
     let total = 0;
     for (const item of items) {
-      const match = (!category || item.category === category) &&
+      const match = (!category.value || item.category === category.value) &&
         (!chosenVolumes.size || chosenVolumes.has(item.volume)) &&
         terms.every((term) => item.search.includes(term));
       item.row.hidden = !match;
       total += Number(match);
     }
-    for (const button of categoryButtons) {
-      button.setAttribute('aria-pressed', String(button.dataset.oilCategory === category));
-    }
+    const checkedLabels = [...chosenVolumes].map((volume) => `${decimal.format(Number(volume))} л`);
+    volumeValue.textContent = checkedLabels.length > 2
+      ? `Выбрано ${checkedLabels.length}`
+      : checkedLabels.join(', ') || 'Любой';
     status.textContent = `${total} ${textForms[plural.select(total)]}`;
     empty.hidden = total !== 0;
     table.hidden = total === 0;
-    reset.hidden = !query.value && !chosenVolumes.size && !category;
+    reset.hidden = !query.value && !chosenVolumes.size && !category.value;
   }
 
   function clearFilters() {
@@ -99,19 +101,13 @@
 
   function selectAnchor() {
     const anchor = location.hash.slice(1);
-    if (!categoryButtons.some((button) => button.dataset.oilCategory === anchor && anchor)) return;
-    category = anchor;
+    if (!anchor || ![...category.options].some((option) => option.value === anchor)) return;
+    category.value = anchor;
     clearFilters();
     render();
     requestAnimationFrame(() => catalog.scrollIntoView());
   }
 
-  for (const button of categoryButtons) {
-    button.addEventListener('click', () => {
-      category = button.dataset.oilCategory;
-      render();
-    });
-  }
   for (const button of sortButtons) {
     button.hidden = false;
     button.addEventListener('click', () => {
@@ -124,9 +120,19 @@
   for (const label of table.querySelectorAll('[data-oil-static-label]')) label.hidden = true;
 
   query.addEventListener('input', render);
+  category.addEventListener('change', render);
   volumeField.addEventListener('change', render);
+  document.addEventListener('click', (event) => {
+    if (volumeMenu.open && !volumeMenu.contains(event.target)) volumeMenu.open = false;
+  });
+  volumeMenu.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !volumeMenu.open) return;
+    event.preventDefault();
+    volumeMenu.open = false;
+    volumeMenu.querySelector('summary').focus();
+  });
   reset.addEventListener('click', () => {
-    category = '';
+    category.value = '';
     clearFilters();
     render();
     query.focus();

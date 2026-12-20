@@ -10,8 +10,8 @@
     <link rel="stylesheet" href="../styles.css" />
     <link rel="stylesheet" href="../catalog.css?v=unified-fields" />
     <link rel="stylesheet" href="../group.css?v=1" />
-    <link rel="stylesheet" href="../oil-catalog.css?v=1" />
-    <script src="../oil-catalog.js?v=1" defer></script>
+    <link rel="stylesheet" href="../oil-catalog.css?v=2" />
+    <script src="../oil-catalog.js?v=2" defer></script>
     <script src="../group.js?v=1" defer></script>
     <script src="../analytics.js?v=20261122-catalog-group-names" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://xn----btbbq3bin3i.xn--p1ai/"}, {"@type": "ListItem", "position": 2, "name": "Каталог", "item": "https://xn----btbbq3bin3i.xn--p1ai/catalog.html"}, {"@type": "ListItem", "position": 3, "name": "Расходные материалы", "item": "https://xn----btbbq3bin3i.xn--p1ai/catalog/consumables.html"}, {"@type": "ListItem", "position": 4, "name": "Масла, антифризы, тормозные жидкости", "item": "https://xn----btbbq3bin3i.xn--p1ai/catalog/oils-coolant-brake-fluid.html"}]}</script>
@@ -87,30 +87,41 @@
       <section class="catalog-section oil-catalog" id="oil-prices" aria-labelledby="oil-prices-title">
         <h2 id="oil-prices-title">Масла и цены</h2>
         <p class="oil-price-note">Цены за упаковку на 20.12.2026. Перед покупкой уточните цену в магазине.</p>
-        <div class="oil-controls" data-oil-controls hidden>
-          <div class="oil-categories" role="group" aria-label="Тип масла">
-            <button type="button" data-oil-category="" aria-pressed="true">Все масла</button>
-            <button type="button" data-oil-category="oil-motor" aria-pressed="false">Моторные</button>
-            <button type="button" data-oil-category="oil-gear" aria-pressed="false">Трансмиссионные</button>
-            <button type="button" data-oil-category="oil-atf" aria-pressed="false">ATF</button>
+        <div class="oil-table-wrap">
+          <div class="oil-controls" data-oil-controls hidden>
+            <div class="oil-fields">
+              <label class="oil-search">
+                <span>Поиск по маслам</span>
+                <input type="search" data-oil-query placeholder="Например, Лукойл 5W-40" />
+              </label>
+              <label>
+                <span>Тип масла</span>
+                <span class="oil-type-select">
+                  <select data-oil-category>
+                    <option value="">Все типы</option>
+                    <option value="oil-motor">Моторные</option>
+                    <option value="oil-gear">Трансмиссионные</option>
+                    <option value="oil-atf">ATF</option>
+                  </select>
+                </span>
+              </label>
+              <div>
+                <span id="oil-volume-label">Объём</span>
+                <details class="oil-volume-menu" data-oil-volume-menu>
+                  <summary aria-labelledby="oil-volume-label oil-volume-value">
+                    <span id="oil-volume-value">Любой</span>
+                  </summary>
+                  <fieldset class="oil-volumes" data-oil-volumes aria-labelledby="oil-volume-label"></fieldset>
+                </details>
+              </div>
+            </div>
+            <div class="oil-results">
+              <p data-oil-status role="status" aria-atomic="true"></p>
+              <button type="button" data-oil-reset hidden>Сбросить фильтры</button>
+            </div>
           </div>
-          <div class="oil-fields">
-            <label class="oil-search">
-              <span>Поиск по маслам</span>
-              <input type="search" data-oil-query placeholder="Например, Лукойл 5W-40" />
-            </label>
-            <fieldset class="oil-volumes" data-oil-volumes>
-              <legend>Объём упаковки</legend>
-            </fieldset>
-          </div>
-          <div class="oil-results">
-            <p data-oil-status role="status" aria-atomic="true"></p>
-            <button type="button" data-oil-reset hidden>Сбросить фильтры</button>
-          </div>
-        </div>
-        <p class="oil-empty" data-oil-empty hidden>Подходящих масел нет. Выберите другой тип масла, объём или измените запрос.</p>
-        <div class="oil-table-wrap" data-oil-table>
-          <table class="oil-table" aria-labelledby="oil-prices-title">
+          <p class="oil-empty" data-oil-empty hidden>Подходящих масел нет. Выберите другой тип масла, объём или измените запрос.</p>
+          <table class="oil-table" data-oil-table aria-labelledby="oil-prices-title">
             <thead>
               <tr>
                 <th scope="col">

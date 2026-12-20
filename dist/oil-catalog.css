@@ -9,92 +9,105 @@
 }
 
 .oil-controls {
-  margin-bottom: 18px;
-  padding: clamp(14px, 3vw, 24px);
-  border: 1px solid #ded5e5;
-  border-radius: 16px;
-  background: #eee8f2;
-}
-
-.oil-categories,
-.oil-volumes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.oil-categories button,
-.oil-volumes label {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid #d6cbdf;
-  border-radius: 999px;
-  background: #fff;
-  color: var(--dark);
-  font: inherit;
-  font-size: .875rem;
-  font-weight: 800;
-}
-
-.oil-categories button[aria-pressed="true"],
-.oil-volumes label:has(input:checked) {
-  border-color: var(--dark);
-  background: var(--dark);
-  color: white;
+  padding: 12px clamp(10px, 2vw, 16px) 6px;
+  border-bottom: 1px solid var(--line);
 }
 
 .oil-fields {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
-  align-items: start;
-  gap: 12px 20px;
-  margin-top: 16px;
+  grid-template-columns: minmax(0, 2fr) minmax(145px, 1fr) minmax(128px, .75fr);
+  gap: 10px;
 }
 
-.oil-search {
+.oil-fields > * {
   display: grid;
   gap: 5px;
   min-width: 0;
-}
-
-.oil-search > span,
-.oil-volumes legend {
-  margin-bottom: 5px;
-  padding: 0;
   font-size: .8125rem;
   font-weight: 800;
 }
 
-.oil-search > span {
-  margin-bottom: 0;
-}
-
-.oil-search input {
+.oil-fields :is(input[type="search"], select, summary) {
+  display: block;
   width: 100%;
   min-width: 0;
-  min-height: 46px;
-  padding: 9px 12px;
+  height: 44px;
+  box-sizing: border-box;
+  padding-inline: 11px;
   border: 1px solid #b6a8c1;
   border-radius: 9px;
   background: white;
   color: var(--ink);
-  font: inherit;
-  font-size: 1rem;
+  font: 400 1rem Manrope, Arial, sans-serif;
+}
+
+.oil-type-select,
+.oil-volume-menu,
+.oil-volume-menu summary {
+  position: relative;
+}
+
+.oil-type-select select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-inline-end: 30px;
+  text-overflow: ellipsis;
+}
+
+.oil-type-select::after,
+.oil-volume-menu summary::after {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 13px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--muted);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+  content: "";
+}
+
+.oil-volume-menu summary {
+  display: flex;
+  align-items: center;
+  padding-inline-end: 30px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.oil-volume-menu summary::-webkit-details-marker {
+  display: none;
 }
 
 .oil-volumes {
-  min-width: 0;
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 4px);
+  inset-inline: 0;
+  min-width: 110px;
   margin: 0;
-  padding: 0;
-  border: 0;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  box-shadow: 0 6px 16px #35244320;
 }
 
 .oil-volumes label {
-  gap: 6px;
-  padding-inline: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: .875rem;
+  font-weight: 600;
   cursor: pointer;
+}
+
+.oil-volumes label:hover {
+  background: var(--paper);
 }
 
 .oil-volumes input {
@@ -104,8 +117,7 @@
   accent-color: var(--purple);
 }
 
-.oil-search input:focus-visible,
-.oil-volumes label:focus-within,
+.oil-fields :is(input, select, summary):focus-visible,
 .oil-table button:focus-visible {
   outline: 2px solid #087780;
   outline-offset: 2px;
@@ -116,8 +128,8 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 4px 16px;
-  min-height: 34px;
-  margin-top: 8px;
+  min-height: 28px;
+  margin-top: 4px;
   color: var(--muted);
   font-size: .875rem;
 }
@@ -127,7 +139,7 @@
 }
 
 .oil-results button {
-  min-height: 44px;
+  min-height: 28px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -168,6 +180,10 @@
 
 .oil-table thead th:last-child {
   border-radius: 0 11px 0 0;
+}
+
+.oil-controls:not([hidden]) ~ .oil-table thead th {
+  border-radius: 0;
 }
 
 .oil-table thead button {
@@ -225,20 +241,20 @@
 }
 
 .oil-empty {
+  margin: 0;
   padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: white;
   color: var(--muted);
 }
 
-@media (max-width: 720px) {
-  .oil-fields {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 @media (max-width: 620px) {
+  .oil-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .oil-search {
+    grid-column: 1 / -1;
+  }
+
   .oil-catalog,
   .oil-table tr[id] {
     scroll-margin-top: 44px;

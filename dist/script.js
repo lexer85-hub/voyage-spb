@@ -99,3 +99,41 @@ initAdvantages();
 document.querySelectorAll("[data-year]").forEach((element) => {
   element.textContent = String(new Date().getFullYear());
 });
+
+;(() => {
+  function protectMap(container, map) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'map-activate';
+    const hint = document.createElement('span');
+    hint.textContent = 'Нажмите для управления картой';
+    button.append(hint);
+    button.setAttribute('aria-label', hint.textContent + ' — ' + (map.title || map.dataset.place));
+    container.classList.add('map-gate');
+    container.append(button);
+    map.inert = true;
+    button.addEventListener('click', () => {
+      button.hidden = true;
+      map.inert = false;
+      map.focus({preventScroll: true});
+    });
+    function lockOutside(event) {
+      if (button.hidden && !container.contains(event.target)) {
+        map.inert = true;
+        button.hidden = false;
+      }
+    }
+    document.addEventListener('pointerdown', lockOutside);
+    document.addEventListener('focusin', lockOutside);
+  }
+
+  const nearby = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      nearby.unobserve(target);
+      target.src = target.dataset.mapSrc;
+      protectMap(target.parentElement, target);
+    }
+  }, {rootMargin: '650px 0px'});
+  document.querySelectorAll('iframe[data-map-src]').forEach(frame => nearby.observe(frame));
+})();

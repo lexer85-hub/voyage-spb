@@ -13,6 +13,7 @@ DATA = ROOT / "scripts/catalog"
 BASE = "https://xn----btbbq3bin3i.xn--p1ai/"
 BATTERY = "akkumulyatory.html"
 KIT = "komplekt-dlya-to.html"
+OILS = "oils-coolant-brake-fluid"
 SECTIONS = json.loads((DATA / "groups.json").read_text())
 GROUPS = {slug: group for section in SECTIONS.values() for slug, group in section["groups"].items()}
 
@@ -91,9 +92,14 @@ def render_group(slug, group, section, layout):
     heading = escape(group.get("page_heading", group["name"]))
     detail_file = DATA / f"{slug}-details.html"
     details = detail_file.read_text().rstrip() + "\n" if detail_file.is_file() else ""
+    extra_head = intro_link = ""
+    if slug == OILS:
+        extra_head = ('    <link rel="stylesheet" href="../oil-catalog.css?v=1" />\n'
+                      '    <script src="../oil-catalog.js?v=1" defer></script>\n')
+        intro_link = '            <a href="#oil-prices">Масла и цены ↓</a>\n'
     return layout["template"].substitute(
         name=escape(group["name"]), description=escape(group["description"]),
-        heading=heading, details=details,
+        heading=heading, details=details, extra_head=extra_head, intro_link=intro_link,
         selection=escape(group["selection"]), slug=slug, canonical=BASE + path,
         meta=escape(group["description"] + " Уточните цену и наличие в «Вояж-СПб» на Маршала Говорова, 10."),
         parent_link=parent_link, schema=json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c"),

@@ -1,0 +1,268 @@
+.oil-catalog {
+  margin-top: clamp(32px, 5vw, 64px);
+}
+
+.oil-price-note {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.oil-controls {
+  margin-bottom: 18px;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid #ded5e5;
+  border-radius: 16px;
+  background: #eee8f2;
+}
+
+.oil-categories,
+.oil-volumes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.oil-categories button,
+.oil-volumes label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #d6cbdf;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--dark);
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 800;
+}
+
+.oil-categories button[aria-pressed="true"],
+.oil-volumes label:has(input:checked) {
+  border-color: var(--dark);
+  background: var(--dark);
+  color: white;
+}
+
+.oil-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  align-items: start;
+  gap: 12px 20px;
+  margin-top: 16px;
+}
+
+.oil-search {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.oil-search > span,
+.oil-volumes legend {
+  margin-bottom: 5px;
+  padding: 0;
+  font-size: .8125rem;
+  font-weight: 800;
+}
+
+.oil-search > span {
+  margin-bottom: 0;
+}
+
+.oil-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 9px 12px;
+  border: 1px solid #b6a8c1;
+  border-radius: 9px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.oil-volumes {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.oil-volumes label {
+  gap: 6px;
+  padding-inline: 10px 12px;
+  cursor: pointer;
+}
+
+.oil-volumes input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--purple);
+}
+
+.oil-search input:focus-visible,
+.oil-volumes label:focus-within,
+.oil-table button:focus-visible {
+  outline: 2px solid #087780;
+  outline-offset: 2px;
+}
+
+.oil-results {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  min-height: 34px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.oil-results p {
+  margin: 0;
+}
+
+.oil-results button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--purple);
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.oil-table-wrap {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+
+.oil-table {
+  width: 100%;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.oil-table th,
+.oil-table td {
+  padding: 12px 14px;
+  vertical-align: middle;
+}
+
+.oil-table thead th {
+  background: #eee8f2;
+  color: var(--dark);
+  font-size: .875rem;
+}
+
+.oil-table thead th:first-child {
+  border-radius: 11px 0 0;
+}
+
+.oil-table thead th:last-child {
+  border-radius: 0 11px 0 0;
+}
+
+.oil-table thead button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+}
+
+.oil-table thead button span {
+  color: var(--purple);
+  font-size: 1rem;
+}
+
+.oil-table tbody :is(th, td) {
+  border-top: 1px solid var(--line);
+  font-size: .9rem;
+}
+
+.oil-name {
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.oil-table .oil-type {
+  width: 11rem;
+  color: var(--muted);
+}
+
+.oil-type-small {
+  display: none;
+}
+
+.oil-table .oil-volume,
+.oil-table .oil-price {
+  width: 6.5rem;
+  white-space: nowrap;
+}
+
+.oil-table .oil-price {
+  width: 9rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.oil-price data {
+  color: var(--dark);
+  font-weight: 800;
+}
+
+.oil-empty {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  .oil-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .oil-catalog,
+  .oil-table tr[id] {
+    scroll-margin-top: 44px;
+  }
+
+  .oil-table th,
+  .oil-table td {
+    padding: 9px 8px;
+  }
+
+  .oil-table .oil-type {
+    display: none;
+  }
+
+  .oil-type-small {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 600;
+  }
+
+  .oil-table .oil-volume,
+  .oil-table .oil-price {
+    width: 1%;
+  }
+}

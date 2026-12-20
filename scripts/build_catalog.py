@@ -88,8 +88,12 @@ def render_group(slug, group, section, layout):
         for i, (name, url) in enumerate(crumbs, 1)
     ]}
     children = next((s["groups"] for s in SECTIONS.values() if s.get("overview") == slug), None)
+    heading = escape(group.get("page_heading", group["name"]))
+    detail_file = DATA / f"{slug}-details.html"
+    details = detail_file.read_text().rstrip() + "\n" if detail_file.is_file() else ""
     return layout["template"].substitute(
         name=escape(group["name"]), description=escape(group["description"]),
+        heading=heading, details=details,
         selection=escape(group["selection"]), slug=slug, canonical=BASE + path,
         meta=escape(group["description"] + " Уточните цену и наличие в «Вояж-СПб» на Маршала Говорова, 10."),
         parent_link=parent_link, schema=json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c"),

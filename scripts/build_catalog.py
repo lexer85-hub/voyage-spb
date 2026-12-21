@@ -94,7 +94,7 @@ def render_group(slug, group, section, layout):
     details = detail_file.read_text().rstrip() + "\n" if detail_file.is_file() else ""
     extra_head = intro_link = ""
     if slug == OILS:
-        extra_head = ('    <link rel="stylesheet" href="../oil-catalog.css?v=2" />\n'
+        extra_head = ('    <link rel="stylesheet" href="../oil-catalog.css?v=3" />\n'
                       '    <script src="../oil-catalog.js?v=2" defer></script>\n')
         intro_link = '            <a href="#oil-prices">Масла и цены ↓</a>\n'
     return layout["template"].substitute(

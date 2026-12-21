@@ -1,0 +1,67 @@
+{
+  "Rolf Energy 10W-40 SL / CF": {
+    "sae": "10W-40",
+    "specifications": ["API SL", "API CF", "ACEA A3/B4"],
+    "url": "https://rolfoil.ru/articles/obrazovatelnye-stati/item-kakoe-maslo-kupit-5w-30-ili-10w-40/"
+  },
+  "Rolf GT 5W-30 SN / CF": {
+    "sae": "5W-30",
+    "specifications": ["API SN", "API CF", "ACEA C3", "MB 229.31"],
+    "url": "https://rolfoil.ru/netcat_files/49/72/TDS_ROLF_GT_5W_30_SN_CF.pdf"
+  },
+  "Rolf GT 5W-40 SN / CF": {
+    "sae": "5W-40",
+    "specifications": ["API SN", "API CF", "ACEA A3/B4", "VW 502 00", "VW 505 00", "MB 229.5", "RN0700", "RN0710"],
+    "url": "https://rolfoil.ru/upload/iblock/f66/24j8ddt4qawfyslwoh6z9q3pgpss92up/Rolf-GT-5W_40-A3-B4-SN-CF-new.pdf"
+  },
+  "ГАЗпром Диз Прем 10W-40": {
+    "sae": "10W-40",
+    "specifications": ["API CI-4", "API SL", "ACEA E7", "Cummins CES 20078", "MB 228.3"],
+    "url": "https://autoprofi.az/productimg/124/59/TDS_GazpromneftDieselPremium10W40_rus.pdf"
+  },
+  "Лукойл Genesis Armortech 5W-40 SQ/CF синтетическое": {
+    "sae": "5W-40",
+    "specifications": ["API SQ", "API CF", "ACEA A3/B4", "VW 502 00", "VW 505 00", "MB 229.5", "RN0700", "RN0710"],
+    "url": "https://ru.lukoil-shop.com/upload/iblock/c56/n1cxfkzd8dyih1w1cht2f9gm2kcz3o8h.pdf"
+  },
+  "Лукойл Genesis Armortech 5W-40 SQ/CF. синтетическое": {
+    "sae": "5W-40",
+    "specifications": ["API SQ", "API CF", "ACEA A3/B4", "VW 502 00", "VW 505 00", "MB 229.5", "RN0700", "RN0710"],
+    "url": "https://ru.lukoil-shop.com/upload/iblock/c56/n1cxfkzd8dyih1w1cht2f9gm2kcz3o8h.pdf"
+  },
+  "Лукойл Авангард Экстра Дизель 10W-40 CH-4/CG-4/SJ полусинтетическое": {
+    "sae": "10W-40",
+    "specifications": ["API CH-4", "API CG-4", "API SJ"],
+    "url": "https://ru.lukoil-shop.com/upload/iblock/69b/g634cx0br63glype3v291m16ykrbvtmm.pdf"
+  },
+  "Лукойл Люкс 5W-30 SL/CF синтетическое": {
+    "sae": "5W-30",
+    "specifications": ["API SL", "API CF", "ACEA A5/B5", "Ford WSS-M2C913-C"],
+    "url": "https://llca.lukoil.com/ru/Production/ProductCard/lukoil-liuks-sinteticheskoe-5w-30"
+  },
+  "Лукойл Люкс 5W-40 SL/CF полусинтетическое": {
+    "sae": "5W-40",
+    "specifications": ["API SL", "API CF"],
+    "url": "https://llca.lukoil.com/ru/Production/ProductCard/lukoil-liuks-sae-5w-30-5w-40-10w-30-10w-40-api"
+  },
+  "Лукойл Люкс 5W-40 SN/CF синтетическое": {
+    "sae": "5W-40",
+    "specifications": ["API SN", "API CF", "ACEA A3/B4", "VW 502 00", "VW 505 00", "MB 229.5", "RN0700", "RN0710"],
+    "url": "https://llca.lukoil.com/ru/Production/ProductCard/lukoil-liuks-sinteticheskoe-5w-40"
+  },
+  "Лукойл Супер 5W-40 SG/CD полусинтетическое": {
+    "sae": "5W-40",
+    "specifications": ["API SG", "API CD"],
+    "url": "https://llca.lukoil.com/ru/Production/ProductCard/lukoil-super"
+  },
+  "Лукойл Супер 10W-40 SG/CD": {
+    "sae": "10W-40",
+    "specifications": ["API SG", "API CD"],
+    "url": "https://llca.lukoil.com/ru/Production/ProductCard/lukoil-super"
+  },
+  "Лукойл Супер 15W-40 SG/CD": {
+    "sae": "15W-40",
+    "specifications": ["API SG", "API CD"],
+    "url": "https://llca.lukoil.com/ru/Production/ProductCard/lukoil-super"
+  }
+}

@@ -1,5 +1,55 @@
       <section class="catalog-section oil-catalog" id="oil-prices" aria-labelledby="oil-prices-title">
-        <h2 id="oil-prices-title">Масла и цены</h2>
+        <section class="oil-fitment" id="oil-fitment" aria-labelledby="oil-fitment-title">
+          <h2 id="oil-fitment-title">Подбор масла по двигателю и допуску</h2>
+          <p>Выберите двигатель ГАЗели или укажите допуск из руководства вашего автомобиля. В таблице ниже появятся моторные масла с подходящими характеристиками по данным производителей.</p>
+          <div class="oil-fields oil-fitment-fields" data-oil-fitment hidden>
+            <label>
+              <span>Двигатель</span>
+              <span class="oil-type-select">
+                <select data-oil-engine>
+                  <option value="">Любой / другой двигатель</option>
+                  <optgroup label="ГАЗель NEXT">
+                    <option value="evotech" data-api="API SN" data-sae="0W-30 0W-40 5W-40 10W-40 15W-40" data-umz>Evotech A274</option>
+                    <option value="cummins-ci" data-api="API CI-4" data-sae="0W-30 0W-40 5W-40 10W-40 15W-40">Cummins 2.8 · s4129P / s4R148</option>
+                    <option value="cummins-cj" data-api="API CJ-4" data-sae="0W-30 0W-40 5W-40 10W-40 15W-40">Cummins 2.8 · s5129P / s5161P</option>
+                  </optgroup>
+                  <optgroup label="ГАЗель Бизнес">
+                    <option value="umz-4216" data-api="API SG" data-sae="0W-30 0W-40 5W-30 5W-40 10W-30 10W-40 15W-30 15W-40 20W-40 20W-50 30 40" data-umz>УМЗ-4216 · Евро-3</option>
+                    <option value="umz-42164" data-api="API SL" data-sae="0W-30 0W-40 5W-30 5W-40 10W-30 10W-40 15W-30 15W-40 20W-40 20W-50 30 40" data-umz>УМЗ-42164 · Евро-4</option>
+                  </optgroup>
+                </select>
+              </span>
+            </label>
+            <label>
+              <span>Допуск или стандарт</span>
+              <span class="oil-type-select">
+                <select data-oil-spec>
+                  <option value="">Любой</option>
+                </select>
+              </span>
+            </label>
+            <label>
+              <span>Вязкость SAE</span>
+              <span class="oil-type-select">
+                <select data-oil-sae>
+                  <option value="">Любая</option>
+                </select>
+              </span>
+            </label>
+          </div>
+          <p class="oil-fitment-note">Сверьте код двигателя, допуски и вязкость для ваших температур с руководством автомобиля.</p>
+          <details class="oil-fitment-guide">
+            <summary>Требования к маслу для ГАЗели</summary>
+            <ul>
+              <li><strong>ГАЗель NEXT, Evotech A274</strong> — API SN или более новый бензиновый класс.</li>
+              <li><strong>ГАЗель NEXT, Cummins ISF 2.8</strong> — минимум API CI-4 для s4129P и s4R148, API CJ-4 для s5129P и s5161P.</li>
+              <li><strong>ГАЗель Бизнес, УМЗ-4216 / УМЗ-42164</strong> — API SL (Б5). Для УМЗ-4216 Евро-3 также предусмотрены API SG, SH и SJ (Б4).</li>
+            </ul>
+            <p><a href="https://avtoalfa.com/netcat_files/techreference/documents/gazel_next_cummins_umz_a274_rukovodstvo_po_ehkspluatacii.pdf#page=109">Руководство ГАЗель NEXT</a> · <a href="https://avtoalfa.com/netcat_files/multifile/3027/12/gazel_biznes_rukovodstvo_po_ehkspluatacii.pdf#page=76">Руководство ГАЗель Бизнес</a></p>
+          </details>
+          <a class="oil-fitment-link" href="#oil-prices-title">К таблице масел ↓</a>
+        </section>
+        <h2 id="oil-prices-title" tabindex="-1">Масла и цены</h2>
         <p class="oil-price-note">Цены за упаковку на 20.12.2026. Перед покупкой уточните цену в магазине.</p>
         <div class="oil-table-wrap">
           <div class="oil-controls" data-oil-controls hidden>

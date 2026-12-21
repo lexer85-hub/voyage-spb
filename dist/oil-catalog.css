@@ -2,6 +2,73 @@
   margin-top: clamp(32px, 5vw, 64px);
 }
 
+.oil-fitment {
+  margin-bottom: clamp(24px, 4vw, 40px);
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #eee8f2;
+  scroll-margin-top: 60px;
+}
+
+.oil-fitment h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+}
+
+.oil-fitment p {
+  max-width: 70ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+.oil-fields.oil-fitment-fields {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 1fr);
+  margin-block: 14px;
+}
+
+.oil-fitment-note,
+.oil-fitment-guide,
+.oil-fitment-link {
+  font-size: .9rem;
+}
+
+.oil-fitment-guide {
+  margin-block: 8px 6px;
+}
+
+.oil-fitment-guide summary,
+.oil-fitment-link {
+  color: var(--purple);
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.oil-fitment-guide ul {
+  margin-block: 8px;
+  padding-inline-start: 1.3rem;
+}
+
+.oil-fitment-link {
+  display: inline-block;
+  padding-block: 6px;
+}
+
+.oil-specs {
+  display: block;
+  width: fit-content;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+#oil-prices-title {
+  scroll-margin-top: 60px;
+}
+
 .oil-price-note {
   margin: 0 0 18px;
   color: var(--muted);
@@ -261,12 +328,18 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .oil-fields.oil-fitment-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .oil-fitment-fields > :first-child,
   .oil-search {
     grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 460px) {
+  .oil-fields.oil-fitment-fields,
   .oil-fields {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -74,24 +74,6 @@ def related_list(slugs):
     return "\n".join(links)
 
 
-def add_oil_specifications(details):
-    products = json.loads((DATA / "oil-specifications.json").read_text())
-
-    def add_specification(match):
-        oil = products.get(match[1])
-        if oil is None:
-            return match[0]
-        specs = escape("|".join(oil["specifications"]))
-        label = escape(" · ".join(oil["specifications"]))
-        sae = escape(oil["sae"])
-        url = escape(oil["url"])
-        return (f'{match[0]}<a class="oil-specs" data-specs="{specs}" data-sae="{sae}" '
-                f'href="{url}" aria-label="{label} · характеристики {escape(match[1])}">'
-                f'{label}</a>')
-
-    return re.sub(r'<span class="oil-name">([^<]+)</span>', add_specification, details)
-
-
 def render_group(slug, group, section, layout):
     path = group_path(slug)
     crumbs = [("Главная", ""), ("Каталог", "catalog.html")]
@@ -112,10 +94,9 @@ def render_group(slug, group, section, layout):
     details = detail_file.read_text().rstrip() + "\n" if detail_file.is_file() else ""
     extra_head = intro_link = ""
     if slug == OILS:
-        details = add_oil_specifications(details)
-        extra_head = ('    <link rel="stylesheet" href="../oil-catalog.css?v=4" />\n'
-                      '    <script src="../oil-catalog.js?v=3" defer></script>\n')
-        intro_link = '            <a href="#oil-fitment">Подобрать масло ↓</a>\n'
+        extra_head = ('    <link rel="stylesheet" href="../oil-catalog.css?v=3" />\n'
+                      '    <script src="../oil-catalog.js?v=2" defer></script>\n')
+        intro_link = '            <a href="#oil-prices">Масла и цены ↓</a>\n'
     return layout["template"].substitute(
         name=escape(group["name"]), description=escape(group["description"]),
         heading=heading, details=details, extra_head=extra_head, intro_link=intro_link,

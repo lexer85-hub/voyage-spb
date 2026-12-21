@@ -10,8 +10,8 @@
     <link rel="stylesheet" href="../styles.css" />
     <link rel="stylesheet" href="../catalog.css?v=unified-fields" />
     <link rel="stylesheet" href="../group.css?v=1" />
-    <link rel="stylesheet" href="../oil-catalog.css?v=4" />
-    <script src="../oil-catalog.js?v=3" defer></script>
+    <link rel="stylesheet" href="../oil-catalog.css?v=3" />
+    <script src="../oil-catalog.js?v=2" defer></script>
     <script src="../group.js?v=1" defer></script>
     <script src="../analytics.js?v=20261122-catalog-group-names" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://xn----btbbq3bin3i.xn--p1ai/"}, {"@type": "ListItem", "position": 2, "name": "Каталог", "item": "https://xn----btbbq3bin3i.xn--p1ai/catalog.html"}, {"@type": "ListItem", "position": 3, "name": "Расходные материалы", "item": "https://xn----btbbq3bin3i.xn--p1ai/catalog/consumables.html"}, {"@type": "ListItem", "position": 4, "name": "Масла, антифризы, тормозные жидкости", "item": "https://xn----btbbq3bin3i.xn--p1ai/catalog/oils-coolant-brake-fluid.html"}]}</script>
@@ -75,7 +75,7 @@
           <div class="catalog-detail-actions">
             <a class="button button-dark" href="tel:+78127472670">Уточнить цену и наличие</a>
             <a href="https://max.ru/u/f9LHodD0cOIT0VccJN0rAumpwBpoOjVRFpXMM5znHhc2SBPJiB9pDtbRqnQ">Написать в MAX</a>
-            <a href="#oil-fitment">Подобрать масло ↓</a>
+            <a href="#oil-prices">Масла и цены ↓</a>
           </div>
           <p class="group-location"><a href="../index.html#contacts">Маршала Говорова, 10</a> · Санкт-Петербург · круглосуточно</p>
         </div>
@@ -85,57 +85,7 @@
         </figure>
       </div>
       <section class="catalog-section oil-catalog" id="oil-prices" aria-labelledby="oil-prices-title">
-        <section class="oil-fitment" id="oil-fitment" aria-labelledby="oil-fitment-title">
-          <h2 id="oil-fitment-title">Подбор масла по двигателю и допуску</h2>
-          <p>Выберите двигатель ГАЗели или укажите допуск из руководства вашего автомобиля. В таблице ниже появятся моторные масла с подходящими характеристиками по данным производителей.</p>
-          <div class="oil-fields oil-fitment-fields" data-oil-fitment hidden>
-            <label>
-              <span>Двигатель</span>
-              <span class="oil-type-select">
-                <select data-oil-engine>
-                  <option value="">Любой / другой двигатель</option>
-                  <optgroup label="ГАЗель NEXT">
-                    <option value="evotech" data-api="API SN" data-sae="0W-30 0W-40 5W-40 10W-40 15W-40" data-umz>Evotech A274</option>
-                    <option value="cummins-ci" data-api="API CI-4" data-sae="0W-30 0W-40 5W-40 10W-40 15W-40">Cummins 2.8 · s4129P / s4R148</option>
-                    <option value="cummins-cj" data-api="API CJ-4" data-sae="0W-30 0W-40 5W-40 10W-40 15W-40">Cummins 2.8 · s5129P / s5161P</option>
-                  </optgroup>
-                  <optgroup label="ГАЗель Бизнес">
-                    <option value="umz-4216" data-api="API SG" data-sae="0W-30 0W-40 5W-30 5W-40 10W-30 10W-40 15W-30 15W-40 20W-40 20W-50 30 40" data-umz>УМЗ-4216 · Евро-3</option>
-                    <option value="umz-42164" data-api="API SL" data-sae="0W-30 0W-40 5W-30 5W-40 10W-30 10W-40 15W-30 15W-40 20W-40 20W-50 30 40" data-umz>УМЗ-42164 · Евро-4</option>
-                  </optgroup>
-                </select>
-              </span>
-            </label>
-            <label>
-              <span>Допуск или стандарт</span>
-              <span class="oil-type-select">
-                <select data-oil-spec>
-                  <option value="">Любой</option>
-                </select>
-              </span>
-            </label>
-            <label>
-              <span>Вязкость SAE</span>
-              <span class="oil-type-select">
-                <select data-oil-sae>
-                  <option value="">Любая</option>
-                </select>
-              </span>
-            </label>
-          </div>
-          <p class="oil-fitment-note">Сверьте код двигателя, допуски и вязкость для ваших температур с руководством автомобиля.</p>
-          <details class="oil-fitment-guide">
-            <summary>Требования к маслу для ГАЗели</summary>
-            <ul>
-              <li><strong>ГАЗель NEXT, Evotech A274</strong> — API SN или более новый бензиновый класс.</li>
-              <li><strong>ГАЗель NEXT, Cummins ISF 2.8</strong> — минимум API CI-4 для s4129P и s4R148, API CJ-4 для s5129P и s5161P.</li>
-              <li><strong>ГАЗель Бизнес, УМЗ-4216 / УМЗ-42164</strong> — API SL (Б5). Для УМЗ-4216 Евро-3 также предусмотрены API SG, SH и SJ (Б4).</li>
-            </ul>
-            <p><a href="https://avtoalfa.com/netcat_files/techreference/documents/gazel_next_cummins_umz_a274_rukovodstvo_po_ehkspluatacii.pdf#page=109">Руководство ГАЗель NEXT</a> · <a href="https://avtoalfa.com/netcat_files/multifile/3027/12/gazel_biznes_rukovodstvo_po_ehkspluatacii.pdf#page=76">Руководство ГАЗель Бизнес</a></p>
-          </details>
-          <a class="oil-fitment-link" href="#oil-prices-title">К таблице масел ↓</a>
-        </section>
-        <h2 id="oil-prices-title" tabindex="-1">Масла и цены</h2>
+        <h2 id="oil-prices-title">Масла и цены</h2>
         <p class="oil-price-note">Цены за упаковку на 20.12.2026. Перед покупкой уточните цену в магазине.</p>
         <div class="oil-table-wrap">
           <div class="oil-controls" data-oil-controls hidden>
@@ -320,31 +270,31 @@
                 <td class="oil-price">от <data value="4340">4 340 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="1">
-                <th scope="row"><span class="oil-name">Rolf Energy 10W-40 SL / CF</span><a class="oil-specs" data-specs="API SL|API CF|ACEA A3/B4" data-sae="10W-40" href="https://rolfoil.ru/articles/obrazovatelnye-stati/item-kakoe-maslo-kupit-5w-30-ili-10w-40/" aria-label="API SL · API CF · ACEA A3/B4 · характеристики Rolf Energy 10W-40 SL / CF">API SL · API CF · ACEA A3/B4</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">Rolf Energy 10W-40 SL / CF</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">1 л</td>
                 <td class="oil-price">от <data value="670">670 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="1">
-                <th scope="row"><span class="oil-name">Rolf GT 5W-30 SN / CF</span><a class="oil-specs" data-specs="API SN|API CF|ACEA C3|MB 229.31" data-sae="5W-30" href="https://rolfoil.ru/netcat_files/49/72/TDS_ROLF_GT_5W_30_SN_CF.pdf" aria-label="API SN · API CF · ACEA C3 · MB 229.31 · характеристики Rolf GT 5W-30 SN / CF">API SN · API CF · ACEA C3 · MB 229.31</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">Rolf GT 5W-30 SN / CF</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">1 л</td>
                 <td class="oil-price">от <data value="970">970 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="4">
-                <th scope="row"><span class="oil-name">Rolf GT 5W-30 SN / CF</span><a class="oil-specs" data-specs="API SN|API CF|ACEA C3|MB 229.31" data-sae="5W-30" href="https://rolfoil.ru/netcat_files/49/72/TDS_ROLF_GT_5W_30_SN_CF.pdf" aria-label="API SN · API CF · ACEA C3 · MB 229.31 · характеристики Rolf GT 5W-30 SN / CF">API SN · API CF · ACEA C3 · MB 229.31</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">Rolf GT 5W-30 SN / CF</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">4 л</td>
                 <td class="oil-price">от <data value="3230">3 230 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="1">
-                <th scope="row"><span class="oil-name">Rolf GT 5W-40 SN / CF</span><a class="oil-specs" data-specs="API SN|API CF|ACEA A3/B4|VW 502 00|VW 505 00|MB 229.5|RN0700|RN0710" data-sae="5W-40" href="https://rolfoil.ru/upload/iblock/f66/24j8ddt4qawfyslwoh6z9q3pgpss92up/Rolf-GT-5W_40-A3-B4-SN-CF-new.pdf" aria-label="API SN · API CF · ACEA A3/B4 · VW 502 00 · VW 505 00 · MB 229.5 · RN0700 · RN0710 · характеристики Rolf GT 5W-40 SN / CF">API SN · API CF · ACEA A3/B4 · VW 502 00 · VW 505 00 · MB 229.5 · RN0700 · RN0710</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">Rolf GT 5W-40 SN / CF</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">1 л</td>
                 <td class="oil-price">от <data value="1030">1 030 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="4">
-                <th scope="row"><span class="oil-name">Rolf GT 5W-40 SN / CF</span><a class="oil-specs" data-specs="API SN|API CF|ACEA A3/B4|VW 502 00|VW 505 00|MB 229.5|RN0700|RN0710" data-sae="5W-40" href="https://rolfoil.ru/upload/iblock/f66/24j8ddt4qawfyslwoh6z9q3pgpss92up/Rolf-GT-5W_40-A3-B4-SN-CF-new.pdf" aria-label="API SN · API CF · ACEA A3/B4 · VW 502 00 · VW 505 00 · MB 229.5 · RN0700 · RN0710 · характеристики Rolf GT 5W-40 SN / CF">API SN · API CF · ACEA A3/B4 · VW 502 00 · VW 505 00 · MB 229.5 · RN0700 · RN0710</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">Rolf GT 5W-40 SN / CF</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">4 л</td>
                 <td class="oil-price">от <data value="3130">3 130 ₽</data></td>
@@ -476,13 +426,13 @@
                 <td class="oil-price">от <data value="2080">2 080 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="4">
-                <th scope="row"><span class="oil-name">ГАЗпром Диз Прем 10W-40</span><a class="oil-specs" data-specs="API CI-4|API SL|ACEA E7|Cummins CES 20078|MB 228.3" data-sae="10W-40" href="https://autoprofi.az/productimg/124/59/TDS_GazpromneftDieselPremium10W40_rus.pdf" aria-label="API CI-4 · API SL · ACEA E7 · Cummins CES 20078 · MB 228.3 · характеристики ГАЗпром Диз Прем 10W-40">API CI-4 · API SL · ACEA E7 · Cummins CES 20078 · MB 228.3</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">ГАЗпром Диз Прем 10W-40</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">4 л</td>
                 <td class="oil-price">от <data value="2190">2 190 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="5">
-                <th scope="row"><span class="oil-name">ГАЗпром Диз Прем 10W-40</span><a class="oil-specs" data-specs="API CI-4|API SL|ACEA E7|Cummins CES 20078|MB 228.3" data-sae="10W-40" href="https://autoprofi.az/productimg/124/59/TDS_GazpromneftDieselPremium10W40_rus.pdf" aria-label="API CI-4 · API SL · ACEA E7 · Cummins CES 20078 · MB 228.3 · характеристики ГАЗпром Диз Прем 10W-40">API CI-4 · API SL · ACEA E7 · Cummins CES 20078 · MB 228.3</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">ГАЗпром Диз Прем 10W-40</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">5 л</td>
                 <td class="oil-price">от <data value="2620">2 620 ₽</data></td>
@@ -524,13 +474,13 @@
                 <td class="oil-price">от <data value="2060">2 060 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="1">
-                <th scope="row"><span class="oil-name">Лукойл Genesis Armortech 5W-40 SQ/CF синтетическое</span><a class="oil-specs" data-specs="API SQ|API CF|ACEA A3/B4|VW 502 00|VW 505 00|MB 229.5|RN0700|RN0710" data-sae="5W-40" href="https://ru.lukoil-shop.com/upload/iblock/c56/n1cxfkzd8dyih1w1cht2f9gm2kcz3o8h.pdf" aria-label="API SQ · API CF · ACEA A3/B4 · VW 502 00 · VW 505 00 · MB 229.5 · RN0700 · RN0710 · характеристики Лукойл Genesis Armortech 5W-40 SQ/CF синтетическое">API SQ · API CF · ACEA A3/B4 · VW 502 00 · VW 505 00 · MB 229.5 · RN0700 · RN0710</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">Лукойл Genesis Armortech 5W-40 SQ/CF синтетическое</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">1 л</td>
                 <td class="oil-price">от <data value="1290">1 290 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="4">
-                <th scope="row"><span class="oil-name">Лукойл Genesis Armortech 5W-40 SQ/CF. синтетическое</span><a class="oil-specs" data-specs="API SQ|API CF|ACEA A3/B4|VW 502 00|VW 505 00|MB 229.5|RN0700|RN0710" data-sae="5W-40" href="https://ru.lukoil-shop.com/upload/iblock/c56/n1cxfkzd8dyih1w1cht2f9gm2kcz3o8h.pdf" aria-label="API SQ · API CF · ACEA A3/B4 · VW 502 00 · VW 505 00 · MB 229.5 · RN0700 · RN0710 · характеристики Лукойл Genesis Armortech 5W-40 SQ/CF. синтетическое">API SQ · API CF · ACEA A3/B4 · VW 502 00 · VW 505 00 · MB 229.5 · RN0700 · RN0710</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">Лукойл Genesis Armortech 5W-40 SQ/CF. синтетическое</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">4 л</td>
                 <td class="oil-price">от <data value="4040">4 040 ₽</data></td>
@@ -542,79 +492,79 @@
                 <td class="oil-price">от <data value="2380">2 380 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="5">
-                <th scope="row"><span class="oil-name">Лукойл Авангард Экстра Дизель 10W-40 CH-4/CG-4/SJ полусинтетическое</span><a class="oil-specs" data-specs="API CH-4|API CG-4|API SJ" data-sae="10W-40" href="https://ru.lukoil-shop.com/upload/iblock/69b/g634cx0br63glype3v291m16ykrbvtmm.pdf" aria-label="API CH-4 · API CG-4 · API SJ · характеристики Лукойл Авангард Экстра Дизель 10W-40 CH-4/CG-4/SJ полусинтетическое">API CH-4 · API CG-4 · API SJ</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">Лукойл Авангард Экстра Дизель 10W-40 CH-4/CG-4/SJ полусинтетическое</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">5 л</td>
                 <td class="oil-price">от <data value="2540">2 540 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="1">
-                <th scope="row"><span class="oil-name">Лукойл Люкс 5W-30 SL/CF синтетическое</span><a class="oil-specs" data-specs="API SL|API CF|ACEA A5/B5|Ford WSS-M2C913-C" data-sae="5W-30" href="https://llca.lukoil.com/ru/Production/ProductCard/lukoil-liuks-sinteticheskoe-5w-30" aria-label="API SL · API CF · ACEA A5/B5 · Ford WSS-M2C913-C · характеристики Лукойл Люкс 5W-30 SL/CF синтетическое">API SL · API CF · ACEA A5/B5 · Ford WSS-M2C913-C</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">Лукойл Люкс 5W-30 SL/CF синтетическое</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">1 л</td>
                 <td class="oil-price">от <data value="830">830 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="4">
-                <th scope="row"><span class="oil-name">Лукойл Люкс 5W-30 SL/CF синтетическое</span><a class="oil-specs" data-specs="API SL|API CF|ACEA A5/B5|Ford WSS-M2C913-C" data-sae="5W-30" href="https://llca.lukoil.com/ru/Production/ProductCard/lukoil-liuks-sinteticheskoe-5w-30" aria-label="API SL · API CF · ACEA A5/B5 · Ford WSS-M2C913-C · характеристики Лукойл Люкс 5W-30 SL/CF синтетическое">API SL · API CF · ACEA A5/B5 · Ford WSS-M2C913-C</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">Лукойл Люкс 5W-30 SL/CF синтетическое</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">4 л</td>
                 <td class="oil-price">от <data value="2840">2 840 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="1">
-                <th scope="row"><span class="oil-name">Лукойл Люкс 5W-40 SL/CF полусинтетическое</span><a class="oil-specs" data-specs="API SL|API CF" data-sae="5W-40" href="https://llca.lukoil.com/ru/Production/ProductCard/lukoil-liuks-sae-5w-30-5w-40-10w-30-10w-40-api" aria-label="API SL · API CF · характеристики Лукойл Люкс 5W-40 SL/CF полусинтетическое">API SL · API CF</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">Лукойл Люкс 5W-40 SL/CF полусинтетическое</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">1 л</td>
                 <td class="oil-price">от <data value="690">690 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="4">
-                <th scope="row"><span class="oil-name">Лукойл Люкс 5W-40 SL/CF полусинтетическое</span><a class="oil-specs" data-specs="API SL|API CF" data-sae="5W-40" href="https://llca.lukoil.com/ru/Production/ProductCard/lukoil-liuks-sae-5w-30-5w-40-10w-30-10w-40-api" aria-label="API SL · API CF · характеристики Лукойл Люкс 5W-40 SL/CF полусинтетическое">API SL · API CF</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">Лукойл Люкс 5W-40 SL/CF полусинтетическое</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">4 л</td>
                 <td class="oil-price">от <data value="2280">2 280 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="1">
-                <th scope="row"><span class="oil-name">Лукойл Люкс 5W-40 SN/CF синтетическое</span><a class="oil-specs" data-specs="API SN|API CF|ACEA A3/B4|VW 502 00|VW 505 00|MB 229.5|RN0700|RN0710" data-sae="5W-40" href="https://llca.lukoil.com/ru/Production/ProductCard/lukoil-liuks-sinteticheskoe-5w-40" aria-label="API SN · API CF · ACEA A3/B4 · VW 502 00 · VW 505 00 · MB 229.5 · RN0700 · RN0710 · характеристики Лукойл Люкс 5W-40 SN/CF синтетическое">API SN · API CF · ACEA A3/B4 · VW 502 00 · VW 505 00 · MB 229.5 · RN0700 · RN0710</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">Лукойл Люкс 5W-40 SN/CF синтетическое</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">1 л</td>
                 <td class="oil-price">от <data value="990">990 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="4">
-                <th scope="row"><span class="oil-name">Лукойл Люкс 5W-40 SN/CF синтетическое</span><a class="oil-specs" data-specs="API SN|API CF|ACEA A3/B4|VW 502 00|VW 505 00|MB 229.5|RN0700|RN0710" data-sae="5W-40" href="https://llca.lukoil.com/ru/Production/ProductCard/lukoil-liuks-sinteticheskoe-5w-40" aria-label="API SN · API CF · ACEA A3/B4 · VW 502 00 · VW 505 00 · MB 229.5 · RN0700 · RN0710 · характеристики Лукойл Люкс 5W-40 SN/CF синтетическое">API SN · API CF · ACEA A3/B4 · VW 502 00 · VW 505 00 · MB 229.5 · RN0700 · RN0710</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">Лукойл Люкс 5W-40 SN/CF синтетическое</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">4 л</td>
                 <td class="oil-price">от <data value="2890">2 890 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="1">
-                <th scope="row"><span class="oil-name">Лукойл Супер 10W-40 SG/CD</span><a class="oil-specs" data-specs="API SG|API CD" data-sae="10W-40" href="https://llca.lukoil.com/ru/Production/ProductCard/lukoil-super" aria-label="API SG · API CD · характеристики Лукойл Супер 10W-40 SG/CD">API SG · API CD</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">Лукойл Супер 10W-40 SG/CD</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">1 л</td>
                 <td class="oil-price">от <data value="470">470 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="5">
-                <th scope="row"><span class="oil-name">Лукойл Супер 10W-40 SG/CD</span><a class="oil-specs" data-specs="API SG|API CD" data-sae="10W-40" href="https://llca.lukoil.com/ru/Production/ProductCard/lukoil-super" aria-label="API SG · API CD · характеристики Лукойл Супер 10W-40 SG/CD">API SG · API CD</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">Лукойл Супер 10W-40 SG/CD</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">5 л</td>
                 <td class="oil-price">от <data value="1640">1 640 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="1">
-                <th scope="row"><span class="oil-name">Лукойл Супер 15W-40 SG/CD</span><a class="oil-specs" data-specs="API SG|API CD" data-sae="15W-40" href="https://llca.lukoil.com/ru/Production/ProductCard/lukoil-super" aria-label="API SG · API CD · характеристики Лукойл Супер 15W-40 SG/CD">API SG · API CD</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">Лукойл Супер 15W-40 SG/CD</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">1 л</td>
                 <td class="oil-price">от <data value="495">495 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="5">
-                <th scope="row"><span class="oil-name">Лукойл Супер 15W-40 SG/CD</span><a class="oil-specs" data-specs="API SG|API CD" data-sae="15W-40" href="https://llca.lukoil.com/ru/Production/ProductCard/lukoil-super" aria-label="API SG · API CD · характеристики Лукойл Супер 15W-40 SG/CD">API SG · API CD</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">Лукойл Супер 15W-40 SG/CD</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">5 л</td>
                 <td class="oil-price">от <data value="1680">1 680 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="1">
-                <th scope="row"><span class="oil-name">Лукойл Супер 5W-40 SG/CD полусинтетическое</span><a class="oil-specs" data-specs="API SG|API CD" data-sae="5W-40" href="https://llca.lukoil.com/ru/Production/ProductCard/lukoil-super" aria-label="API SG · API CD · характеристики Лукойл Супер 5W-40 SG/CD полусинтетическое">API SG · API CD</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">Лукойл Супер 5W-40 SG/CD полусинтетическое</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">1 л</td>
                 <td class="oil-price">от <data value="695">695 ₽</data></td>
               </tr>
               <tr data-category="oil-motor" data-volume="5">
-                <th scope="row"><span class="oil-name">Лукойл Супер 5W-40 SG/CD полусинтетическое</span><a class="oil-specs" data-specs="API SG|API CD" data-sae="5W-40" href="https://llca.lukoil.com/ru/Production/ProductCard/lukoil-super" aria-label="API SG · API CD · характеристики Лукойл Супер 5W-40 SG/CD полусинтетическое">API SG · API CD</a><span class="oil-type-small">Моторное</span></th>
+                <th scope="row"><span class="oil-name">Лукойл Супер 5W-40 SG/CD полусинтетическое</span><span class="oil-type-small">Моторное</span></th>
                 <td class="oil-type">Моторное</td>
                 <td class="oil-volume">5 л</td>
                 <td class="oil-price">от <data value="2150">2 150 ₽</data></td>

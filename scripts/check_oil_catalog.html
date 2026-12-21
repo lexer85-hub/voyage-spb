@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка поиска масел</title>
+<style>
+  body { font: 16px/1.5 system-ui; margin: 12px; }
+  pre { white-space: pre-wrap; }
+  iframe { height: 640px; border: 1px solid #ccc; }
+</style>
+<h1>Проверка поиска масел</h1>
+<pre id="result" role="status">Идёт проверка…</pre>
+<iframe title="Каталог масел"></iframe>
+<script>
+  const url = new URL('../dist/catalog/oils-coolant-brake-fluid.html#oil-prices', location.href);
+  const result = document.querySelector('#result');
+
+  function check(condition, message) {
+    if (!condition) throw new Error(message);
+  }
+
+  function loadCatalog(width, sample = '') {
+    const frame = document.createElement('iframe');
+    frame.title = 'Каталог масел';
+    frame.width = width;
+    return new Promise((resolve) => {
+      frame.onload = () => resolve(frame.contentDocument);
+      if (sample) frame.srcdoc = sample;
+      else frame.src = url;
+      document.querySelector('iframe').replaceWith(frame);
+    });
+  }
+
+  function enterQuery(doc, text) {
+    const query = doc.querySelector('[data-oil-query]');
+    query.value = text;
+    query.dispatchEvent(new Event('input'));
+  }
+
+  function testCatalog(doc) {
+    const query = doc.querySelector('[data-oil-query]');
+    const type = doc.querySelector('[data-oil-category]');
+    const body = doc.querySelector('[data-oil-table] tbody');
+    const rows = [...body.rows];
+    check(rows.length > 0 && !doc.querySelector('[data-oil-controls]').hidden, 'Каталог не загрузился');
+    const name = (row) => row.querySelector('.oil-name').textContent;
+    // Эталон берём из исходного названия, независимо от кода поиска.
+    const grade = (row) => name(row).match(/\b\d{1,2}W-\d{2,3}\b/)?.[0];
+    const grades = new Set(rows.map(grade).filter(Boolean));
+    const visible = () => [...body.rows].filter((row) => !row.hidden);
+
+    function search(text, expected) {
+      enterQuery(doc, text);
+      for (const row of rows) {
+        check(!row.hidden === expected(row), text + ' — неверный результат для ' + name(row));
+      }
+      const count = visible().length;
+      check(parseInt(doc.querySelector('[data-oil-status]').textContent) === count, 'Счётчик: ' + text);
+      check(doc.querySelector('[data-oil-empty]').hidden === (count > 0), 'Пустая выдача: ' + text);
+      return count;
+    }
+
+    const counts = [];
+    for (const value of [...grades, '0W-20', '0W-40', '0W-90', '5W-90']) {
+      search(value, (row) => grade(row) === value);
+    }
+    for (const [text, value] of [
+      ['0W‑20', '0W-20'], ['5W‑30', '5W-30'], ['5В-40', '5W-40'],
+      ['5W40', '5W-40'], ['5W−40', '5W-40'], ['  5 в – 40 ', '5W-40'],
+    ]) {
+      counts.push(text + ' → ' + search(text, (row) => grade(row) === value));
+    }
+    for (const dash of '-\u00ad\u058a\u2010\u2011\u2012\u2013\u2014\u2015\u2043\u2212\ufe63\uff0d') {
+      search('5w' + dash + '40', (row) => grade(row) === '5W-40');
+    }
+    const lukoil = (row) => name(row).includes('Лукойл') && grade(row) === '5W-40';
+    counts.push('Лукойл 5W-40 → ' + search('Лукойл 5W-40', lukoil));
+    search('койл 5в40', lukoil);
+    for (const row of rows) {
+      enterQuery(doc, name(row));
+      check(!row.hidden, 'Не находится по полному названию: ' + name(row));
+    }
+
+    enterQuery(doc, '');
+    type.value = 'oil-motor';
+    type.dispatchEvent(new Event('change'));
+    for (const volume of ['1', '4']) {
+      doc.querySelector('[data-oil-volumes] input[value="' + volume + '"]').click();
+    }
+    const filtered = (row) => row.dataset.category === 'oil-motor' && ['1', '4'].includes(row.dataset.volume);
+    check(rows.every((row) => !row.hidden === filtered(row)), 'Фильтры типа масла и объёма');
+    const count = search('5W-40', (row) => grade(row) === '5W-40' && filtered(row));
+    check(count > 1, 'Нет данных для сортировки');
+    for (const direction of [1, -1]) {
+      doc.querySelector('[data-oil-sort="price"]').click();
+      const prices = visible().map((row) => Number(row.querySelector('data').value));
+      check(prices.length === count && prices.every((p, i) => !i || (p - prices[i - 1]) * direction >= 0),
+        'Сортировка по цене');
+    }
+    type.value = 'oil-gear';
+    type.dispatchEvent(new Event('change'));
+    check(visible().length === 0, 'Фильтр типа масла');
+    doc.querySelector('[data-oil-reset]').click();
+    doc.querySelector('[data-oil-sort="name"]').click();
+    check(visible().length === rows.length && !query.value && !type.value, 'Сброс фильтров');
+    check(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'Горизонтальная прокрутка');
+    return 'Проверено строк — ' + rows.length + '. ' + counts.join(', ');
+  }
+
+  async function run() {
+    // Проверяем отсутствующие в прайсе классы SAE на копии страницы в памяти.
+    const html = await (await fetch(url)).text();
+    const sample = new DOMParser().parseFromString(html, 'text/html');
+    const base = sample.createElement('base');
+    base.href = url;
+    sample.head.prepend(base);
+    const names = sample.querySelectorAll('.oil-name');
+    names[0].textContent = 'Пример 0В−20';
+    names[1].textContent = 'Пример 10W-20';
+    const doc = await loadCatalog(390, '<!doctype html>' + sample.documentElement.outerHTML);
+    enterQuery(doc, '0W‑20');
+    const visible = [...doc.querySelectorAll('[data-oil-table] tbody tr:not([hidden]) .oil-name')];
+    check(visible.some((n) => n.textContent === 'Пример 0В−20')
+      && !visible.some((n) => n.textContent === 'Пример 10W-20'), 'Пара 0W-20 и 10W-20');
+
+    const reports = [];
+    for (const width of [1280, 390]) {
+      const page = await loadCatalog(width);
+      reports.push(width + ' px — ' + testCatalog(page));
+    }
+    result.textContent = 'OK. ' + reports.join('\n');
+  }
+
+  run().catch((error) => { result.textContent = 'Ошибка: ' + error.message; throw error; });
+</script>
+</html>

@@ -17,10 +17,18 @@
   const plural = new Intl.PluralRules('ru');
   const textForms = { one: 'позиция', few: 'позиции', many: 'позиций', other: 'позиций' };
 
-  function normalize(value) {
+  function searchWords(value) {
+    // Сначала сводим все разделители, включая дефисы Unicode и минус, к пробелу.
     return value.toLowerCase().replace(/ё/g, 'е')
-      .replace(/(\d{1,2})\s*[wв]\s*[-–—]?\s*(\d{2})\b/g, '$1w$2')
-      .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .replace(/(^| )(\d{1,2}) ?[wв] ?(\d{2,3})(?= |$)/g, '$1$2w$3')
+      .split(' ').filter(Boolean);
+  }
+
+  function matchesTerm(words, term) {
+    // Вязкость ищем целиком: 5W-40 не должна совпадать с 15W-40.
+    if (/^\d{1,2}w\d{2,3}$/.test(term)) return words.includes(term);
+    return words.some((word) => word.includes(term));
   }
 
   const items = [...tableBody.rows].map((row) => {
@@ -29,7 +37,7 @@
     return {
       row, category, volume, name,
       price: Number(row.querySelector('data').value),
-      search: normalize(`${name} ${decimal.format(Number(volume))} л`),
+      words: searchWords(`${name} ${decimal.format(Number(volume))} л`),
     };
   });
 
@@ -74,13 +82,13 @@
   }
 
   function render() {
-    const terms = normalize(query.value).split(' ').filter(Boolean);
+    const terms = searchWords(query.value);
     const chosenVolumes = new Set(volumeInputs.filter((input) => input.checked).map((input) => input.value));
     let total = 0;
     for (const item of items) {
       const match = (!category.value || item.category === category.value) &&
         (!chosenVolumes.size || chosenVolumes.has(item.volume)) &&
-        terms.every((term) => item.search.includes(term));
+        terms.every((term) => matchesTerm(item.words, term));
       item.row.hidden = !match;
       total += Number(match);
     }

@@ -26,8 +26,8 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=map-gate-1" />
-    <script src="script.js?v=map-gate-1" defer></script>
+    <link rel="stylesheet" href="styles.css?v=contacts-2" />
+    <script src="script.js?v=requisites-1" defer></script>
     <script src="analytics.js?v=20261122-catalog-group-names" defer></script>
     <script type="application/ld+json">
       {
@@ -73,7 +73,7 @@
         <span>Санкт-Петербург</span><a href="#contacts">Маршала Говорова, 10</a>
       </div>
     </div>
-    <!-- Шапка: логотип, навигация и телефон -->
+    <!-- Шапка: логотип, навигация и телефоны -->
     <header class="header">
       <div class="container header-inner">
         <a class="brand" href="#" aria-label="Вояж-СПб — на главную"
@@ -87,9 +87,11 @@
           <a href="catalog.html">Каталог</a><a href="#business">Для бизнеса</a
           ><a href="#contacts">Контакты</a>
         </nav>
-        <a class="header-phone" href="tel:+78127472670"
-          >+7 (812) 747-26-70<span>Звоните в любое время</span></a
-        ><button
+        <div class="header-phones">
+          <a href="tel:+79657745112">+7 (965) 774-51-12</a>
+          <a href="tel:+78127472670">+7 (812) 747-26-70</a>
+        </div>
+        <button
           class="menu-toggle"
           type="button"
           aria-label="Открыть меню"
@@ -116,12 +118,13 @@
               обслуживания и ремонта — в наличии и под заказ.
             </p>
             <div class="hero-actions">
-              <a class="button button-primary" href="tel:+78127472670"
+              <a class="button button-primary" href="tel:+79657745112"
                 ><svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <path
                     d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.08 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.9Z"
                   /></svg
-                >Позвонить в магазин</a
+                ><span class="hero-call-label">Позвонить в магазин</span>
+                <span class="hero-call-number">+7 (965) 774-51-12</span></a
               ><a
                 class="button button-secondary"
                 href="https://max.ru/u/f9LHodD0cOIT0VccJN0rAumpwBpoOjVRFpXMM5znHhc2SBPJiB9pDtbRqnQ"
@@ -136,7 +139,7 @@
                   <path
                     d="M50.7571 0.261719C78.2929 0.261719 99.8857 22.5974 99.8857 50.1474C99.8857 77.6974 77.6071 99.4903 51.0214 99.4903C41.5857 99.4903 37.0143 98.1617 29.65 92.9474C29.1429 92.5903 28.45 92.6831 28.0214 93.1403C22.3571 99.1831 7.85 103.426 7.18571 95.176C7.18571 80.7903 0 71.4474 0 49.876C0 21.5546 23.2214 0.261719 50.7571 0.261719ZM51.5286 24.8117C38.4643 24.126 28.2643 33.1974 26.0143 47.3831C24.15 59.1332 27.45 73.4546 30.2786 74.176C31.4786 74.4832 34.3571 72.276 36.4571 70.2974C36.85 69.926 37.45 69.8617 37.9071 70.1474C41.1786 72.1474 44.8786 73.6474 48.9571 73.8617C62.3714 74.5617 74.2571 64.0617 74.9643 50.6474C75.6643 37.2331 64.9429 25.5046 51.5286 24.8046V24.8117Z"
                   /></svg
-                ><span>Написать в Макс</span></a
+                ><span>Написать в MAX</span></a
               ><a
                 class="button button-whatsapp"
                 href="https://wa.me/79657745112"
@@ -427,7 +430,7 @@
                 и уточним наличие.
               </p>
             </div>
-            <a class="button button-dark" href="tel:+78127472670"
+            <a class="button button-dark" href="tel:+79657745112"
               ><svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path
                   d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.08 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.9Z"
@@ -559,10 +562,10 @@
                 <svg class="icon document-icon" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 2h10l5 5v15H5V2Zm10 0v6h5M8 12h9M8 16h9"></path>
                 </svg>
-                <h3>Юридические и банковские реквизиты в одном файле.</h3>
+                <h3>Реквизиты компании и идентификаторы ЭДО</h3>
                 <a
                   class="button button-light"
-                  href="downloads/voyazh-spb-requisites.pdf"
+                  href="downloads/voyazh-spb-requisites.pdf?v=2"
                   download=""
                   >Скачать реквизиты <span>PDF</span></a
                 >
@@ -657,44 +660,134 @@
           </div>
         </div>
       </section>
+      <!-- Из этих же данных scripts/build_requisites.py собирает карточку для печати. -->
+      <section class="section requisites" id="requisites" aria-labelledby="requisites-title">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">ООО «ВОЯЖ-СПБ»</span>
+              <h2 id="requisites-title">Реквизиты организации</h2>
+            </div>
+            <a class="button button-primary" href="downloads/voyazh-spb-requisites.pdf?v=2" download="">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+              </svg>
+              Скачать реквизиты · PDF
+            </a>
+          </div>
+          <div class="requisites-grid">
+            <div class="requisites-group">
+              <h3>Общие сведения</h3>
+              <dl>
+                <div>
+                  <dt>Полное наименование</dt>
+                  <dd>Общество с ограниченной ответственностью «ВОЯЖ-СПБ»</dd>
+                </div>
+                <div><dt>ИНН</dt><dd>7805137025</dd></div>
+                <div><dt>КПП</dt><dd>780501001</dd></div>
+                <div><dt>ОГРН</dt><dd>1027802755287</dd></div>
+                <div>
+                  <dt>Юридический адрес</dt>
+                  <dd>198188, Санкт-Петербург, вн. тер. г. муниципальный округ Автово, ул. Маршала Говорова, д. 10, лит. А, помещ. 8Н</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="requisites-group">
+              <h3>Банковские реквизиты</h3>
+              <dl>
+                <div><dt>Получатель</dt><dd>ООО «ВОЯЖ-СПБ»</dd></div>
+                <div><dt>Банк</dt><dd>Северо-Западный банк ПАО Сбербанк</dd></div>
+                <div><dt>БИК</dt><dd>044030653</dd></div>
+                <div><dt>Расчётный счёт</dt><dd>40702810555240147089</dd></div>
+                <div><dt>Корреспондентский счёт</dt><dd>30101810500000000653</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="requisites-edo">
+            <h3>Идентификаторы ЭДО</h3>
+            <dl>
+              <div>
+                <dt>СБИС <span>Для обмена документами</span></dt>
+                <dd><code>2BE4487AC7A93E911E38E70005056917125</code></dd>
+              </div>
+              <div>
+                <dt>Калуга Астрал <span>Для маркированных товаров</span></dt>
+                <dd><code>2AE8CA6BA06-B304-42C2-BCBF-4B0B35579BD9</code></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
     </main>
-    <!-- Юридическая информация и переход в начало страницы -->
-    <footer class="footer">
+    <!-- Общие контакты для всех страниц. После правок запустите scripts/build_catalog.py. -->
+    <footer class="footer" id="footer">
       <div class="container">
         <div class="footer-main">
-          <a href="#" aria-label="Вояж-СПб — в начало страницы"
-            ><img
-              src="assets/logo.svg?v=safari-mask-20261022"
-              width="360"
-              height="82"
-              alt="Вояж-СПб — автозапчасти" /></a
-          ><a href="#main" class="back-top">В начало страницы <span>↑</span></a>
+          <a class="footer-brand" href="index.html" aria-label="Вояж-СПб — на главную">
+            <img src="assets/logo.svg?v=safari-mask-20261022" width="360" height="82" alt="Вояж-СПб — автозапчасти" />
+          </a>
+          <div class="footer-column footer-phones">
+            <h2>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.08 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.9Z" /></svg>
+              Позвонить
+            </h2>
+            <a href="tel:+79657745112">+7 (965) 774-51-12 <span>Мобильный</span></a>
+            <a href="tel:+78127472670">+7 (812) 747-26-70 <span>Городской</span></a>
+          </div>
+          <div class="footer-column footer-messages">
+            <h2>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 11.5a9 9 0 0 1-13.2 8L3 21l1.5-4.8A9 9 0 1 1 21 11.5Z" />
+                <path d="M8 10h8m-8 4h5" />
+              </svg>
+              Написать
+            </h2>
+            <div class="footer-chats">
+              <a href="https://max.ru/u/f9LHodD0cOIT0VccJN0rAumpwBpoOjVRFpXMM5znHhc2SBPJiB9pDtbRqnQ" target="_blank" rel="noopener noreferrer">MAX</a>
+              <a href="https://wa.me/79657745112" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+            <a href="mailto:voyage-spb@mail.ru">voyage-spb@mail.ru</a>
+          </div>
+          <div class="footer-column footer-store">
+            <h2>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              Магазин
+            </h2>
+            <a href="#contacts">Маршала Говорова, 10<span aria-hidden="true">↗</span></a>
+            <span>Санкт-Петербург · Круглосуточно</span>
+          </div>
         </div>
         <div class="footer-bottom">
-          <span>© <span data-year>2026</span> ООО «ВОЯЖ-СПБ»</span
-          ><span>ИНН 7805137025 · ОГРН 1027802755287</span
-          ><a href="downloads/voyazh-spb-requisites.pdf" download>Реквизиты компании</a>
-        </div>
-        <div class="footer-privacy">
-          <a href="privacy.html">Конфиденциальность</a>
-          <button class="analytics-settings" type="button" hidden>Настройки аналитики</button>
+          <div class="footer-legal">
+            <span>© <span data-year>2026</span> ООО «ВОЯЖ-СПБ»</span>
+            <span>ИНН 7805137025 · ОГРН 1027802755287</span>
+          </div>
+          <div class="footer-links">
+            <a class="footer-requisites" href="downloads/voyazh-spb-requisites.pdf?v=2" download>Реквизиты компании</a>
+            <a href="privacy.html">Конфиденциальность</a>
+            <button class="analytics-settings" type="button" hidden>Настройки аналитики</button>
+          </div>
+          <a href="#" class="back-top" aria-label="В начало страницы"><span>Наверх</span> <span aria-hidden="true">↑</span></a>
         </div>
       </div>
+      <nav class="mobile-contact-bar" aria-label="Быстрая связь с магазином">
+        <a class="button button-primary" href="tel:+79657745112">
+          <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.08 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.9Z" />
+          </svg>
+          Позвонить
+        </a>
+        <a class="button button-dark" href="https://max.ru/u/f9LHodD0cOIT0VccJN0rAumpwBpoOjVRFpXMM5znHhc2SBPJiB9pDtbRqnQ" target="_blank" rel="noopener noreferrer">
+          <svg class="button-icon button-icon-brand" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M50.7571 0.261719C78.2929 0.261719 99.8857 22.5974 99.8857 50.1474C99.8857 77.6974 77.6071 99.4903 51.0214 99.4903C41.5857 99.4903 37.0143 98.1617 29.65 92.9474C29.1429 92.5903 28.45 92.6831 28.0214 93.1403C22.3571 99.1831 7.85 103.426 7.18571 95.176C7.18571 80.7903 0 71.4474 0 49.876C0 21.5546 23.2214 0.261719 50.7571 0.261719ZM51.5286 24.8117C38.4643 24.126 28.2643 33.1974 26.0143 47.3831C24.15 59.1332 27.45 73.4546 30.2786 74.176C31.4786 74.4832 34.3571 72.276 36.4571 70.2974C36.85 69.926 37.45 69.8617 37.9071 70.1474C41.1786 72.1474 44.8786 73.6474 48.9571 73.8617C62.3714 74.5617 74.2571 64.0617 74.9643 50.6474C75.6643 37.2331 64.9429 25.5046 51.5286 24.8046V24.8117Z" />
+          </svg>
+          Написать в MAX
+        </a>
+      </nav>
     </footer>
-    <!-- Закреплённые действия на телефоне -->
-    <div class="mobile-contact-bar">
-      <a class="button button-primary" href="tel:+78127472670"
-        ><svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path
-            d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.08 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.9Z"
-          /></svg
-        >Позвонить</a
-      ><a class="button button-secondary" href="#contacts"
-        >Как добраться
-        <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M7 17 17 7M7 7h10v10" /></svg
-      ></a>
-    </div>
     <section
       class="analytics-banner"
       id="analytics-banner"

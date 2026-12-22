@@ -36,12 +36,17 @@ def add_analytics(page):
         page = page.replace("  </head>", script + "\n  </head>")
     if 'id="analytics-banner"' not in page:
         page = page.replace("  </body>", (DATA / "analytics.html").read_text() + "  </body>")
-    if 'class="analytics-settings"' not in page:
-        page = page.replace("    </footer>", '''      <div class="container footer-privacy">
-        <a href="privacy.html">Конфиденциальность</a>
-        <button class="analytics-settings" type="button" hidden>Настройки аналитики</button>
-      </div>
-    </footer>''')
+    return page
+
+
+FOOTER = re.compile(r"    <footer\b.*?</footer>", re.S)
+
+
+def with_footer(page, footer):
+    """Обновить общий подвал вместе с закреплёнными кнопками без клиентского JS."""
+    page, count = FOOTER.subn(lambda _: footer, page)
+    if count != 1:
+        raise ValueError("На странице должен быть ровно один подвал")
     return page
 
 
@@ -119,8 +124,18 @@ def build():
             raise ValueError(f"Отсутствует иллюстрация группы {slug}")
         if any(other not in GROUPS or other == slug for other in group["related"]):
             raise ValueError(f"Проверьте связи группы {slug}")
+    home = (SITE / "index.html").read_text()
+    footer = FOOTER.search(home)[0].replace('href="#contacts"', 'href="index.html#contacts"')
+    # Ссылки для быстрого звонка и MAX берём из мобильной панели главной.
+    actions = footer.split('<nav class="mobile-contact-bar"', 1)[1]
+    nested_footer = re.sub(r'(href|src)="(index\.html|privacy\.html|downloads/|assets/)', r'\1="../\2', footer)
+    privacy = SITE / "privacy.html"
+    privacy_footer = footer.replace('href="privacy.html">Конфиденциальность', 'href="index.html">На главную')
+    privacy.write_text(with_footer(privacy.read_text(), privacy_footer))
+
     index = SITE / "catalog.html"
-    html = replace_block(add_analytics(index.read_text()), "catalog-groups", render_sections())
+    html = with_footer(add_analytics(index.read_text()), footer)
+    html = replace_block(html, "catalog-groups", render_sections())
     options = ['            <option value="">Все категории</option>'] + [
         f'            <option value="{key}">{escape(section["title"])}</option>'
         for key, section in SECTIONS.items()
@@ -134,13 +149,11 @@ def build():
                              '<button class="group-submit" type="submit">Найти</button>', toolbar)
     assert count == 1, "Проверьте разметку кнопки формы каталога"
     header = re.search(r"    <header\b.*?</header>", html, re.S)[0]
-    footer = re.search(r"    <footer\b.*?</footer>", html, re.S)[0]
-    contact = (SITE / BATTERY).read_text()
     layout = dict(template=Template((DATA / "group.html").read_text()), toolbar=toolbar,
                   header=header.replace('href="./"', 'href="../"').replace('src="assets/', 'src="../assets/'),
-                  footer=footer.replace('href="index.html', 'href="../index.html').replace('href="privacy.html"', 'href="../privacy.html"'),
-                  phone=re.search(r'href="(tel:[^"]+)"', header)[1],
-                  messenger=re.search(r'href="(https://max.ru/[^"]+)"', contact)[1])
+                  footer=nested_footer,
+                  phone=re.search(r'href="(tel:[^"]+)"', actions)[1],
+                  messenger=re.search(r'href="(https://max\.ru/[^"]+)"', actions)[1])
     (SITE / "catalog").mkdir(exist_ok=True)
     for section in SECTIONS.values():
         for slug, group in section["groups"].items():
@@ -148,7 +161,8 @@ def build():
                 (SITE / group_path(slug)).write_text(render_group(slug, group, section, layout))
     for path in [BATTERY, KIT]:
         page = SITE / path
-        page.write_text(replace_block(add_analytics(page.read_text()), "group-toolbar", toolbar))
+        html = with_footer(add_analytics(page.read_text()), footer)
+        page.write_text(replace_block(html, "group-toolbar", toolbar))
     sitemap = SITE / "sitemap.xml"
     sitemap.write_text(replace_block(sitemap.read_text(), "groups",
         "\n".join(f"  <url><loc>{BASE}{group_path(slug)}</loc></url>"

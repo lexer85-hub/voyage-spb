@@ -92,6 +92,40 @@ function initAdvantages() {
   sync();
 }
 
+/** Текст ID остаётся доступным для выделения и без доступа к буферу обмена. */
+function initEdoCopy() {
+  if (!navigator.clipboard?.writeText) return;
+
+  for (const id of document.querySelectorAll(".requisites-edo code")) {
+    const operator = id.closest("div").querySelector("dt").firstChild.textContent.trim();
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "copy-id";
+    button.title = "Скопировать ID ЭДО — " + operator;
+    button.setAttribute("aria-label", button.title);
+    button.innerHTML = `
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1" />
+      </svg><span role="status"></span>`;
+    const status = button.querySelector("span");
+    let timer;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(id.textContent);
+        status.textContent = "ID скопирован";
+      } catch {
+        window.getSelection()?.selectAllChildren(id);
+        status.textContent = "Скопируйте выделенный ID";
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => (status.textContent = ""), 2300);
+    });
+    id.after(button);
+  }
+}
+
+initEdoCopy();
 initMobileMenu();
 initCatalogue();
 initAdvantages();

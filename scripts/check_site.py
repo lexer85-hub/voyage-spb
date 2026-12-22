@@ -62,8 +62,28 @@ def check_reference(reference, source):
         errors.append(f"{source}: отсутствует якорь #{url.fragment}")
 
 
+def check_contacts(path, max_url):
+    html = path.read_text()
+    mobile = "tel:+79657745112"
+    city = "tel:+78127472670"
+    source = path.relative_to(SITE)
+    for phone, body in re.findall(r'<a\b[^>]*href="(tel:[^"]+)"[^>]*>(.*?)</a>', html, re.S):
+        label = re.sub(r"<[^>]*>", "", body).strip()
+        expected = city if "(812)" in label else mobile
+        if phone != expected:
+            errors.append(f"{source}: ссылка «{label}» должна вести на {expected}")
+
+    bars = re.findall(r'<nav class="mobile-contact-bar"[^>]*>(.*?)</nav>', html, re.S)
+    if len(bars) != 1 or re.findall(r'href="([^"]+)"', bars[0]) != [mobile, max_url]:
+        errors.append(f"{source}: проверьте закреплённые кнопки звонка и MAX")
+
+
 parser = SiteParser()
 parser.feed((SITE / "index.html").read_text())
+profile = next((url for url in parser.references if url.startswith("https://max.ru/u/")), None)
+for page in [*SITE.glob("*.html"), *(SITE / "catalog").glob("*.html")]:
+    if not page.name.startswith(("google", "yandex_")):
+        check_contacts(page, profile)
 for identifier, count in Counter(parser.ids).items():
     if count > 1:
         errors.append(f"Повторяется id: {identifier}")
@@ -89,5 +109,5 @@ for block in parser.json_blocks:
 if errors:
     print("Проверка не пройдена:\n" + "\n".join(f"- {error}" for error in errors))
     raise SystemExit(1)
-print("OK: локальные ресурсы, якоря, ID, ARIA, изображения, iframe и JSON-LD.")
+print("OK: локальные ресурсы, якоря, ID, ARIA, изображения, iframe, JSON-LD, телефоны и панель связи.")
 print("Внешние сервисы и поведение интерфейса проверяются отдельно в браузере.")

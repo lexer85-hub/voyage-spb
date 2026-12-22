@@ -8,11 +8,20 @@
 .catalog-header .brand img {
   width: clamp(150px, 28vw, 235px);
 }
-.catalog-header > a:last-child {
-  color: #fff;
+.catalog-header .header-phones {
+  margin-left: 0;
   font-size: 14px;
-  font-weight: 800;
-  white-space: nowrap;
+}
+@media (max-width: 380px) {
+  .catalog-header {
+    gap: 8px;
+  }
+  .catalog-header .brand img {
+    width: 42vw;
+  }
+  .catalog-header .header-phones {
+    font-size: 13px;
+  }
 }
 .catalog-page {
   padding-block: clamp(30px, 5vw, 66px);
@@ -212,21 +221,6 @@
   margin: 25px 0 0;
   color: var(--muted);
   font-size: 14px;
-}
-.catalog-footer {
-  padding: 18px 0;
-  background: var(--dark);
-  color: #fff;
-}
-.catalog-footer a {
-  text-decoration: underline;
-  text-underline-offset: .22em;
-}
-.catalog-footer .container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 10px 22px;
 }
 .catalog-page [hidden] {
   display: none;

@@ -14,14 +14,6 @@
   const sortButtons = [...table.querySelectorAll('[data-oil-sort]')];
   const russianNames = new Intl.Collator('ru', { sensitivity: 'base', numeric: true });
   const decimal = new Intl.NumberFormat('ru');
-  const plural = new Intl.PluralRules('ru');
-  const textForms = { one: 'позиция', few: 'позиции', many: 'позиций', other: 'позиций' };
-
-  function normalize(value) {
-    return value.toLowerCase().replace(/ё/g, 'е')
-      .replace(/(\d{1,2})\s*[wв]\s*[-–—]?\s*(\d{2})\b/g, '$1w$2')
-      .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  }
 
   const items = [...tableBody.rows].map((row) => {
     const { category, volume } = row.dataset;
@@ -29,7 +21,7 @@
     return {
       row, category, volume, name,
       price: Number(row.querySelector('data').value),
-      search: normalize(`${name} ${decimal.format(Number(volume))} л`),
+      keywords: oilKeywords(name, row.querySelector('.oil-type').textContent, volume),
     };
   });
 
@@ -74,13 +66,13 @@
   }
 
   function render() {
-    const terms = normalize(query.value).split(' ').filter(Boolean);
+    const terms = oilTerms(query.value);
     const chosenVolumes = new Set(volumeInputs.filter((input) => input.checked).map((input) => input.value));
     let total = 0;
     for (const item of items) {
       const match = (!category.value || item.category === category.value) &&
         (!chosenVolumes.size || chosenVolumes.has(item.volume)) &&
-        terms.every((term) => item.search.includes(term));
+        matchesOil(item.keywords, terms);
       item.row.hidden = !match;
       total += Number(match);
     }
@@ -88,7 +80,7 @@
     volumeValue.textContent = checkedLabels.length > 2
       ? `Выбрано ${checkedLabels.length}`
       : checkedLabels.join(', ') || 'Любой';
-    status.textContent = `${total} ${textForms[plural.select(total)]}`;
+    status.textContent = oilCount(total);
     empty.hidden = total !== 0;
     table.hidden = total === 0;
     reset.hidden = !query.value && !chosenVolumes.size && !category.value;
@@ -139,6 +131,7 @@
   });
   window.addEventListener('hashchange', selectAnchor);
 
+  query.value = new URLSearchParams(location.search).get('oil') || '';
   sortRows();
   render();
   controls.hidden = false;

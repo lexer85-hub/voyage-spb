@@ -682,9 +682,6 @@ html {
   line-height: 1.8;
   margin: 0 0 30px;
 }
-.hero-actions {
-  flex-wrap: wrap;
-}
 .hero-art {
   position: relative;
   margin-right: -38px;
@@ -754,9 +751,6 @@ html {
   .hero-description {
     line-height: 1.8;
   }
-  .hero-actions .button-primary {
-    flex: 1;
-  }
   .hero-art {
     margin-top: 20px;
   }
@@ -774,12 +768,6 @@ html {
 }
 .hero-grid > * {
   min-width: 0;
-}
-@media (max-width: 360px) {
-  .hero-actions .button-primary {
-    padding-inline: 10px;
-    font-size: 11px;
-  }
 }
 .status-light {
   background: var(--yellow);
@@ -838,11 +826,18 @@ html {
   max-width: 840px;
   justify-self: center;
 }
-.manufacturer-list li {
+.manufacturer-list a {
   display: flex;
   align-items: center;
   flex-direction: column;
   min-width: 0;
+  border-radius: 8px;
+}
+.manufacturer-list a:focus-visible {
+  outline-color: var(--accent);
+}
+.manufacturer-list a:is(:hover, :focus-visible) .manufacturer-name {
+  color: var(--accent);
 }
 .manufacturer-list img {
   width: 128px;
@@ -993,9 +988,6 @@ html {
   .hero-description {
     font-size: 15px;
   }
-  .hero-actions .button {
-    font-size: 14px;
-  }
   .hero-art {
     width: 290px;
     margin-bottom: 24px;
@@ -1051,18 +1043,6 @@ html {
   font-size: inherit;
   line-height: 1.4;
 }
-.hero-call-number {
-  display: none;
-}
-@media (max-width: 620px) {
-  .hero-call-label {
-    display: none;
-  }
-  .hero-actions .button .hero-call-number {
-    display: inline;
-    font-size: 16px;
-  }
-}
 .hero-actions .button > svg {
   width: 26px;
   height: 26px;
@@ -1070,21 +1050,6 @@ html {
 }
 .hero-actions .button > svg:not(.icon-max) {
   stroke-width: 2;
-}
-@media (max-width: 540px) {
-  .hero-actions {
-    grid-template-columns: 1fr;
-  }
-  .hero-actions .button-primary {
-    grid-column: auto;
-  }
-  .hero-actions .button {
-    padding: 12px 10px;
-    gap: 8px;
-    font-size: 14px;
-    min-height: 56px;
-    white-space: nowrap;
-  }
 }
 .hero-actions .button,
 .hero-actions .button:disabled {
@@ -1184,16 +1149,35 @@ html {
   border-top: 1px solid #d2d6d0;
 }
 .category-content li {
-  padding: 4px 0 4px 13px;
   position: relative;
 }
-.category-content li:before {
+.category-content a {
+  display: block;
+  padding: 5px 0 5px 15px;
+}
+.category-content a::before {
   content: "";
-  width: 4px;
-  height: 4px;
-  background: #087780;
   position: absolute;
-  left: 0;
+  left: 1px;
+  top: calc(5px + .65em);
+  width: 5px;
+  height: 5px;
+  border: solid #087780;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.category-content a:is(:hover, :focus-visible) {
+  color: #087780;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+@media (max-width: 960px), (pointer: coarse) {
+  .category-content a {
+    padding-block: 11px;
+  }
+  .category-content a::before {
+    top: calc(11px + .65em);
+  }
 }
 .catalog-help {
   display: flex;
@@ -1235,9 +1219,6 @@ html {
   .catalog-help > div:nth-child(2) {
     flex: 1;
   }
-  .catalog-help .button {
-    margin-left: 55px;
-  }
 }
 @media (max-width: 540px) {
   .category-grid {
@@ -1251,9 +1232,6 @@ html {
   }
   .catalog-help p {
     line-height: 1.8;
-  }
-  .catalog-help .button {
-    margin: 4px 0 0;
   }
   .catalog-help-mark {
     width: 30px;
@@ -1269,9 +1247,6 @@ html {
 }
 .catalog-help h3 {
   font-size: 17px;
-}
-.category-content li:before {
-  top: 15px;
 }
 @media (max-width: 540px) {
   .category-content {
@@ -1334,7 +1309,6 @@ html {
 .category-content li {
   font-size: 14px;
   color: var(--muted);
-  padding-block: 5px;
 }
 .catalog-help {
   padding: 24px 28px;
@@ -1434,11 +1408,6 @@ html {
   min-height: 52px;
   font-size: 13px;
   flex-shrink: 0;
-}
-@media (max-width: 540px) {
-  .catalog-help .button {
-    width: 100%;
-  }
 }
 .category-toggle[hidden],
 .category-content[hidden] {
@@ -2719,6 +2688,7 @@ html {
 }
 
 /* Компактный подвал и панель быстрой связи */
+.site-nav .menu-whatsapp,
 .mobile-contact-bar {
   display: none;
 }
@@ -2726,6 +2696,26 @@ html {
   html {
     --contact-bar-height: calc(64px + env(safe-area-inset-bottom, 0px));
     scroll-padding-bottom: calc(var(--contact-bar-height) + 12px);
+  }
+  /* Звонок и MAX доступны в закреплённой панели на всех страницах. */
+  .hero-actions,
+  main a[href^="tel:"],
+  main a[href^="https://max.ru/"] {
+    display: none;
+  }
+  .site-nav .menu-whatsapp {
+    display: flex;
+  }
+  .hero-description,
+  .catalog-page .catalog-empty p {
+    margin-bottom: 0;
+  }
+  /* Отступ нужен только оставшимся ссылкам на прайс или соседнюю группу. */
+  .catalog-detail .catalog-detail-actions {
+    margin-top: 0;
+  }
+  .catalog-detail-actions > a {
+    margin-top: 16px;
   }
   .footer {
     padding-bottom: var(--contact-bar-height);
@@ -2765,6 +2755,18 @@ html {
     width: 20px;
     height: 20px;
     flex-basis: 20px;
+  }
+}
+
+/* В альбомной ориентации на широком сенсорном экране меню уже раскрыто. */
+@media screen and (min-width: 961px) and (pointer: coarse) and (max-height: 540px) {
+  .site-nav {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0 18px;
+  }
+  .site-nav a {
+    padding-block: 9px;
   }
 }
 

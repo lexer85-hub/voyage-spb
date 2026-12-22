@@ -26,7 +26,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=layout-1" />
+    <link rel="stylesheet" href="styles.css?v=mobile-contacts-1" />
     <script src="navigation.js?v=layout-1" defer></script>
     <script src="script.js?v=layout-1" defer></script>
     <script src="analytics.js?v=20261122-catalog-group-names" defer></script>
@@ -102,6 +102,7 @@
             <a href="#advantages">О магазине</a>
             <a href="#business">Для бизнеса</a>
             <a href="#contacts">Контакты</a>
+            <a class="menu-whatsapp" href="https://wa.me/79657745112" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </nav>
           <a class="header-location" href="#contacts">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -146,8 +147,7 @@
                   <path
                     d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.08 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.9Z"
                   /></svg
-                ><span class="hero-call-label">Позвонить в магазин</span>
-                <span class="hero-call-number">+7 (965) 774-51-12</span></a
+                ><span>Позвонить в магазин</span></a
               ><a
                 class="button button-secondary"
                 href="https://max.ru/u/f9LHodD0cOIT0VccJN0rAumpwBpoOjVRFpXMM5znHhc2SBPJiB9pDtbRqnQ"
@@ -207,31 +207,37 @@
             </div>
             <ul class="manufacturer-list" aria-label="Автомобильные заводы">
               <li>
-                <img
-                  src="assets/manufacturer-vaz.svg?v=white"
-                  width="128"
-                  height="76"
-                  alt="Логотип ВАЗ — LADA"
-                />
-                <span class="manufacturer-name">Волжский <span>автозавод</span></span>
+                <a href="catalog/vaz-parts.html" aria-label="Запчасти для ВАЗ и LADA">
+                  <img
+                    src="assets/manufacturer-vaz.svg?v=white"
+                    width="128"
+                    height="76"
+                    alt="Логотип ВАЗ — LADA"
+                  />
+                  <span class="manufacturer-name">Волжский <span>автозавод</span></span>
+                </a>
               </li>
               <li>
-                <img
-                  src="assets/manufacturer-gaz.svg?v=bolder-20261022"
-                  width="128"
-                  height="76"
-                  alt="Логотип ГАЗ"
-                />
-                <span class="manufacturer-name">Горьковский <span>автозавод</span></span>
+                <a href="catalog/gaz-parts.html" aria-label="Запчасти для ГАЗ">
+                  <img
+                    src="assets/manufacturer-gaz.svg?v=bolder-20261022"
+                    width="128"
+                    height="76"
+                    alt="Логотип ГАЗ"
+                  />
+                  <span class="manufacturer-name">Горьковский <span>автозавод</span></span>
+                </a>
               </li>
               <li>
-                <img
-                  src="assets/manufacturer-uaz.svg?v=white"
-                  width="128"
-                  height="76"
-                  alt="Логотип УАЗ"
-                />
-                <span class="manufacturer-name">Ульяновский <span>автозавод</span></span>
+                <a href="catalog/uaz-parts.html" aria-label="Запчасти для УАЗ">
+                  <img
+                    src="assets/manufacturer-uaz.svg?v=white"
+                    width="128"
+                    height="76"
+                    alt="Логотип УАЗ"
+                  />
+                  <span class="manufacturer-name">Ульяновский <span>автозавод</span></span>
+                </a>
               </li>
             </ul>
           </div>
@@ -261,12 +267,12 @@
               </div>
               <div class="category-content">
                 <ul>
-                  <li>Поршни и кольца</li>
-                  <li>Головки блока цилиндров</li>
-                  <li>Прокладки и сальники</li>
-                  <li>Ремни, цепи ГРМ и натяжные ролики</li>
-                  <li>Топливные насосы и форсунки</li>
-                  <li>Турбины и компрессоры</li>
+                  <li><a href="catalog/pistons-and-rings.html">Поршни и кольца</a></li>
+                  <li><a href="catalog/cylinder-heads.html">Головки блока цилиндров</a></li>
+                  <li><a href="catalog/engine-gaskets-seals.html">Прокладки и сальники</a></li>
+                  <li><a href="catalog/timing-belts-chains.html">Ремни, цепи ГРМ и натяжные ролики</a></li>
+                  <li><a href="catalog/fuel-pumps-injectors.html">Топливные насосы и форсунки</a></li>
+                  <li><a href="catalog/turbochargers-compressors.html">Турбины и компрессоры</a></li>
                 </ul>
               </div>
             </article>
@@ -282,12 +288,12 @@
               </div>
               <div class="category-content">
                 <ul>
-                  <li>Диски и корзины сцепления</li>
-                  <li>Выжимные подшипники</li>
-                  <li>Карданные валы</li>
-                  <li>Механизмы переключения передач</li>
-                  <li>ШРУСы и пыльники</li>
-                  <li>Подшипники и сальники КПП</li>
+                  <li><a href="catalog/clutch-components.html">Диски и корзины сцепления</a></li>
+                  <li><a href="catalog/clutch-components.html">Выжимные подшипники</a></li>
+                  <li><a href="catalog/drive-shafts.html">Карданные валы</a></li>
+                  <li><a href="catalog/gearshift-mechanisms.html">Механизмы переключения передач</a></li>
+                  <li><a href="catalog/cv-joints-boots.html">ШРУСы и пыльники</a></li>
+                  <li><a href="catalog/transmission.html">Подшипники и сальники КПП</a></li>
                 </ul>
               </div>
             </article>
@@ -303,12 +309,12 @@
               </div>
               <div class="category-content">
                 <ul>
-                  <li>Амортизаторы и стойки</li>
-                  <li>Пыльники, опоры и отбойники амортизаторов</li>
-                  <li>Пружины и стабилизаторы</li>
-                  <li>Рычаги и сайлентблоки</li>
-                  <li>Ступичные подшипники</li>
-                  <li>Шаровые опоры</li>
+                  <li><a href="catalog/shocks-and-struts.html">Амортизаторы и стойки</a></li>
+                  <li><a href="catalog/shocks-and-struts.html">Пыльники, опоры и отбойники амортизаторов</a></li>
+                  <li><a href="catalog/springs-and-stabilizers.html">Пружины и стабилизаторы</a></li>
+                  <li><a href="catalog/suspension-arms-bushes.html">Рычаги и сайлентблоки</a></li>
+                  <li><a href="catalog/wheel-bearings.html">Ступичные подшипники</a></li>
+                  <li><a href="catalog/suspension.html">Шаровые опоры</a></li>
                 </ul>
               </div>
             </article>
@@ -324,14 +330,14 @@
               </div>
               <div class="category-content">
                 <ul>
-                  <li>Тормозные колодки и диски</li>
-                  <li>Суппорты и ремкомплекты</li>
-                  <li>Тормозные шланги</li>
-                  <li>Тормозные барабаны</li>
-                  <li>Главные тормозные цилиндры</li>
-                  <li>Рабочие тормозные цилиндры</li>
-                  <li>Вакуумные усилители тормозов</li>
-                  <li>Тормозные трубки и штуцеры</li>
+                  <li><a href="catalog/brake-pads-discs.html">Тормозные колодки и диски</a></li>
+                  <li><a href="catalog/calipers-and-repair-kits.html">Суппорты и ремкомплекты</a></li>
+                  <li><a href="catalog/brake-hoses.html">Тормозные шланги</a></li>
+                  <li><a href="catalog/braking-system.html">Тормозные барабаны</a></li>
+                  <li><a href="catalog/braking-system.html">Главные тормозные цилиндры</a></li>
+                  <li><a href="catalog/braking-system.html">Рабочие тормозные цилиндры</a></li>
+                  <li><a href="catalog/braking-system.html">Вакуумные усилители тормозов</a></li>
+                  <li><a href="catalog/braking-system.html">Тормозные трубки и штуцеры</a></li>
                 </ul>
               </div>
             </article>
@@ -347,14 +353,14 @@
               </div>
               <div class="category-content">
                 <ul>
-                  <li>Генераторы и стартеры</li>
-                  <li>Аккумуляторы</li>
-                  <li>Свечи и катушки зажигания</li>
-                  <li>Свечи накаливания</li>
-                  <li>Фары, лампы и указатели поворотов</li>
-                  <li>Реле, датчики и предохранители</li>
-                  <li>Провода и разъёмы</li>
-                  <li>Замки зажигания</li>
+                  <li><a href="catalog/alternators-and-starters.html">Генераторы и стартеры</a></li>
+                  <li><a href="akkumulyatory.html">Аккумуляторы</a></li>
+                  <li><a href="catalog/ignition-and-glow-plugs.html">Свечи и катушки зажигания</a></li>
+                  <li><a href="catalog/ignition-and-glow-plugs.html">Свечи накаливания</a></li>
+                  <li><a href="catalog/headlights-and-bulbs.html">Фары, лампы и указатели поворотов</a></li>
+                  <li><a href="catalog/relays-sensors-fuses.html">Реле, датчики и предохранители</a></li>
+                  <li><a href="catalog/electrical-system.html">Провода и разъёмы</a></li>
+                  <li><a href="catalog/electrical-system.html">Замки зажигания</a></li>
                 </ul>
               </div>
             </article>
@@ -368,14 +374,14 @@
               </div>
               <div class="category-content">
                 <ul>
-                  <li>Радиаторы и крышки</li>
-                  <li>Водяные насосы (помпы)</li>
-                  <li>Вентиляторы охлаждения</li>
-                  <li>Патрубки и шланги</li>
-                  <li>Радиаторы отопителя</li>
-                  <li>Компрессоры кондиционера</li>
-                  <li>Испарители и конденсаторы</li>
-                  <li>Воздуховоды</li>
+                  <li><a href="catalog/radiators-and-caps.html">Радиаторы и крышки</a></li>
+                  <li><a href="catalog/water-pumps.html">Водяные насосы (помпы)</a></li>
+                  <li><a href="catalog/radiator-fans.html">Вентиляторы охлаждения</a></li>
+                  <li><a href="catalog/coolant-hoses.html">Патрубки и шланги</a></li>
+                  <li><a href="catalog/heater-cores.html">Радиаторы отопителя</a></li>
+                  <li><a href="catalog/air-conditioning-compressors.html">Компрессоры кондиционера</a></li>
+                  <li><a href="catalog/evaporators-condensers.html">Испарители и конденсаторы</a></li>
+                  <li><a href="catalog/air-ducts-cabin-filters.html">Воздуховоды</a></li>
                 </ul>
               </div>
             </article>
@@ -389,13 +395,13 @@
               </div>
               <div class="category-content">
                 <ul>
-                  <li>Глушители и резонаторы</li>
-                  <li>Катализаторы и пламегасители</li>
-                  <li>Лямбда-зонды</li>
-                  <li>Прокладки и крепления выхлопной системы</li>
-                  <li>Выпускные коллекторы</li>
-                  <li>Приёмные и соединительные трубы</li>
-                  <li>Гофры выхлопной системы</li>
+                  <li><a href="catalog/mufflers-and-resonators.html">Глушители и резонаторы</a></li>
+                  <li><a href="catalog/catalytic-converters.html">Катализаторы и пламегасители</a></li>
+                  <li><a href="catalog/oxygen-sensors.html">Лямбда-зонды</a></li>
+                  <li><a href="catalog/exhaust-gaskets-mounts.html">Прокладки и крепления выхлопной системы</a></li>
+                  <li><a href="catalog/exhaust-system.html">Выпускные коллекторы</a></li>
+                  <li><a href="catalog/exhaust-system.html">Приёмные и соединительные трубы</a></li>
+                  <li><a href="catalog/exhaust-system.html">Гофры выхлопной системы</a></li>
                 </ul>
               </div>
             </article>
@@ -411,13 +417,13 @@
               </div>
               <div class="category-content">
                 <ul>
-                  <li>Моторные и трансмиссионные масла</li>
-                  <li>Антифризы и тормозные жидкости</li>
-                  <li>Масляные, воздушные и салонные фильтры</li>
-                  <li>Щётки стеклоочистителя</li>
-                  <li>Крепёж и хомуты</li>
-                  <li>Средства для кузова и салона</li>
-                  <li>Присадки и освежители воздуха</li>
+                  <li><a href="catalog/oils-coolant-brake-fluid.html#oil-prices">Моторные и трансмиссионные масла</a></li>
+                  <li><a href="catalog/oils-coolant-brake-fluid.html">Антифризы и тормозные жидкости</a></li>
+                  <li><a href="catalog/oil-and-air-filters.html">Масляные, воздушные и салонные фильтры</a></li>
+                  <li><a href="catalog/wiper-blades.html">Щётки стеклоочистителя</a></li>
+                  <li><a href="catalog/gaskets-fasteners-clamps.html">Крепёж и хомуты</a></li>
+                  <li><a href="catalog/automotive-chemicals.html">Средства для кузова и салона</a></li>
+                  <li><a href="catalog/automotive-chemicals.html">Присадки и освежители воздуха</a></li>
                 </ul>
               </div>
             </article>
@@ -433,13 +439,13 @@
               </div>
               <div class="category-content">
                 <ul>
-                  <li>Зеркала и стёкла</li>
-                  <li>Молдинги и накладки</li>
-                  <li>Решётки радиатора</li>
-                  <li>Чехлы и коврики</li>
-                  <li>Багажники и крепления</li>
-                  <li>Зарядные устройства и инверторы</li>
-                  <li>Инструменты и дорожные аксессуары</li>
+                  <li><a href="catalog/mirrors-and-glass.html">Зеркала и стёкла</a></li>
+                  <li><a href="catalog/body-mouldings.html">Молдинги и накладки</a></li>
+                  <li><a href="catalog/radiator-grilles.html">Решётки радиатора</a></li>
+                  <li><a href="catalog/seat-covers-mats.html">Чехлы и коврики</a></li>
+                  <li><a href="catalog/roof-racks.html">Багажники и крепления</a></li>
+                  <li><a href="catalog/battery-chargers.html">Зарядные устройства и инверторы</a></li>
+                  <li><a href="catalog/accessories.html">Инструменты и дорожные аксессуары</a></li>
                 </ul>
               </div>
             </article>

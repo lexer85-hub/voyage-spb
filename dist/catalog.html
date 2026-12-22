@@ -7,10 +7,11 @@
     <meta name="description" content="Каталог запчастей и автотоваров для ВАЗ, ГАЗ и УАЗ. Уточните цену и наличие в круглосуточном магазине Вояж-СПб на Маршала Говорова, 10." />
     <link rel="canonical" href="https://xn----btbbq3bin3i.xn--p1ai/catalog.html" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=single-cyan" />
-    <link rel="stylesheet" href="styles.css?v=layout-1" />
+    <link rel="stylesheet" href="styles.css?v=mobile-contacts-1" />
     <script src="navigation.js?v=layout-1" defer></script>
-    <link rel="stylesheet" href="catalog.css?v=layout-1" />
-    <script src="catalog.js?v=sticky-search" defer></script>
+    <link rel="stylesheet" href="catalog.css?v=assortment-2" />
+    <script src="oil-search.js?v=1" defer></script>
+    <script src="catalog.js?v=assortment-2" defer></script>
     <script src="analytics.js?v=20261122-catalog-group-names" defer></script>
   </head>
   <body>
@@ -38,6 +39,7 @@
             <a href="index.html#advantages">О магазине</a>
             <a href="index.html#business">Для бизнеса</a>
             <a href="index.html#contacts">Контакты</a>
+            <a class="menu-whatsapp" href="https://wa.me/79657745112" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </nav>
           <a class="header-location" href="index.html#contacts">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -71,7 +73,7 @@
         <label class="catalog-query">
           <span class="catalog-field-label">Поиск по каталогу</span>
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>
-          <input id="catalog-search" name="q" type="search" enterkeyhint="search" placeholder="Название детали или группы" />
+          <input id="catalog-search" name="q" type="search" enterkeyhint="search" placeholder="Деталь, группа или марка масла" />
         </label>
         <label class="catalog-select">
           <span class="catalog-field-label">Категория</span>
@@ -104,8 +106,10 @@
         <p>Запчасти и автотовары для ВАЗ, ГАЗ и УАЗ. Назовите модель и год выпуска автомобиля или номер детали, чтобы уточнить цену и наличие.</p>
       </div>
       <nav class="catalog-quick-links" aria-label="Разделы каталога">
-        <a href="akkumulyatory.html">Аккумуляторы для ВАЗ, ГАЗ и УАЗ</a>
+        <a href="catalog/oils-coolant-brake-fluid.html#oil-prices">Масла и цены</a>
+        <a href="akkumulyatory.html">Аккумуляторы</a>
         <a id="maintenance-kit-link" href="komplekt-dlya-to.html">Комплект для ТО</a>
+        <a href="#manufacturer-guides">Руководства ГАЗ, LADA и УАЗ</a>
       </nav>
       <p class="catalog-status" id="catalog-status" role="status" aria-atomic="true"></p>
       <div class="catalog-empty" hidden>
@@ -113,57 +117,60 @@
         <p>Попробуйте поиск по названию детали без модели автомобиля или выберите все категории.</p>
         <a href="tel:+79657745112">Уточнить наличие по телефону</a>
       </div>
+    <!-- oil-index:start -->
+    <script type="application/json" id="oil-index">[["Castrol Magnatec 10W-40 полусинтетическое", "Моторное", "1", 1020], ["Castrol Magnatec 10W-40 полусинтетическое", "Моторное", "4", 3880], ["Castrol Magnatec 5W-30 синтетическое", "Моторное", "1", 1430], ["Castrol Magnatec 5W-30 синтетическое", "Моторное", "4", 4850], ["Castrol Magnatec 5W-40 синтетическое", "Моторное", "1", 1450], ["ELF Evolution 900 NF 5W-40 синтетическое", "Моторное", "1", 1195], ["ELF Evolution 900 NF 5W-40 синтетическое", "Моторное", "4", 4850], ["HighWay 4Т 10W-40 API SJ/CF полусинтетическое", "Моторное", "1", 680], ["Luxe М-12ТП 2-Т минеральное", "Моторное", "1", 440], ["Luxe Супер 2Т полусинтетическое", "Моторное", "1", 495], ["Mannol Classic 10W-40 полусинтетическое", "Моторное", "1", 730], ["Mannol Classic 10W-40 полусинтетическое", "Моторное", "4", 2590], ["Mannol Diesel Extra 10W-40 полусинтетическое", "Моторное", "1", 840], ["Mannol Diesel Extra 10W-40 полусинтетическое", "Моторное", "5", 3360], ["Mannol Molibden 10W-40 полусинтетическое", "Моторное", "1", 820], ["Mannol Molibden 10W-40 полусинтетическое", "Моторное", "4", 2650], ["Mobil 10W-40", "Моторное", "1", 910], ["Mobil 10W-40", "Моторное", "4", 3750], ["Mobil Super 2000 10W-40", "Моторное", "4", 3720], ["Mobil Super 3000 5W-30 Formula FE", "Моторное", "1", 1070], ["Mobil Super 3000 5W-30 Formula FE", "Моторное", "4", 4890], ["Mobil Super 3000 5W-40", "Моторное", "4", 4340], ["Rolf Energy 10W-40 SL / CF", "Моторное", "1", 670], ["Rolf GT 5W-30 SN / CF", "Моторное", "1", 970], ["Rolf GT 5W-30 SN / CF", "Моторное", "4", 3230], ["Rolf GT 5W-40 SN / CF", "Моторное", "1", 1030], ["Rolf GT 5W-40 SN / CF", "Моторное", "4", 3130], ["Shell Helix HX7+ 10W-40", "Моторное", "1", 1095], ["Shell Helix HX7+ 10W-40", "Моторное", "4", 3490], ["Shell Helix HX8 5W-40", "Моторное", "1", 1390], ["Shell Helix HX8 5W-30", "Моторное", "4", 4080], ["Shell Helix HX8 5W-40", "Моторное", "4", 4980], ["Sintec Platinum 5W-30 API SL/CF синтетическое", "Моторное", "1", 895], ["Sintec Platinum 5W-30 API SL/CF синтетическое", "Моторное", "4", 2590], ["Sintec Platinum 5W-40 API SN/CF синтетическое", "Моторное", "1", 950], ["Sintec Platinum 5W-40 API SN/CF синтетическое", "Моторное", "4", 2890], ["Sintec Супер 10W-40 API SG/CD", "Моторное", "1", 450], ["Sintec Супер 10W-40 API SG/CD", "Моторное", "5", 2040], ["ZIC Х5 10W-40 полусинтетическое", "Моторное", "4", 2480], ["ZIC Х5 10W-40 полусинтетическое", "Моторное", "6", 4140], ["ZIC Х5. 10W-40 полусинтетическое Дизель", "Моторное", "1", 740], ["ZIC Х5. 10W-40 полусинтетическое Дизель", "Моторное", "4", 2660], ["ZIC Х5. 10W-40 полусинтетическое Дизель", "Моторное", "6", 4220], ["ZIC Х9 5W-40 синтетическое", "Моторное", "1", 1230], ["ZIC Х9 5W-40 синтетическое", "Моторное", "4", 4740], ["ГАЗпром Диз Extra 10W-40", "Моторное", "1", 440], ["ГАЗпром Диз Extra 10W-40", "Моторное", "10", 4120], ["ГАЗпром Диз Extra 10W-40", "Моторное", "5", 2080], ["ГАЗпром Диз Прем 10W-40", "Моторное", "4", 2190], ["ГАЗпром Диз Прем 10W-40", "Моторное", "5", 2620], ["ГАЗпром Прем L 10W-40 SL/CF", "Моторное", "1", 480], ["ГАЗпром Прем L 10W-40 SL/CF", "Моторное", "5", 2160], ["ГАЗпром Прем N 5W-40 синтетическое SN/CF", "Моторное", "1", 820], ["ГАЗпром Прем N 5W-40 синтетическое SN/CF", "Моторное", "4", 2920], ["ГАЗпром Супер 10W-40 SG/CD", "Моторное", "1", 440], ["ГАЗпром Супер 10W-40 SG/CD", "Моторное", "5", 2060], ["Лукойл Genesis Armortech 5W-40 SQ/CF синтетическое", "Моторное", "1", 1290], ["Лукойл Genesis Armortech 5W-40 SQ/CF. синтетическое", "Моторное", "4", 4040], ["Лукойл Авангард 10W-40 дизель CF-4/SG полусинтетическое", "Моторное", "5", 2380], ["Лукойл Авангард Экстра Дизель 10W-40 CH-4/CG-4/SJ полусинтетическое", "Моторное", "5", 2540], ["Лукойл Люкс 5W-30 SL/CF синтетическое", "Моторное", "1", 830], ["Лукойл Люкс 5W-30 SL/CF синтетическое", "Моторное", "4", 2840], ["Лукойл Люкс 5W-40 SL/CF полусинтетическое", "Моторное", "1", 690], ["Лукойл Люкс 5W-40 SL/CF полусинтетическое", "Моторное", "4", 2280], ["Лукойл Люкс 5W-40 SN/CF синтетическое", "Моторное", "1", 990], ["Лукойл Люкс 5W-40 SN/CF синтетическое", "Моторное", "4", 2890], ["Лукойл Супер 10W-40 SG/CD", "Моторное", "1", 470], ["Лукойл Супер 10W-40 SG/CD", "Моторное", "5", 1640], ["Лукойл Супер 15W-40 SG/CD", "Моторное", "1", 495], ["Лукойл Супер 15W-40 SG/CD", "Моторное", "5", 1680], ["Лукойл Супер 5W-40 SG/CD полусинтетическое", "Моторное", "1", 695], ["Лукойл Супер 5W-40 SG/CD полусинтетическое", "Моторное", "5", 2150], ["М-10Г2к", "Моторное", "10", 2070], ["М-10Г2к", "Моторное", "5", 1030], ["М-10ДМ", "Моторное", "10", 1390], ["М-8", "Моторное", "1", 250], ["М-8", "Моторное", "5", 995], ["Роснефть Maxtec 10W-40 полусинтетическое", "Моторное", "1", 510], ["Роснефть Maxtec 10W-40 полусинтетическое", "Моторное", "4", 1750], ["Роснефть Ultratec 5W-40 синтетическое", "Моторное", "1", 950], ["Роснефть Ultratec 5W-40 синтетическое", "Моторное", "4", 3060], ["ZIC G-5 80W-90", "Трансмиссионное", "1", 940], ["ZIC G-5 80W-90", "Трансмиссионное", "4", 2970], ["ZIC G-FF 75W-85", "Трансмиссионное", "1", 1050], ["ZIC G-FF 75W-85", "Трансмиссионное", "4", 3190], ["ZIC GFT 75W-90", "Трансмиссионное", "1", 1440], ["ZIC GFT 75W-90", "Трансмиссионное", "4", 4360], ["ГАЗпром 80W-85 GL-4 полусинтетическое", "Трансмиссионное", "1", 590], ["ГАЗпром 80W-85 GL-4 полусинтетическое", "Трансмиссионное", "4", 1960], ["ГАЗпром 80W-90 GL-4 полусинтетическое", "Трансмиссионное", "1", 570], ["ГАЗпром 80W-90 GL-4 полусинтетическое", "Трансмиссионное", "4", 1890], ["ГАЗпром 80W-90 GL-5 полусинтетическое", "Трансмиссионное", "1", 570], ["ГАЗпром 80W-90 GL-5 полусинтетическое", "Трансмиссионное", "4", 1930], ["ГАЗпром Супер-Т-3 85W-90 GL-5", "Трансмиссионное", "1", 620], ["ГАЗпром Супер-Т-3 85W-90 GL-5", "Трансмиссионное", "4", 1990], ["Лукойл ТМ-4 75W-90 GL-4 полусинтетическое", "Трансмиссионное", "1", 930], ["Лукойл ТМ-4 75W-90 GL-4 полусинтетическое", "Трансмиссионное", "4", 3100], ["Лукойл ТМ-4 80W-90 GL-4", "Трансмиссионное", "1", 520], ["Лукойл ТМ-5 75W-90 GL-5 полусинтетическое", "Трансмиссионное", "1", 995], ["Лукойл ТМ-5 75W-90 GL-5 полусинтетическое", "Трансмиссионное", "4", 3260], ["Лукойл ТМ-5 80W-90 GL-5", "Трансмиссионное", "1", 540], ["Лукойл ТМ-5 80W-90 GL-5", "Трансмиссионное", "4", 1750], ["Роснефть Hypoid 80W-90 GL-5", "Трансмиссионное", "1", 550], ["Роснефть Hypoid 80W-90 GL-5", "Трансмиссионное", "4", 1950], ["Роснефть MT 75W-90 GL-4 полусинтетическое", "Трансмиссионное", "1", 890], ["Роснефть MT 75W-90 GL-4 полусинтетическое", "Трансмиссионное", "4", 3590], ["ТМ 5-18 / ТАД-17", "Трансмиссионное", "1", 285], ["ТМ 5-18 / ТАД-17", "Трансмиссионное", "10", 2400], ["ТМ 5-18 / ТАД-17", "Трансмиссионное", "3", 790], ["ТЭП-15", "Трансмиссионное", "10", 1980], ["ТЭП-15", "Трансмиссионное", "3", 740], ["HighWay ATF Dexron II", "ATF", "1", 630], ["HighWay ATF Dexron III", "ATF", "1", 670], ["Luxe ATF Dexron II", "ATF", "1", 495], ["Luxe ATF Dexron II", "ATF", "4", 1820], ["Luxe ATF Dexron III", "ATF", "1", 570], ["Luxe ATF Dexron III", "ATF", "4", 2090], ["Mobil ATF 220 D II", "ATF", "1", 950], ["ZIC ATF-2", "ATF", "1", 1050], ["ZIC ATF-3", "ATF", "1", 1380], ["ZIC ATF-6", "ATF", "1", 1280]]</script>
+    <!-- oil-index:end -->
     <!-- catalog-groups:start -->
       <section class="catalog-section" id="engine" aria-labelledby="engine-title">
         <h2 id="engine-title">Двигатель и компоненты</h2>
         <div class="catalog-grid">
-          <article class="catalog-card" id="fuel-pumps-injectors">
+          <article class="catalog-card" id="fuel-pumps-injectors" data-assortment="Топливные насосы и форсунки">
             <img src="assets/catalog/fuel-pumps-injectors.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/fuel-pumps-injectors.html">Топливные насосы и форсунки</a></h3>
-              <p>Топливные насосы и форсунки. Подбор по модели двигателя, типу топливной системы и номеру детали.</p>
+              <p>Бензонасосы, топливные модули в сборе и форсунки для бензиновых и дизельных двигателей.</p>
             </div>
           </article>
-          <article class="catalog-card" id="turbochargers-compressors">
+          <article class="catalog-card" id="turbochargers-compressors" data-assortment="Турбины и компрессоры">
             <img src="assets/catalog/turbochargers-compressors.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/turbochargers-compressors.html">Турбины и компрессоры</a></h3>
-              <p>Турбины и компрессоры. Подбор по модели двигателя и каталожному номеру.</p>
+              <p>Турбокомпрессоры для разных модификаций двигателя. Для сверки пригодится номер с таблички.</p>
             </div>
           </article>
-          <article class="catalog-card" id="engine-gaskets-seals">
+          <article class="catalog-card" id="engine-gaskets-seals" data-assortment="Прокладки и сальники">
             <img src="assets/catalog/engine-gaskets-seals.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/engine-gaskets-seals.html">Прокладки и сальники</a></h3>
-              <p>Прокладки и сальники для герметизации узлов двигателя. Подбор по модели двигателя и месту установки.</p>
+              <p>Прокладки соединений двигателя и сальники валов. Подскажем, какие размеры нужно сверить.</p>
             </div>
           </article>
-          <article class="catalog-card" id="oil-and-air-filters">
+          <article class="catalog-card" id="oil-and-air-filters" data-assortment="Масляные, воздушные и салонные фильтры">
             <img src="assets/catalog/oil-and-air-filters.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/oil-and-air-filters.html">Масляные и воздушные фильтры</a></h3>
-              <p>Масляные и воздушные фильтры для легковых и грузовых автомобилей. Подбор по модели двигателя.</p>
+              <p>Масляные и воздушные фильтры двигателя для легковых и грузовых автомобилей.</p>
             </div>
           </article>
-          <article class="catalog-card" id="cylinder-heads">
+          <article class="catalog-card" id="cylinder-heads" data-assortment="Головки блока цилиндров">
             <img src="assets/catalog/cylinder-heads.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/cylinder-heads.html">Головки блока цилиндров</a></h3>
-              <p>Головки блока цилиндров для ремонта двигателя. Подбор по модели и каталожному номеру.</p>
+              <p>Головки блока цилиндров (ГБЦ). Уточним комплектацию и наличие клапанов и крепежа.</p>
             </div>
           </article>
-          <article class="catalog-card" id="pistons-and-rings">
+          <article class="catalog-card" id="pistons-and-rings" data-assortment="Поршни и кольца">
             <img src="assets/catalog/pistons-and-rings.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/pistons-and-rings.html">Поршни и кольца</a></h3>
-              <p>Поршни, кольца, цилиндры.</p>
+              <p>Поршни, поршневые кольца и цилиндры для ремонта двигателя.</p>
             </div>
           </article>
-          <article class="catalog-card" id="timing-belts-chains">
+          <article class="catalog-card" id="timing-belts-chains" data-assortment="Ремни, цепи ГРМ и натяжные ролики">
             <img src="assets/catalog/timing-belts-chains.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/timing-belts-chains.html">Ремни и цепи ГРМ</a></h3>
-              <p>Ремни и цепи для замены привода ГРМ. Подбор по модели и двигателю автомобиля.</p>
+              <p>Детали привода ГРМ, натяжные ролики и комплекты для замены ремня или цепи.</p>
             </div>
           </article>
         </div>
@@ -171,10 +178,10 @@
       <section class="catalog-section" id="maintenance" aria-labelledby="maintenance-title">
         <h2 id="maintenance-title">Расходные материалы</h2>
         <div class="catalog-grid">
-          <article class="catalog-card" id="gaskets-fasteners-clamps">
+          <article class="catalog-card" id="gaskets-fasteners-clamps" data-assortment="Крепёж и хомуты">
             <img src="assets/catalog/gaskets-fasteners-clamps.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
-              <h3><a href="catalog/gaskets-fasteners-clamps.html">Прокладки, крепежи, хомуты</a></h3>
+              <h3><a href="catalog/gaskets-fasteners-clamps.html">Прокладки, крепёж и хомуты</a></h3>
               <p>Прокладки для герметизации соединений, крепёж для монтажа деталей и хомуты для фиксации шлангов.</p>
             </div>
           </article>
@@ -182,21 +189,21 @@
             <img src="assets/catalog/spark-plugs-filters.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/spark-plugs-filters.html">Свечи зажигания и фильтры</a></h3>
-              <p>Свечи зажигания, масляные, воздушные, топливные и салонные фильтры. Подбор по автомобилю.</p>
+              <p>Свечи зажигания, масляные, воздушные, топливные и салонные фильтры для ТО.</p>
             </div>
           </article>
-          <article class="catalog-card" id="wiper-blades">
+          <article class="catalog-card" id="wiper-blades" data-assortment="Щётки стеклоочистителя">
             <img src="assets/catalog/wiper-blades.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/wiper-blades.html">Щётки стеклоочистителя</a></h3>
-              <p>Каркасные и бескаркасные щётки стеклоочистителя. Подбор по длине и типу крепления.</p>
+              <p>Передние и задние дворники с разными типами крепления, каркасные и бескаркасные щётки.</p>
             </div>
           </article>
-          <article class="catalog-card" id="oils-coolant-brake-fluid">
+          <article class="catalog-card" id="oils-coolant-brake-fluid" data-assortment="Моторные и трансмиссионные масла Антифризы и тормозные жидкости">
             <img src="assets/catalog/oils-coolant-brake-fluid.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/oils-coolant-brake-fluid.html">Масла, антифризы, тормозные жидкости</a></h3>
-              <p>Моторные и трансмиссионные масла, антифризы и тормозные жидкости для обслуживания автомобиля.</p>
+              <p>Цены на моторные и трансмиссионные масла и жидкости ATF. Подбор антифриза и тормозной жидкости.</p>
             </div>
           </article>
         </div>
@@ -204,39 +211,39 @@
       <section class="catalog-section" id="electrical" aria-labelledby="electrical-title">
         <h2 id="electrical-title">Электрооборудование</h2>
         <div class="catalog-grid">
-          <article class="catalog-card" id="relays-sensors-fuses">
+          <article class="catalog-card" id="relays-sensors-fuses" data-assortment="Реле, датчики и предохранители">
             <img src="assets/catalog/relays-sensors-fuses.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/relays-sensors-fuses.html">Реле, датчики и предохранители</a></h3>
               <p>Автомобильные реле, датчики и предохранители для ремонта электрооборудования.</p>
             </div>
           </article>
-          <article class="catalog-card" id="headlights-and-bulbs">
+          <article class="catalog-card" id="headlights-and-bulbs" data-assortment="Фары, лампы и указатели поворотов">
             <img src="assets/catalog/headlights-and-bulbs.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
-              <h3><a href="catalog/headlights-and-bulbs.html">Фары, лампы, указатели поворотов</a></h3>
-              <p>Фары, лампы и указатели поворота. Подбор по модели автомобиля и типу светового прибора.</p>
+              <h3><a href="catalog/headlights-and-bulbs.html">Фары, лампы и указатели поворота</a></h3>
+              <p>Блок-фары, лампы ближнего и дальнего света, указатели поворота.</p>
             </div>
           </article>
-          <article class="catalog-card" id="accumulators">
+          <article class="catalog-card" id="accumulators" data-assortment="Аккумуляторы">
             <img src="assets/catalog/accumulators.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="akkumulyatory.html">Аккумуляторы</a></h3>
               <p>Автомобильные аккумуляторы. Поможем подобрать по модели, ёмкости, габаритам и полярности.</p>
             </div>
           </article>
-          <article class="catalog-card" id="ignition-and-glow-plugs">
+          <article class="catalog-card" id="ignition-and-glow-plugs" data-assortment="Свечи и катушки зажигания Свечи накаливания">
             <img src="assets/catalog/ignition-and-glow-plugs.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/ignition-and-glow-plugs.html">Свечи зажигания и накаливания</a></h3>
-              <p>Свечи зажигания для бензиновых двигателей и свечи накаливания для дизельных. Подбор по двигателю.</p>
+              <p>Свечи и катушки зажигания для бензиновых двигателей, свечи накаливания для дизельных.</p>
             </div>
           </article>
-          <article class="catalog-card" id="alternators-and-starters">
+          <article class="catalog-card" id="alternators-and-starters" data-assortment="Генераторы и стартеры">
             <img src="assets/catalog/alternators-and-starters.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/alternators-and-starters.html">Генераторы и стартеры</a></h3>
-              <p>Генераторы и стартеры для автомобилей. Подбор по двигателю и номеру детали.</p>
+              <p>Стартеры для запуска двигателя и генераторы для питания бортовой сети и зарядки АКБ.</p>
             </div>
           </article>
         </div>
@@ -244,25 +251,25 @@
       <section class="catalog-section" id="brakes" aria-labelledby="brakes-title">
         <h2 id="brakes-title">Тормозная система</h2>
         <div class="catalog-grid">
-          <article class="catalog-card" id="brake-hoses">
+          <article class="catalog-card" id="brake-hoses" data-assortment="Тормозные шланги">
             <img src="assets/catalog/brake-hoses.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/brake-hoses.html">Тормозные шланги</a></h3>
-              <p>Гибкие шланги для гидропривода тормозов. Подбор по модели автомобиля, оси и месту установки.</p>
+              <p>Гибкие шланги тормозной системы для передней и задней оси.</p>
             </div>
           </article>
-          <article class="catalog-card" id="calipers-and-repair-kits">
+          <article class="catalog-card" id="calipers-and-repair-kits" data-assortment="Суппорты и ремкомплекты">
             <img src="assets/catalog/calipers-and-repair-kits.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/calipers-and-repair-kits.html">Суппорты и ремкомплекты</a></h3>
-              <p>Тормозные суппорты и ремкомплекты для их ремонта. Подбор по модели и типу тормозного механизма.</p>
+              <p>Тормозные суппорты в сборе и ремкомплекты для поршней и направляющих.</p>
             </div>
           </article>
-          <article class="catalog-card" id="brake-pads-discs">
+          <article class="catalog-card" id="brake-pads-discs" data-assortment="Тормозные колодки и диски">
             <img src="assets/catalog/brake-pads-discs.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/brake-pads-discs.html">Тормозные колодки и диски</a></h3>
-              <p>Тормозные колодки и диски. Подбор по модели автомобиля, оси и типу тормозной системы.</p>
+              <p>Передние и задние колодки и тормозные диски для разных комплектаций автомобиля.</p>
             </div>
           </article>
         </div>
@@ -270,39 +277,39 @@
       <section class="catalog-section" id="chassis" aria-labelledby="chassis-title">
         <h2 id="chassis-title">Ходовая часть</h2>
         <div class="catalog-grid">
-          <article class="catalog-card" id="cv-joints-boots">
+          <article class="catalog-card" id="cv-joints-boots" data-assortment="ШРУСы и пыльники">
             <img src="assets/catalog/cv-joints-boots.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/cv-joints-boots.html">ШРУСы и пыльники</a></h3>
-              <p>ШРУСы и защитные пыльники для приводов колёс. Подбор по модели автомобиля и типу шарнира.</p>
+              <p>Наружные и внутренние ШРУСы, защитные пыльники и хомуты для приводов колёс.</p>
             </div>
           </article>
-          <article class="catalog-card" id="wheel-bearings">
+          <article class="catalog-card" id="wheel-bearings" data-assortment="Ступичные подшипники">
             <img src="assets/catalog/wheel-bearings.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/wheel-bearings.html">Подшипники ступицы</a></h3>
-              <p>Ступичные подшипники. Подбор по модели автомобиля, оси и номеру детали.</p>
+              <p>Подшипники передних и задних ступиц. Уточним комплектацию и совместимость с АБС.</p>
             </div>
           </article>
-          <article class="catalog-card" id="suspension-arms-bushes">
+          <article class="catalog-card" id="suspension-arms-bushes" data-assortment="Рычаги и сайлентблоки">
             <img src="assets/catalog/suspension-arms-bushes.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/suspension-arms-bushes.html">Рычаги подвески и сайлентблоки</a></h3>
-              <p>Рычаги подвески и сайлентблоки для ремонта ходовой части. Подбор по модели и месту установки.</p>
+              <p>Рычаги подвески в сборе и отдельные сайлентблоки для замены.</p>
             </div>
           </article>
-          <article class="catalog-card" id="springs-and-stabilizers">
+          <article class="catalog-card" id="springs-and-stabilizers" data-assortment="Пружины и стабилизаторы">
             <img src="assets/catalog/springs-and-stabilizers.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/springs-and-stabilizers.html">Пружины и стабилизаторы</a></h3>
-              <p>Пружины подвески и стабилизаторы поперечной устойчивости. Подбор по модели автомобиля.</p>
+              <p>Пружины подвески, стабилизаторы поперечной устойчивости, стойки и втулки стабилизатора.</p>
             </div>
           </article>
-          <article class="catalog-card" id="shocks-and-struts">
+          <article class="catalog-card" id="shocks-and-struts" data-assortment="Амортизаторы и стойки Пыльники, опоры и отбойники амортизаторов">
             <img src="assets/catalog/shocks-and-struts.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
-              <h3><a href="catalog/shocks-and-struts.html">Амортизаторы, стойки</a></h3>
-              <p>Амортизаторы и стойки подвески. Подбор по модели автомобиля и месту установки.</p>
+              <h3><a href="catalog/shocks-and-struts.html">Амортизаторы и стойки</a></h3>
+              <p>Передние и задние амортизаторы, стойки, опоры, пыльники и отбойники.</p>
             </div>
           </article>
         </div>
@@ -310,32 +317,32 @@
       <section class="catalog-section" id="gearbox" aria-labelledby="gearbox-title">
         <h2 id="gearbox-title">Трансмиссия</h2>
         <div class="catalog-grid">
-          <article class="catalog-card" id="gearshift-mechanisms">
+          <article class="catalog-card" id="gearshift-mechanisms" data-assortment="Механизмы переключения передач">
             <img src="assets/catalog/gearshift-mechanisms.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/gearshift-mechanisms.html">Механизмы переключения передач</a></h3>
-              <p>Механизмы и детали привода переключения передач. Подбор по модели автомобиля и типу коробки.</p>
+              <p>Кулисы, тяги и тросы привода переключения передач для разных типов КПП.</p>
             </div>
           </article>
-          <article class="catalog-card" id="drive-shafts">
+          <article class="catalog-card" id="drive-shafts" data-assortment="Карданные валы">
             <img src="assets/catalog/drive-shafts.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/drive-shafts.html">Карданные валы</a></h3>
-              <p>Карданные валы для трансмиссии. Подбор по модели автомобиля и номеру детали.</p>
+              <p>Карданные валы для автомобилей с задним и полным приводом.</p>
             </div>
           </article>
-          <article class="catalog-card" id="clutch-components">
+          <article class="catalog-card" id="clutch-components" data-assortment="Диски и корзины сцепления Выжимные подшипники">
             <img src="assets/catalog/clutch-components.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/clutch-components.html">Сцепление (диски, корзины, выжимные подшипники)</a></h3>
-              <p>Диски сцепления, корзины и выжимные подшипники. Подбор по двигателю и коробке передач.</p>
+              <p>Детали сцепления по отдельности и в комплекте. Сверим совместимость двигателя и коробки передач.</p>
             </div>
           </article>
           <article class="catalog-card" id="transmission-oils">
             <img src="assets/catalog/transmission-oils.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/transmission-oils.html">Масла для трансмиссии</a></h3>
-              <p>Трансмиссионные масла для коробок передач, раздаточных коробок и ведущих мостов. Подбор по требованиям автомобиля.</p>
+              <p>Масла для коробок передач, раздаточных коробок и ведущих мостов. Цены на трансмиссионные масла и ATF.</p>
             </div>
           </article>
         </div>
@@ -343,32 +350,32 @@
       <section class="catalog-section" id="cooling" aria-labelledby="cooling-title">
         <h2 id="cooling-title">Система охлаждения</h2>
         <div class="catalog-grid">
-          <article class="catalog-card" id="coolant-hoses">
+          <article class="catalog-card" id="coolant-hoses" data-assortment="Патрубки и шланги">
             <img src="assets/catalog/coolant-hoses.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/coolant-hoses.html">Патрубки и шланги</a></h3>
-              <p>Патрубки и шланги системы охлаждения двигателя. Подбор по модели автомобиля и месту установки.</p>
+              <p>Патрубки радиатора и шланги системы охлаждения двигателя и отопителя.</p>
             </div>
           </article>
-          <article class="catalog-card" id="radiator-fans">
+          <article class="catalog-card" id="radiator-fans" data-assortment="Вентиляторы охлаждения">
             <img src="assets/catalog/radiator-fans.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/radiator-fans.html">Вентиляторы охлаждения</a></h3>
-              <p>Вентиляторы обдува радиатора для системы охлаждения двигателя. Подбор по модели автомобиля.</p>
+              <p>Вентиляторы радиатора охлаждения двигателя. Сверим крепления и разъём.</p>
             </div>
           </article>
-          <article class="catalog-card" id="water-pumps">
+          <article class="catalog-card" id="water-pumps" data-assortment="Водяные насосы (помпы)">
             <img src="assets/catalog/water-pumps.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/water-pumps.html">Водяные насосы (помпы)</a></h3>
-              <p>Водяные насосы для циркуляции охлаждающей жидкости. Подбор помпы по модели двигателя.</p>
+              <p>Помпы для системы охлаждения двигателя. Уточним, входит ли прокладка в комплект.</p>
             </div>
           </article>
-          <article class="catalog-card" id="radiators-and-caps">
+          <article class="catalog-card" id="radiators-and-caps" data-assortment="Радиаторы и крышки">
             <img src="assets/catalog/radiators-and-caps.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/radiators-and-caps.html">Радиаторы и их крышки</a></h3>
-              <p>Радиаторы охлаждения двигателя и крышки радиаторов. Подбор по модели автомобиля и номеру детали.</p>
+              <p>Радиаторы охлаждения двигателя, крышки радиаторов и расширительных бачков.</p>
             </div>
           </article>
         </div>
@@ -376,32 +383,32 @@
       <section class="catalog-section" id="climate" aria-labelledby="climate-title">
         <h2 id="climate-title">Система отопления и кондиционирования</h2>
         <div class="catalog-grid">
-          <article class="catalog-card" id="air-ducts-cabin-filters">
+          <article class="catalog-card" id="air-ducts-cabin-filters" data-assortment="Воздуховоды">
             <img src="assets/catalog/air-ducts-cabin-filters.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/air-ducts-cabin-filters.html">Воздуховоды и фильтры салона</a></h3>
-              <p>Воздуховоды и салонные фильтры для системы вентиляции и отопления. Подбор по модели автомобиля.</p>
+              <p>Воздуховоды и фильтры салона для систем вентиляции и отопления.</p>
             </div>
           </article>
-          <article class="catalog-card" id="evaporators-condensers">
+          <article class="catalog-card" id="evaporators-condensers" data-assortment="Испарители и конденсаторы">
             <img src="assets/catalog/evaporators-condensers.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/evaporators-condensers.html">Испарители и конденсаторы</a></h3>
-              <p>Испарители и конденсаторы для ремонта автомобильного кондиционера. Подбор по модели автомобиля.</p>
+              <p>Теплообменники кондиционера для охлаждения воздуха в салоне и отвода тепла.</p>
             </div>
           </article>
-          <article class="catalog-card" id="air-conditioning-compressors">
+          <article class="catalog-card" id="air-conditioning-compressors" data-assortment="Компрессоры кондиционера">
             <img src="assets/catalog/air-conditioning-compressors.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/air-conditioning-compressors.html">Компрессоры кондиционеров</a></h3>
-              <p>Компрессоры автомобильных кондиционеров. Подбор по модели автомобиля и номеру детали.</p>
+              <p>Компрессоры автомобильных кондиционеров. Сверим крепление, шкив и комплектацию.</p>
             </div>
           </article>
-          <article class="catalog-card" id="heater-cores">
+          <article class="catalog-card" id="heater-cores" data-assortment="Радиаторы отопителя">
             <img src="assets/catalog/heater-cores.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/heater-cores.html">Радиаторы отопителя</a></h3>
-              <p>Радиаторы отопителя для ремонта печки автомобиля. Подбор по модели и номеру детали.</p>
+              <p>Радиаторы печки для отопления салона. Уточним исполнение для версий с кондиционером и без него.</p>
             </div>
           </article>
         </div>
@@ -409,32 +416,32 @@
       <section class="catalog-section" id="exhaust" aria-labelledby="exhaust-title">
         <h2 id="exhaust-title">Система выпуска</h2>
         <div class="catalog-grid">
-          <article class="catalog-card" id="exhaust-gaskets-mounts">
+          <article class="catalog-card" id="exhaust-gaskets-mounts" data-assortment="Прокладки и крепления выхлопной системы">
             <img src="assets/catalog/exhaust-gaskets-mounts.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/exhaust-gaskets-mounts.html">Прокладки и крепления выхлопной системы</a></h3>
               <p>Прокладки, хомуты и подвесы для герметичного соединения и крепления деталей выхлопной системы.</p>
             </div>
           </article>
-          <article class="catalog-card" id="oxygen-sensors">
+          <article class="catalog-card" id="oxygen-sensors" data-assortment="Лямбда-зонды">
             <img src="assets/catalog/oxygen-sensors.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/oxygen-sensors.html">Лямбда-зонды</a></h3>
-              <p>Лямбда-зонды для контроля содержания кислорода в выхлопе. Подбор по двигателю и номеру детали.</p>
+              <p>Датчики кислорода до и после катализатора. Для сверки пригодится номер датчика.</p>
             </div>
           </article>
-          <article class="catalog-card" id="catalytic-converters">
+          <article class="catalog-card" id="catalytic-converters" data-assortment="Катализаторы и пламегасители">
             <img src="assets/catalog/catalytic-converters.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/catalytic-converters.html">Катализаторы и пламегасители</a></h3>
-              <p>Катализаторы и пламегасители для выхлопной системы. Подбор по модели автомобиля и месту установки.</p>
+              <p>Катализаторы и пламегасители для разных участков выхлопной системы.</p>
             </div>
           </article>
-          <article class="catalog-card" id="mufflers-and-resonators">
+          <article class="catalog-card" id="mufflers-and-resonators" data-assortment="Глушители и резонаторы">
             <img src="assets/catalog/mufflers-and-resonators.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/mufflers-and-resonators.html">Глушители и резонаторы</a></h3>
-              <p>Глушители и резонаторы для замены деталей выхлопной системы. Подбор по модели автомобиля.</p>
+              <p>Основные и дополнительные глушители, резонаторы и соединения секций выхлопа.</p>
             </div>
           </article>
         </div>
@@ -442,25 +449,25 @@
       <section class="catalog-section" id="bodywork" aria-labelledby="bodywork-title">
         <h2 id="bodywork-title">Кузовные элементы</h2>
         <div class="catalog-grid">
-          <article class="catalog-card" id="radiator-grilles">
+          <article class="catalog-card" id="radiator-grilles" data-assortment="Решётки радиатора">
             <img src="assets/catalog/radiator-grilles.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/radiator-grilles.html">Решётки радиатора</a></h3>
-              <p>Решётки радиатора для замены повреждённых деталей передней части кузова. Подбор по модели автомобиля.</p>
+              <p>Решётки радиатора для разных версий кузова и переднего бампера.</p>
             </div>
           </article>
-          <article class="catalog-card" id="body-mouldings">
+          <article class="catalog-card" id="body-mouldings" data-assortment="Молдинги и накладки">
             <img src="assets/catalog/body-mouldings.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/body-mouldings.html">Декоративные молдинги и накладки</a></h3>
-              <p>Молдинги и декоративные накладки для кузова и салона. Подбор по модели и месту установки.</p>
+              <p>Декоративные молдинги и накладки для кузова, дверей и салона.</p>
             </div>
           </article>
-          <article class="catalog-card" id="mirrors-and-glass">
+          <article class="catalog-card" id="mirrors-and-glass" data-assortment="Зеркала и стёкла">
             <img src="assets/catalog/mirrors-and-glass.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
-              <h3><a href="catalog/mirrors-and-glass.html">Зеркала, стекла</a></h3>
-              <p>Автомобильные зеркала и стёкла. Подбор по модели автомобиля и месту установки.</p>
+              <h3><a href="catalog/mirrors-and-glass.html">Зеркала и стёкла</a></h3>
+              <p>Боковые зеркала в сборе, зеркальные элементы и автомобильные стёкла.</p>
             </div>
           </article>
         </div>
@@ -468,24 +475,24 @@
       <section class="catalog-section" id="equipment" aria-labelledby="equipment-title">
         <h2 id="equipment-title">Аксессуары и оборудование</h2>
         <div class="catalog-grid">
-          <article class="catalog-card" id="battery-chargers">
+          <article class="catalog-card" id="battery-chargers" data-assortment="Зарядные устройства и инверторы">
             <img src="assets/catalog/battery-chargers.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/battery-chargers.html">Зарядные устройства и инверторы</a></h3>
               <p>Зарядные устройства для автомобильных аккумуляторов и инверторы для питания техники от бортовой сети.</p>
             </div>
           </article>
-          <article class="catalog-card" id="roof-racks">
+          <article class="catalog-card" id="roof-racks" data-assortment="Багажники и крепления">
             <img src="assets/catalog/roof-racks.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/roof-racks.html">Багажники и крепления</a></h3>
-              <p>Поперечины, багажники на крышу и крепления для перевозки вещей. Подбор по модели автомобиля и типу крыши.</p>
+              <p>Поперечины, багажники на крышу и крепления для перевозки вещей.</p>
             </div>
           </article>
-          <article class="catalog-card" id="seat-covers-mats">
+          <article class="catalog-card" id="seat-covers-mats" data-assortment="Чехлы и коврики">
             <img src="assets/catalog/seat-covers-mats.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
-              <h3><a href="catalog/seat-covers-mats.html">Чехлы на сиденья, коврики</a></h3>
+              <h3><a href="catalog/seat-covers-mats.html">Чехлы на сиденья и коврики</a></h3>
               <p>Чехлы на сиденья и автомобильные коврики для защиты салона от грязи и износа.</p>
             </div>
           </article>
@@ -505,21 +512,21 @@
             <img src="assets/catalog/air-fresheners.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/air-fresheners.html">Освежители воздуха</a></h3>
-              <p>Освежители воздуха: создают комфортную атмосферу в салоне.</p>
+              <p>Освежители для салона с креплением на дефлектор и подвесные модели.</p>
             </div>
           </article>
           <article class="catalog-card" id="antifreeze-and-coolant">
             <img src="assets/catalog/antifreeze-and-coolant.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/antifreeze-and-coolant.html">Охлаждающие жидкости и антифризы</a></h3>
-              <p>Охлаждающие жидкости и антифризы: для поддержания стабильной температуры двигателя</p>
+              <p>Антифризы для доливки и полной замены охлаждающей жидкости.</p>
             </div>
           </article>
           <article class="catalog-card" id="automotive-additives">
             <img src="assets/catalog/automotive-additives.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/automotive-additives.html">Присадки и добавки</a></h3>
-              <p>Присадки к топливу и моторному маслу. Уточните подходящий состав для вашего автомобиля.</p>
+              <p>Присадки для моторного масла, бензина и дизельного топлива.</p>
             </div>
           </article>
           <article class="catalog-card" id="interior-care">
@@ -541,7 +548,7 @@
       <section class="catalog-section" id="assortment-overview" aria-labelledby="assortment-overview-title">
         <h2 id="assortment-overview-title">Автозапчасти</h2>
         <div class="catalog-grid">
-          <article class="catalog-card" id="accessories">
+          <article class="catalog-card" id="accessories" data-assortment="Инструменты и дорожные аксессуары">
             <img src="assets/catalog/accessories.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/accessories.html">Аксессуары и оборудование</a></h3>
@@ -569,21 +576,21 @@
               <p>Зеркала и стёкла, решётки радиатора, декоративные молдинги и накладки кузова.</p>
             </div>
           </article>
-          <article class="catalog-card" id="transmission">
+          <article class="catalog-card" id="transmission" data-assortment="Подшипники и сальники КПП">
             <img src="assets/catalog/transmission.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/transmission.html">Трансмиссия</a></h3>
-              <p>Детали сцепления, механизмы переключения передач, карданные валы и трансмиссионные масла.</p>
+              <p>Сцепление, карданные валы, механизмы переключения, подшипники и сальники КПП, трансмиссионные масла.</p>
             </div>
           </article>
-          <article class="catalog-card" id="electrical-system">
+          <article class="catalog-card" id="electrical-system" data-assortment="Провода и разъёмы Замки зажигания">
             <img src="assets/catalog/electrical-system.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/electrical-system.html">Электрооборудование</a></h3>
               <p>Аккумуляторы, стартеры и генераторы, автомобильный свет, реле, датчики и предохранители.</p>
             </div>
           </article>
-          <article class="catalog-card" id="exhaust-system">
+          <article class="catalog-card" id="exhaust-system" data-assortment="Выпускные коллекторы Приёмные и соединительные трубы Гофры выхлопной системы">
             <img src="assets/catalog/exhaust-system.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/exhaust-system.html">Система выпуска</a></h3>
@@ -597,14 +604,14 @@
               <p>Радиаторы, крышки, водяные насосы, вентиляторы и патрубки системы охлаждения двигателя.</p>
             </div>
           </article>
-          <article class="catalog-card" id="braking-system">
+          <article class="catalog-card" id="braking-system" data-assortment="Тормозные барабаны Главные тормозные цилиндры Рабочие тормозные цилиндры Вакуумные усилители тормозов Тормозные трубки и штуцеры">
             <img src="assets/catalog/braking-system.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/braking-system.html">Тормозная система</a></h3>
               <p>Тормозные колодки и диски, суппорты, ремкомплекты и шланги.</p>
             </div>
           </article>
-          <article class="catalog-card" id="suspension">
+          <article class="catalog-card" id="suspension" data-assortment="Шаровые опоры">
             <img src="assets/catalog/suspension.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/suspension.html">Ходовая часть</a></h3>
@@ -618,7 +625,7 @@
               <p>Топливная система, детали ГРМ, фильтры, прокладки, поршневая группа и головки блока цилиндров.</p>
             </div>
           </article>
-          <article class="catalog-card" id="automotive-chemicals">
+          <article class="catalog-card" id="automotive-chemicals" data-assortment="Средства для кузова и салона Присадки и освежители воздуха">
             <img src="assets/catalog/automotive-chemicals.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/automotive-chemicals.html">Автохимия</a></h3>
@@ -629,27 +636,38 @@
             <img src="assets/catalog/gaz-parts.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/gaz-parts.html">Автозапчасти для ГАЗ</a></h3>
-              <p>Подбираем запчасти для ГАЗели, Соболя и Волги по модели, двигателю или артикулу. Круглосуточный магазин в Санкт-Петербурге.</p>
+              <p>Запчасти для ГАЗели Бизнес, ГАЗели NEXT, Соболя и Волги. Расходники для ТО и детали для ремонта.</p>
             </div>
           </article>
           <article class="catalog-card" id="vaz-parts">
             <img src="assets/catalog/vaz-parts.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/vaz-parts.html">Автозапчасти для ВАЗ</a></h3>
-              <p>Расходники для обслуживания и детали для ремонта автомобилей ВАЗ и LADA. Подбор по модели, двигателю и году выпуска.</p>
+              <p>Запчасти и расходники для ВАЗ и LADA, в том числе для Гранты, Весты, Нивы и Ларгуса.</p>
             </div>
           </article>
           <article class="catalog-card" id="uaz-parts">
             <img src="assets/catalog/uaz-parts.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="catalog/uaz-parts.html">Автозапчасти для УАЗ</a></h3>
-              <p>Запчасти для автомобилей УАЗ, в том числе Патриота, Хантера и Буханки. Подбор по модели и исполнению узла.</p>
+              <p>Запчасти для УАЗ Патриот, Хантер и Буханки. Детали трансмиссии, подвески и расходники для ТО.</p>
             </div>
           </article>
         </div>
       </section>
     <!-- catalog-groups:end -->
       <p class="catalog-caption">На изображениях показаны примеры товаров из каждой группы.</p>
+    <!-- manufacturer-guides:start -->
+      <aside class="catalog-section" id="manufacturer-guides" aria-labelledby="manufacturer-guides-title">
+        <h2 id="manufacturer-guides-title">Руководства ГАЗ, LADA и УАЗ</h2>
+        <p>В руководстве для своей модели и года выпуска можно сверить допуски и заправочные объёмы. Список работ для очередного ТО ищите в сервисной книжке, а номера деталей — в каталоге запчастей для нужной модификации.</p>
+        <ul class="catalog-detail-list">
+          <li><strong>ГАЗ</strong> · <a href="https://belgaz.by/service/rukovodstva-po-ekspluatacii.html">Руководства ГАЗ у дистрибьютора</a> · <a href="https://gazavtomir.ru/info/teh/exploitation/">Инструкции по моделям у дилера</a></li>
+          <li><strong>LADA (ВАЗ)</strong> · <a href="https://www.lada.ru/manuals">Руководства LADA по моделям и годам</a> · <a href="https://static.lada.ru/files/catalog_of_original_spare_parts_2024.pdf">Каталог оригинальных запчастей LADA (PDF)</a></li>
+          <li><strong>УАЗ</strong> · <a href="https://www.uaz.ru/owner/manuals">Руководства и сервисные книжки УАЗ</a> · <a href="https://www.uaz.ru/owner/consumables-catalogs">Каталоги расходников и запчастей УАЗ</a></li>
+        </ul>
+      </aside>
+    <!-- manufacturer-guides:end -->
     </main>
     <footer class="footer" id="footer">
       <div class="container">

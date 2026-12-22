@@ -7,9 +7,9 @@
     <meta name="description" content="$meta" />
     <link rel="canonical" href="$canonical" />
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=single-cyan" />
-    <link rel="stylesheet" href="../styles.css?v=layout-1" />
+    <link rel="stylesheet" href="../styles.css?v=mobile-contacts-1" />
     <script src="../navigation.js?v=layout-1" defer></script>
-    <link rel="stylesheet" href="../catalog.css?v=layout-1" />
+    <link rel="stylesheet" href="../catalog.css?v=assortment-2" />
     <link rel="stylesheet" href="../group.css?v=1" />
 $extra_head    <script src="../group.js?v=1" defer></script>
     <script src="../analytics.js?v=20261122-catalog-group-names" defer></script>
@@ -28,7 +28,7 @@ $parent_link        <span aria-current="page">$name</span>
       <div class="catalog-detail">
         <div class="catalog-intro">
           <h1>$heading</h1>
-          <p>$description</p>
+          <p>$intro</p>
           <section class="group-selection" aria-labelledby="selection-title">
             <h2 id="selection-title">Что уточнить при подборе</h2>
             <p>$selection</p>
@@ -44,7 +44,8 @@ $intro_link          </div>
           <figcaption>Иллюстрация ассортимента</figcaption>
         </figure>
       </div>
-$details      <section class="catalog-section" aria-labelledby="group-links-title">
+$details$advice
+      <section class="catalog-section" aria-labelledby="group-links-title">
         <h2 id="group-links-title">$links_title</h2>
         <ul class="group-links">
 $related_links

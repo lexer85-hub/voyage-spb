@@ -1,28 +1,3 @@
-.catalog-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding-block: 13px;
-}
-.catalog-header .brand img {
-  width: clamp(150px, 28vw, 235px);
-}
-.catalog-header .header-phones {
-  margin-left: 0;
-  font-size: 14px;
-}
-@media (max-width: 380px) {
-  .catalog-header {
-    gap: 8px;
-  }
-  .catalog-header .brand img {
-    width: 42vw;
-  }
-  .catalog-header .header-phones {
-    font-size: 13px;
-  }
-}
 .catalog-page {
   padding-block: clamp(30px, 5vw, 66px);
 }
@@ -42,7 +17,7 @@
 }
 .catalog-root .header {
   position: relative;
-  z-index: auto;
+  z-index: 25;
 }
 .catalog-root .catalog-card {
   scroll-margin-top: 0;

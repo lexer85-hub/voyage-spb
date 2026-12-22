@@ -1,34 +1,8 @@
 "use strict";
 
 // Границы совпадают с соответствующими правилами в styles.css.
-const DESKTOP_MENU_QUERY = "(min-width: 1001px)";
 const COMPACT_CATALOGUE_QUERY = "(max-width: 960px)";
 const COMPACT_STORE_QUERY = "(max-width: 800px)";
-
-/** Мобильное меню: кнопка, переход по ссылке и закрытие клавишей Escape. */
-function initMobileMenu() {
-  const toggle = document.querySelector(".menu-toggle");
-  const menu = document.querySelector("#mobile-menu");
-  if (!toggle || !menu) return;
-
-  function setOpen(open) {
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
-    menu.hidden = !open;
-  }
-
-  toggle.addEventListener("click", () => setOpen(menu.hidden));
-  menu.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => setOpen(false));
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !menu.hidden) {
-      setOpen(false);
-      toggle.focus();
-    }
-  });
-  window.matchMedia(DESKTOP_MENU_QUERY).addEventListener("change", () => setOpen(false));
-}
 
 /** Без JavaScript и на широком экране группы товаров всегда доступны. */
 function initCatalogue() {
@@ -126,13 +100,8 @@ function initEdoCopy() {
 }
 
 initEdoCopy();
-initMobileMenu();
 initCatalogue();
 initAdvantages();
-
-document.querySelectorAll("[data-year]").forEach((element) => {
-  element.textContent = String(new Date().getFullYear());
-});
 
 ;(() => {
   function protectMap(container, map) {

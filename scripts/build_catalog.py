@@ -39,15 +39,23 @@ def add_analytics(page):
     return page
 
 
+HEADER = re.compile(r"    <header\b.*?</header>", re.S)
 FOOTER = re.compile(r"    <footer\b.*?</footer>", re.S)
 
 
-def with_footer(page, footer):
-    """Обновить общий подвал вместе с закреплёнными кнопками без клиентского JS."""
-    page, count = FOOTER.subn(lambda _: footer, page)
-    if count != 1:
-        raise ValueError("На странице должен быть ровно один подвал")
+def with_layout(page, header, footer):
+    """Разместить шапку и подвал главной на остальных страницах сайта."""
+    for pattern, part in [(HEADER, header), (FOOTER, footer)]:
+        page, count = pattern.subn(lambda _: part, page)
+        if count != 1:
+            raise ValueError("Проверьте шапку и подвал страницы")
     return page
+
+
+def nested_links(fragment):
+    """Относительные ссылки для карточек из dist/catalog/."""
+    return re.sub(r'(href|src)="(index\.html|catalog\.html|privacy\.html|downloads/|assets/)',
+                  r'\1="../\2', fragment)
 
 
 def render_sections():
@@ -125,16 +133,17 @@ def build():
         if any(other not in GROUPS or other == slug for other in group["related"]):
             raise ValueError(f"Проверьте связи группы {slug}")
     home = (SITE / "index.html").read_text()
+    header = HEADER.search(home)[0].replace('href="#"', 'href="index.html"')
+    header = header.replace('href="#', 'href="index.html#')
     footer = FOOTER.search(home)[0].replace('href="#contacts"', 'href="index.html#contacts"')
     # Ссылки для быстрого звонка и MAX берём из мобильной панели главной.
     actions = footer.split('<nav class="mobile-contact-bar"', 1)[1]
-    nested_footer = re.sub(r'(href|src)="(index\.html|privacy\.html|downloads/|assets/)', r'\1="../\2', footer)
     privacy = SITE / "privacy.html"
     privacy_footer = footer.replace('href="privacy.html">Конфиденциальность', 'href="index.html">На главную')
-    privacy.write_text(with_footer(privacy.read_text(), privacy_footer))
+    privacy.write_text(with_layout(privacy.read_text(), header, privacy_footer))
 
     index = SITE / "catalog.html"
-    html = with_footer(add_analytics(index.read_text()), footer)
+    html = with_layout(add_analytics(index.read_text()), header, footer)
     html = replace_block(html, "catalog-groups", render_sections())
     options = ['            <option value="">Все категории</option>'] + [
         f'            <option value="{key}">{escape(section["title"])}</option>'
@@ -148,10 +157,8 @@ def build():
     toolbar, count = re.subn(r'<button class="catalog-reset"[^>]*>.*?</button>',
                              '<button class="group-submit" type="submit">Найти</button>', toolbar)
     assert count == 1, "Проверьте разметку кнопки формы каталога"
-    header = re.search(r"    <header\b.*?</header>", html, re.S)[0]
     layout = dict(template=Template((DATA / "group.html").read_text()), toolbar=toolbar,
-                  header=header.replace('href="./"', 'href="../"').replace('src="assets/', 'src="../assets/'),
-                  footer=nested_footer,
+                  header=nested_links(header), footer=nested_links(footer),
                   phone=re.search(r'href="(tel:[^"]+)"', actions)[1],
                   messenger=re.search(r'href="(https://max\.ru/[^"]+)"', actions)[1])
     (SITE / "catalog").mkdir(exist_ok=True)
@@ -161,7 +168,7 @@ def build():
                 (SITE / group_path(slug)).write_text(render_group(slug, group, section, layout))
     for path in [BATTERY, KIT]:
         page = SITE / path
-        html = with_footer(add_analytics(page.read_text()), footer)
+        html = with_layout(add_analytics(page.read_text()), header, footer)
         page.write_text(replace_block(html, "group-toolbar", toolbar))
     sitemap = SITE / "sitemap.xml"
     sitemap.write_text(replace_block(sitemap.read_text(), "groups",

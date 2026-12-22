@@ -7,8 +7,9 @@
     <meta name="description" content="Свечи зажигания для бензиновых двигателей и свечи накаливания для дизельных. Подбор по двигателю. Уточните цену и наличие в «Вояж-СПб» на Маршала Говорова, 10." />
     <link rel="canonical" href="https://xn----btbbq3bin3i.xn--p1ai/catalog/ignition-and-glow-plugs.html" />
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=single-cyan" />
-    <link rel="stylesheet" href="../styles.css?v=contacts-2" />
-    <link rel="stylesheet" href="../catalog.css?v=contacts-1" />
+    <link rel="stylesheet" href="../styles.css?v=layout-1" />
+    <script src="../navigation.js?v=layout-1" defer></script>
+    <link rel="stylesheet" href="../catalog.css?v=layout-1" />
     <link rel="stylesheet" href="../group.css?v=1" />
     <script src="../group.js?v=1" defer></script>
     <script src="../analytics.js?v=20261122-catalog-group-names" defer></script>
@@ -17,13 +18,52 @@
   <body>
     <a class="skip-link" href="#main">Перейти к содержанию</a>
     <header class="header">
-      <div class="container catalog-header">
-        <a class="brand" href="../" aria-label="Вояж-СПб — на главную">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html" aria-label="Вояж-СПб — на главную">
           <img src="../assets/logo.svg?v=safari-mask-20261022" width="360" height="82" alt="Вояж-СПб — автозапчасти" />
         </a>
-        <div class="header-phones">
-          <a href="tel:+79657745112">+7 (965) 774-51-12</a>
-          <a href="tel:+78127472670">+7 (812) 747-26-70</a>
+        <a class="header-catalog" href="../catalog.html">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.4" />
+            <rect x="14" y="3" width="7" height="7" rx="1.4" />
+            <rect x="3" y="14" width="7" height="7" rx="1.4" />
+            <rect x="14" y="14" width="7" height="7" rx="1.4" />
+          </svg>
+          Каталог
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Открыть меню"
+          aria-expanded="false" aria-controls="mobile-menu" hidden>
+          <span></span><span></span><span></span>
+        </button>
+        <div class="header-panel" id="mobile-menu">
+          <nav class="site-nav" aria-label="Основная навигация">
+            <a href="../index.html#advantages">О магазине</a>
+            <a href="../index.html#business">Для бизнеса</a>
+            <a href="../index.html#contacts">Контакты</a>
+          </nav>
+          <a class="header-location" href="../index.html#contacts">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Санкт-Петербург</span>
+            <strong>Маршала Говорова, 10</strong>
+          </a>
+          <div class="header-phones">
+            <a href="tel:+79657745112">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5.5" y="2" width="13" height="20" rx="2.5" />
+                <path d="M11 18.5h2" />
+              </svg>
+              +7 (965) 774-51-12
+            </a>
+            <a href="tel:+78127472670">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7.5 3H4a2 2 0 0 0-2 2.2A19 19 0 0 0 18.8 22a2 2 0 0 0 2.2-2v-3.5l-5-2-2 2a15 15 0 0 1-6.5-6.5l2-2Z" />
+              </svg>
+              +7 (812) 747-26-70
+            </a>
+          </div>
         </div>
       </div>
     </header>
@@ -96,41 +136,49 @@
     <footer class="footer" id="footer">
       <div class="container">
         <div class="footer-main">
-          <a class="footer-brand" href="../index.html" aria-label="Вояж-СПб — на главную">
-            <img src="../assets/logo.svg?v=safari-mask-20261022" width="360" height="82" alt="Вояж-СПб — автозапчасти" />
-          </a>
+          <div class="footer-identity">
+            <a class="footer-brand" href="../index.html" aria-label="Вояж-СПб — на главную">
+              <img src="../assets/logo.svg?v=safari-mask-20261022" width="360" height="82" alt="Вояж-СПб — автозапчасти" />
+            </a>
+            <span class="footer-hours">Работаем круглосуточно</span>
+          </div>
+          <div class="footer-column footer-store">
+            <h2>Магазин</h2>
+            <a href="../index.html#contacts">
+              Маршала Говорова, 10
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg>
+            </a>
+            <span>Санкт-Петербург</span>
+          </div>
           <div class="footer-column footer-phones">
-            <h2>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.08 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.9Z" /></svg>
-              Позвонить
-            </h2>
+            <h2>Телефоны</h2>
             <a href="tel:+79657745112">+7 (965) 774-51-12 <span>Мобильный</span></a>
             <a href="tel:+78127472670">+7 (812) 747-26-70 <span>Городской</span></a>
           </div>
           <div class="footer-column footer-messages">
-            <h2>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M21 11.5a9 9 0 0 1-13.2 8L3 21l1.5-4.8A9 9 0 1 1 21 11.5Z" />
-                <path d="M8 10h8m-8 4h5" />
-              </svg>
-              Написать
-            </h2>
+            <h2>Написать</h2>
             <div class="footer-chats">
-              <a href="https://max.ru/u/f9LHodD0cOIT0VccJN0rAumpwBpoOjVRFpXMM5znHhc2SBPJiB9pDtbRqnQ" target="_blank" rel="noopener noreferrer">MAX</a>
-              <a href="https://wa.me/79657745112" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a href="https://max.ru/u/f9LHodD0cOIT0VccJN0rAumpwBpoOjVRFpXMM5znHhc2SBPJiB9pDtbRqnQ" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2a10 10 0 1 1-4.9 18.7L3 22l.2-4A10 10 0 0 1 12 2Z" />
+                  <path d="M7 16c-1-3-.1-8.7 5-9a5 5 0 1 1-2.7 9.2L7 17Z" />
+                </svg>
+                MAX
+              </a>
+              <a href="https://wa.me/79657745112" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 20.6 2 22l1.4-5A10 10 0 1 1 7 20.6Z" />
+                  <path d="M9 7H7.6c-2 2.2 1.4 8.5 7 9.8 1.6.4 2.5-.7 2.6-2.2L14 13l-1.2 1.3a8 8 0 0 1-3.4-3.4l1-1.2Z" />
+                </svg>
+                WhatsApp
+              </a>
             </div>
-            <a href="mailto:voyage-spb@mail.ru">voyage-spb@mail.ru</a>
-          </div>
-          <div class="footer-column footer-store">
-            <h2>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
-                <circle cx="12" cy="10" r="3" />
+            <a href="mailto:voyage-spb@mail.ru">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="4.5" width="20" height="15" rx="2.5" /><path d="m3 6 9 7 9-7" />
               </svg>
-              Магазин
-            </h2>
-            <a href="../index.html#contacts">Маршала Говорова, 10<span aria-hidden="true">↗</span></a>
-            <span>Санкт-Петербург · Круглосуточно</span>
+              voyage-spb@mail.ru
+            </a>
           </div>
         </div>
         <div class="footer-bottom">
@@ -143,7 +191,11 @@
             <a href="../privacy.html">Конфиденциальность</a>
             <button class="analytics-settings" type="button" hidden>Настройки аналитики</button>
           </div>
-          <a href="#" class="back-top" aria-label="В начало страницы"><span>Наверх</span> <span aria-hidden="true">↑</span></a>
+          <a href="#" class="back-top" aria-label="В начало страницы" title="Наверх">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20V4m-7 7 7-7 7 7" />
+            </svg>
+          </a>
         </div>
       </div>
       <nav class="mobile-contact-bar" aria-label="Быстрая связь с магазином">

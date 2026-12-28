@@ -130,6 +130,19 @@ def check_oils(oils):
                       for i, (_, p, _) in enumerate(retail.prices_for(slug))}
 
 
+def check_menu(html, groups, current=None):
+    """Каждая ссылка в меню должна вести на исходную карточку из того же раздела."""
+    panel = html.split('<nav id="departments"', 1)[1].split('</nav>', 1)[0]
+    sections = re.findall(r'data-expand="([^"]+)"', panel)
+    assert len(sections) == len(set(sections)) and set(sections) == {row[1] for row in groups}
+    links = re.findall(r'data-child="([^"]+)" data-from="([^"]+)" href="([^"]+)"', panel)
+    assert Counter((key, dep, path.removeprefix('../')) for key, dep, path in links) == Counter(groups)
+    selected = re.findall(r'data-child="([^"]+)"[^>]*aria-current="page"', panel)
+    assert selected == ([current] if current else []), current
+    if current:
+        assert html.index('<section id="selection-advice"') < html.index('id="retail-prices"'), current
+
+
 def main():
     urls = {el.text for el in ET.parse(SITE / 'sitemap.xml').iterfind('.//{*}loc')}
     index = (SITE / 'catalog.html').read_text(encoding='utf-8')
@@ -140,6 +153,9 @@ def main():
     assert len(set(slugs)) == len(slugs) and set(prices) == set(slugs)
     assert prices == {slug: retail.prices_for(slug) for slug in slugs}
     paths = {'accumulators': 'akkumulyatory.html', 'maintenance-kit': 'komplekt-dlya-to.html'}
+    cards = re.findall(r'<a class="card" id="([^"]+)" href="([^"]+)" data-sections="([^"]+)"', index)
+    branches = [(slug, section, path) for slug, path, tags in cards for section in tags.split()]
+    check_menu(index, branches)
     titles, descriptions = [], []
     for slug in slugs:
         path = paths.get(slug, f'catalog/{slug}.html')
@@ -152,6 +168,7 @@ def main():
         assert len(re.findall(r'<h1\b', html)) == 1, path
         titles.append(unescape(re.search(r'<title>([^<]+)</title>', html)[1]))
         descriptions.append(unescape(re.search(r'<meta name="description" content="([^"]+)"', html)[1]))
+        check_menu(html, branches, slug)
         check_page(slug, html, prices[slug])
     for values in (titles, descriptions):
         assert len(set(values)) == len(slugs), [s for s, n in Counter(values).items() if n > 1]

@@ -116,12 +116,13 @@ def search_preview(slug, group):
 
 ICONS = json.loads((DATA / "icons.json").read_text())
 TEMPLATE = Template((DATA / "group.html").read_text())
-VERSION = "vitrina-20261229-1"
+VERSION = "tree-20261229-1"
 MOTOR, GEAR = "motor-oils", "transmission-oils"
 GROUPS[KIT_ADVICE] = {
     "name": "Комплект для ТО",
     "description": "Подбор масла и расходников для технического обслуживания ВАЗ, ГАЗ и УАЗ.",
-    "selection": "Для подбора комплекта укажите марку, модель, год выпуска, двигатель и пробег. Пригодится VIN или перечень работ из сервисной книжки.",
+    "intro": "Цены на отдельные расходники для ТО — масляные, воздушные, салонные и топливные фильтры, а также свечи зажигания.",
+    "selection": ["Пришлите VIN, пробег и список работ.", "Если VIN нет под рукой, укажите модель, год и двигатель."],
     "related": [MOTOR, "oil-and-air-filters", "air-ducts-cabin-filters", "ignition-and-glow-plugs", "brake-pads-discs"],
 }
 DEPARTMENTS = {
@@ -143,6 +144,7 @@ for slug in (MOTOR, GEAR):
 FIRST = [retail.COOLANT, "accumulators", MOTOR, GEAR, "brake-pads-discs", "automotive-chemicals",
          "wiper-blades", KIT_ADVICE, "oil-and-air-filters", "ignition-and-glow-plugs",
          "shocks-and-struts", "alternators-and-starters", "headlights-and-bulbs"]
+ORDER = list(dict.fromkeys([*FIRST, *GROUPS]))
 LABELS = {
     "automotive-chemicals": "Незамерзайка", "brake-pads-discs": "Колодки и диски",
     "air-ducts-cabin-filters": "Фильтры салона и воздуховоды", "spark-plugs-filters": "Свечи и фильтры для ТО",
@@ -224,22 +226,36 @@ def card(slug, aliases, lazy):
           </a>'''
 
 
+def section_link(root, department):
+    return (f'<a data-section href="{root}catalog.html?category={department}">'
+            f'{DEPARTMENTS[department]}</a>')
+
+
+def menu(slug, root):
+    """Одни и те же обычные ссылки в каталоге и на страницах цен."""
+    current = MEMBERSHIP[slug][0] if slug else ""
+    rows = []
+    for key, name in DEPARTMENTS.items():
+        expanded = " open" if key == current else ""
+        rows.append(f'          <details class="section" name="department" id="row-{key}"{expanded}>')
+        rows.append(f'            <summary class="dept" data-expand="{key}">'
+                    f'{icon(key, 19)}<span>{name}</span>{icon("down", 16)}</summary>')
+        rows.append('            <div class="children">')
+        for child in ORDER:
+            if key not in MEMBERSHIP[child]:
+                continue
+            active = ' aria-current="page"' if child == slug and key == current else ""
+            text = "Цилиндры и тросы" if child == "braking-system" else label(child)
+            rows.append(f'              <a class="child" data-child="{child}" data-from="{key}"'
+                        f' href="{root}{group_path(child)}"{active}>{text}</a>')
+        rows += ['            </div>', '          </details>']
+    return "\n".join(rows)
+
+
 def listing(home):
     aliases = assortment_labels(home)
-    cards = "\n".join(card(slug, aliases, i >= 6) for i, slug in enumerate(dict.fromkeys([*FIRST, *GROUPS])))
-    links = []
-    for key, name in {"": "Все группы", **DEPARTMENTS}.items():
-        href = "catalog.html" + ("?category=" + key if key else "")
-        active = '' if key else ' active'
-        count = sum(key in tags for tags in MEMBERSHIP.values())
-        number = f"<small>{count}</small>" if key else ""
-        links.append(f'<a class="cat{active}" data-cat="{key}" href="{href}">{icon(key)}<span>{name}</span>{number}</a>')
-    return f'''      <div class="wrap listing">
-        <aside class="side" aria-label="Разделы каталога">
-          <h2>Разделы</h2>
-          {chr(10).join(links)}
-        </aside>
-        <section class="gridMain">
+    cards = "\n".join(card(slug, aliases, i >= 6) for i, slug in enumerate(ORDER))
+    return f'''        <section class="gridMain">
           <div class="title"><h1>Каталог автозапчастей</h1><span id="catalog-status" class="num" role="status">{len(GROUPS)} групп</span></div>
           <button id="reset-filters" type="button" class="reset" hidden>Сбросить поиск</button>
           <div class="empty" hidden>
@@ -255,9 +271,10 @@ def listing(home):
             <ul>{manufacturer_sources(MANUFACTURER_LINKS)}</ul>
           </details>
         </section>
-      </div>
       <script type="application/json" id="price-index">{json_script(PRICES)}</script>
       <script type="application/json" id="oil-index">{json_script(oil_index())}</script>'''
+
+
 def stamp(slug):
     if not PRICES[slug]:
         return ""
@@ -275,8 +292,7 @@ def stamp(slug):
 
 
 def guide(slug, root):
-    group = GROUPS[slug]
-    title, advice = ADVICE[slug]
+    _, advice = ADVICE[slug]
     extra = ""
     if slug in MANUFACTURER_LINKS:
         extra = f'<ul>{manufacturer_sources([slug])}</ul>'
@@ -292,51 +308,50 @@ def guide(slug, root):
         extra += "<p>Если нужна тормозная жидкость, уточните спецификацию из руководства автомобиля.</p>"
     if slug == "gaz-parts":
         extra += (DATA / "gaz-parts-details.html").read_text().strip()
-    paragraphs = [group.get("intro"), group["selection"]]
-    if slug == "accumulators":
-        paragraphs = ["Пришлите фото этикетки аккумулятора и клемм."]
-    body = "".join(f"<p>{escape(text)}</p>" for text in dict.fromkeys(paragraphs) if text)
-    return f'''        <details class="tip" id="selection-advice">
-          <summary>{icon("info", 19)}Что уточнить при подборе{icon("down", 17)}</summary>
-          {body}
-          <h2>{escape(title)}</h2>
+    return f'''        <section class="note">
+          <h2>Перед покупкой</h2>
           <p>{escape(advice)}</p>
 {extra}
-        </details>'''
+        </section>'''
+
+
+def selection(slug):
+    lines = []
+    for text in GROUPS[slug]["selection"]:
+        line = escape(text)
+        if slug == "brake-pads-discs":
+            for prefix in ("Для дисков", "Для колодок"):
+                if line.startswith(prefix):
+                    line = f"<b>{prefix}</b>" + line[len(prefix):]
+        lines.append(f"<span>{line}</span>")
+    return "".join(lines)
 
 
 def detail(slug, root):
     department = MEMBERSHIP[slug][0]
-    children = [key for key, tags in MEMBERSHIP.items()
-                if department in tags and key != slug and SECTIONS.get(department, {}).get("overview") == slug]
-    related = children or list(GROUPS[slug]["related"])
-    if slug == "uaz-parts":
-        related.append(GEAR)
-    if slug == "oil-and-air-filters":
-        related.append("air-ducts-cabin-filters")
-    if slug == KIT_ADVICE:
-        related.append(retail.COOLANT)
-    links = "\n".join(f'          <a href="{root}{group_path(other)}">{label(other)}{icon("right", 15)}</a>'
-                      for other in dict.fromkeys(related) if other != slug)
     heading = {KIT_ADVICE: "Комплект для ТО ВАЗ, ГАЗ и УАЗ",
                "accumulators": "Аккумуляторы для ВАЗ, ГАЗ и УАЗ"}.get(slug, label(slug))
-    css = " oils" if slug in retail.OIL_PAGES else ""
-    return f'''      <div class="wrap detail{css}">
-        <nav class="crumb" aria-label="Путь к группе">
-          <a data-catalog-return href="{root}catalog.html#{slug}">{icon("back", 17)}<span>Каталог</span></a>
+    return f'''        <nav class="crumbs" aria-label="Путь к группе">
+          <a data-catalog-return href="{root}catalog.html#{slug}"><span>Весь каталог</span></a>
           {icon("right", 14)}
-          <a data-section href="{root}catalog.html?category={department}">{DEPARTMENTS[department]}</a>
+          {section_link(root, department)}
         </nav>
-        <div class="headline">
-          <div><h1>{heading}</h1>{stamp(slug)}</div>
+        <section class="hero">
           <figure>{photo(slug, root)}</figure>
+          <div class="copy">
+            <h1>{heading}</h1>
+            <p class="intro">{escape(GROUPS[slug]["intro"])}</p>
+            <section id="selection-advice" class="advice">
+              <h2>Что уточнить при подборе</h2>
+              <p>{selection(slug)}</p>
+            </section>
+          </div>
+        </section>
+        <div class="pricebox">
+{stamp(slug)}
+          <div id="retail-prices" class="pricetable">{retail.table(slug)}</div>
         </div>
-        <div id="retail-prices" class="pricetable">{retail.table(slug)}</div>
-{guide(slug, root)}
-        <nav class="related" aria-label="Смежные группы">
-{links}
-        </nav>
-      </div>'''
+{guide(slug, root)}'''
 
 
 def page(slug, home, contacts):
@@ -374,6 +389,9 @@ def page(slug, home, contacts):
         name=escape(name), title=escape(title), meta=escape(meta), canonical=BASE + path, schema=json_script(schema),
         search_icon=icon("search", 21), clear_icon=icon("clear", 17), filter_icon=icon("filter", 17),
         down_icon=icon("down", 15), pin_icon=icon("pin", 20), options=options, contacts=contacts,
+        view_class="overview" if index else "detail-view", menu=menu(slug, root), count=len(GROUPS),
+        menu_icon=icon("menu", 19), grid_icon=icon("grid", 19), close_icon=icon("clear", 22),
+        trail='<a href="catalog.html">Весь каталог</a>' if index else section_link(root, MEMBERSHIP[slug][0]),
         content=listing(home) if index else detail(slug, root),
         analytics=(DATA / "analytics.html").read_text().replace('href="privacy.html"', f'href="{root}privacy.html"'),
     )
@@ -387,6 +405,9 @@ def build():
     if retail.GROUPS.keys() - GROUPS.keys():
         raise ValueError("В прайсе есть неизвестные группы")
     for slug, group in GROUPS.items():
+        lines = group.get("selection")
+        if not group.get("intro") or not isinstance(lines, list) or not lines or not all(lines):
+            raise ValueError(f"Нет описания или рекомендаций для группы {slug}")
         if not (SITE / "assets/catalog" / (PICTURES.get(slug, slug) + ".jpg")).is_file():
             raise ValueError(f"Отсутствует иллюстрация для {slug}")
         if any(other not in GROUPS or other == slug for other in group["related"]):

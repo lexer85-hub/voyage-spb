@@ -77,7 +77,6 @@ const {q: search, category} = form.elements;
 const clear = document.querySelector('#emptyQ');
 const title = document.querySelector('h1');
 const statusLine = document.querySelector('#catalog-status');
-const filters = document.querySelectorAll('[data-cat]');
 const prices = JSON.parse(document.querySelector('#price-index').textContent);
 const oils = JSON.parse(document.querySelector('#oil-index').textContent)
   .map(([name, type, volume, , slug, index]) => ({slug, index, keywords: oilKeywords(name, type, volume)}));
@@ -171,12 +170,7 @@ function filterCatalog() {
     count++;
     showPrice(card, index, query);
   }
-  for (const link of filters) {
-    const on = link.dataset.cat === section;
-    link.classList.toggle('active', on);
-    if (on) link.setAttribute('aria-current', 'true');
-    else link.removeAttribute('aria-current');
-  }
+  catalogMenu.select(section, !!query);
   const name = category.selectedOptions[0].textContent;
   title.textContent = query ? 'Результаты поиска' : section ? name : 'Каталог автозапчастей';
   statusLine.textContent = groupCount(count);
@@ -199,7 +193,7 @@ function restoreSearch() {
   category.value = old === 'assortment-overview' ? 'brands' : old || '';
   if (!category.value) category.value = '';
   const key = location.hash.slice(1);
-  if (!category.value && !search.value && [...filters].some(el => el.dataset.cat === key)) category.value = key;
+  if (!category.value && !search.value && [...category.options].some(option => option.value === key)) category.value = key;
   filterCatalog();
   if (key === 'manufacturer-guides') document.querySelector('#manufacturer-guides').open = true;
 }
@@ -229,15 +223,6 @@ document.querySelector('#reset-filters').addEventListener('click', () => {
   search.value = '';
   applySearch();
 });
-for (const link of filters) {
-  link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
-    event.preventDefault();
-    category.value = link.dataset.cat;
-    search.value = '';
-    applySearch();
-  });
-}
 window.addEventListener('popstate', restoreSearch);
 window.addEventListener('pageshow', event => {if (event.persisted) restoreSearch();});
 restoreSearch();

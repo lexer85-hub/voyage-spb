@@ -33,12 +33,8 @@ if (results && (results.searchParams.get('q') || results.searchParams.get('categ
   const section = results.searchParams.get('category');
   category.value = section === 'assortment-overview' ? 'brands' : section || '';
   if (!category.value) category.value = '';
-  if (category.value === 'maintenance' && ['motor-oils', 'transmission-oils'].includes(document.body.dataset.slug)) {
-    const parentLink = document.querySelector('[data-section]');
-    parentLink.textContent = category.selectedOptions[0].textContent;
-    parentLink.search = '?category=maintenance';
-  }
 }
+catalogMenu.selectGroup(category.value);
 try {
   if (results) sessionStorage.setItem(key + location.pathname, results.href);
   else sessionStorage.removeItem(key + location.pathname);

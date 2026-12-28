@@ -10,11 +10,12 @@
     <link rel="preload" href="${root}assets/manrope-extrabold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="${root}catalog.css?v=$version" />
     <script src="${root}analytics.js?v=20261122-catalog-group-names" defer></script>
+    <script src="${root}catalog-menu.js?v=$version" defer></script>
     $scripts
     <script type="application/ld+json">$schema</script>
   </head>
   <body class="v1 $view" data-slug="$slug">
-    <a class="skip-link" href="#out">Перейти к содержанию</a>
+    <a class="skip-link" href="#content">Перейти к содержанию</a>
     <header>
       <div class="wrap head">
         <a class="logo" href="${root}index.html"><img src="${root}assets/logo.svg" alt="Вояж-СПб — главная" /></a>
@@ -32,20 +33,38 @@
         <a class="location" href="${root}index.html#contacts">$pin_icon<span>Маршала Говорова, 10<small>Санкт-Петербург</small></span></a>
         <div class="contacts desk">$contacts</div>
       </div>
+      <div class="mobile-strip">
+        <div class="wrap">
+          <a id="open-menu" href="#panel" aria-controls="panel" aria-expanded="false">$menu_icon Разделы</a>
+          <div id="trail">$trail</div>
+        </div>
+      </div>
     </header>
 $analytics
-    <main id="out">
+    <div id="out" class="wrap">
+      <div class="veil" hidden></div>
+      <aside id="panel" aria-label="Разделы каталога">
+        <div class="panel-top">
+          <a id="all" href="${root}catalog.html">$grid_icon<span>Весь каталог</span><small>$count</small></a>
+          <a href="#content" aria-label="Закрыть разделы" id="close-menu">$close_icon</a>
+        </div>
+        <nav id="departments" aria-label="Разделы и группы">
+$menu
+        </nav>
+      </aside>
+      <main id="content" class="$view_class" tabindex="-1">
 $content
-    </main>
-    <footer class="site-bottom" id="footer">
-      <div class="wrap">
-        <a href="${root}index.html">Вояж-СПб</a>
-        <a href="${root}index.html#contacts">Как добраться</a>
-        <a href="${root}index.html#requisites">Реквизиты</a>
-        <a href="${root}privacy.html">Конфиденциальность</a>
-        <button type="button" class="analytics-settings" hidden>Настройки аналитики</button>
-      </div>
-    </footer>
+      </main>
+      <footer class="site-bottom" id="footer">
+        <div class="wrap">
+          <a href="${root}index.html">Вояж-СПб</a>
+          <a href="${root}index.html#contacts">Как добраться</a>
+          <a href="${root}index.html#requisites">Реквизиты</a>
+          <a href="${root}privacy.html">Конфиденциальность</a>
+          <button type="button" class="analytics-settings" hidden>Настройки аналитики</button>
+        </div>
+      </footer>
+    </div>
     <nav class="mobile-contact-bar" aria-label="Связаться с магазином">
       <div class="contacts dock">$contacts</div>
     </nav>

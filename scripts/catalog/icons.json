@@ -24,5 +24,7 @@
   "maintenance": "<path d=\"M21 5a6 6 0 0 1-7.5 7.5L6 20a2 2 0 0 1-3-3l7.5-7.5A6 6 0 0 1 18 2l-4 4 3 3Z\"/>",
   "equipment": "<rect x=\"2\" y=\"7\" width=\"20\" height=\"13\" rx=\"2\"/><path d=\"M8 7V4h8v3M2 12h20m-11 0v2h2v-2\"/>",
   "exhaust": "<path d=\"M2 16h4l3-3-2-2 7-7 2 2 3-3h3M9 13l3 3 7-7-3-3M2 20h5l4-4\"/>",
-  "car-care": "<path d=\"M7 21V10l4-4h5l2 4v11ZM11 6V3h8v2h-3M4 3H2m3 4L3 8m4 6h11\"/>"
+  "car-care": "<path d=\"M7 21V10l4-4h5l2 4v11ZM11 6V3h8v2h-3M4 3H2m3 4L3 8m4 6h11\"/>",
+  "menu": "<path d=\"M3 5h18M3 12h18M3 19h12\"/>",
+  "brands": "<path d=\"M3 11l2.2-5A2 2 0 0 1 7 5h10a2 2 0 0 1 1.8 1.1L21 11M5 11h14c1.7 0 3 1.3 3 3v3H2v-3c0-1.7 1.3-3 3-3ZM4 17v2M20 17v2M5.5 14h2M16.5 14h2\"/>"
 }

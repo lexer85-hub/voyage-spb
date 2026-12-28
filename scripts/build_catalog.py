@@ -179,6 +179,9 @@ def search_preview(slug, group):
     }
     label = names.get(slug, group.get("page_heading", group["name"]))
     rows = retail.prices_for(slug)
+    if slug == retail.COOLANT:
+        return ("Антифриз G11, G12, G12+, G13 и тосол в СПб — цены | Вояж-СПб",
+                "Сравните цены на антифриз и тосол по классу и массе канистры. Подбор охлаждающей жидкости для ВАЗ, ГАЗ и УАЗ. Маршала Говорова, 10, круглосуточно.")
     if not rows:
         return (f"{label} в Санкт-Петербурге — Вояж-СПб",
                 group["description"] + " Уточните цену и наличие в «Вояж-СПб» на Маршала Говорова, 10.")
@@ -221,7 +224,10 @@ def render_group(slug, group, section, layout):
                       '    <script src="../oil-search.js?v=2" defer></script>\n'
                       '    <script src="../oil-catalog.js?v=3" defer></script>\n')
         intro_link = '            <a href="#oil-prices">Масла и цены ↓</a>\n'
+        intro_link += '            <a href="antifreeze-and-coolant.html#retail-prices">Антифризы и тосол</a>\n'
         details = retail.OIL_HTML
+    if slug == retail.COOLANT:
+        extra_head += '    <link rel="stylesheet" href="../coolant.css?v=1" />\n'
     if slug == "transmission-oils":
         intro_link += '            <a href="#retail-prices">Сравнить цены ↓</a>\n'
     prices = retail.table(slug)
@@ -282,7 +288,7 @@ def build():
 {manufacturer_sources(MANUFACTURER_LINKS)}
         </ul>
       </aside>''')
-    html = replace_block(html, "prices-date", f'      <p class="catalog-caption price-date">Ориентировочные цены на запчасти по прайсу от {retail.DATE}. Откройте группу, чтобы сравнить варианты.</p>')
+    html = replace_block(html, "prices-date", '      <p class="catalog-caption price-date">Цены ориентировочные. Откройте группу, чтобы сравнить варианты и посмотреть дату прайса.</p>')
     index.write_text(html)
     # Одна панель поиска на всех страницах. В карточке форма открывает каталог по GET.
     toolbar = html.split("<!-- catalog-toolbar:start -->\n")[1].split("\n    <!-- catalog-toolbar:end -->")[0]

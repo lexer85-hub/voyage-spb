@@ -7,6 +7,9 @@ from pathlib import Path
 DATA = Path(__file__).parent / 'catalog'
 PRICES = json.loads((DATA / 'retail.json').read_text(encoding='utf-8'))
 DATE = PRICES['date']
+COOLANT = 'antifreeze-and-coolant'
+COOLANTS = json.loads((DATA / 'coolant.json').read_text(encoding='utf-8'))
+COOLANT_DATE = COOLANTS['date']
 GROUPS = PRICES['groups']
 OILS = 'oils-coolant-brake-fluid'
 TYPES = {'motor': 'Моторное', 'gear': 'Трансмиссионное', 'atf': 'ATF', 'other': 'Другое'}
@@ -80,7 +83,30 @@ GEAR = oil_examples('gear', [(grade, '1') for grade in ('75W-85', '75W-90', '80W
 ATF = oil_examples('atf', [('ATF', '1'), ('ATF', '4')])
 
 
+def coolant_groups():
+    for kind, sizes in COOLANTS['prices']:
+        label = kind if kind == 'Тосол' else 'Антифриз ' + kind
+        yield label, sorted(sizes.items(), key=lambda item: int(item[0]))
+
+
+def coolant_section():
+    lines = []
+    for label, sizes in coolant_groups():
+        entries = ''.join(f'<div><dt>{kg} кг</dt><dd>{money(price, True)}</dd></div>' for kg, price in sizes)
+        lines.append(f'          <section><h3>{escape(label)}</h3><dl>{entries}</dl></section>')
+    return f'''      <section class="catalog-section retail" id="retail-prices" aria-labelledby="retail-heading">
+        <h2 id="retail-heading">Цены за канистру</h2>
+        <div class="coolant-list">
+{chr(10).join(lines)}
+        </div>
+        <p>Прайс от {escape(COOLANT_DATE)}. Для каждой фасовки указана минимальная цена. Она зависит от производителя. Перед поездкой уточните цену и наличие.</p>
+      </section>
+'''
+
+
 def prices_for(slug):
+    if slug == COOLANT:
+        return [[f'{label}, {kg} кг', price, True] for label, sizes in coolant_groups() for kg, price in sizes]
     if slug in BRANDS:
         return BRANDS[slug]
     if slug == OILS:
@@ -97,7 +123,7 @@ def prices_for(slug):
 
 
 def card_prices(slug):
-    rows = GROUPS.get(slug)
+    rows = prices_for(slug) if slug == COOLANT else GROUPS.get(slug)
     if not rows:
         return ''
     # На карточке одна подписанная цена. Поиск показывает совпадение, а не случайный минимум.
@@ -109,6 +135,8 @@ def card_prices(slug):
 
 
 def table(slug):
+    if slug == COOLANT:
+        return coolant_section()
     rows = prices_for(slug)
     if not rows:
         return ''

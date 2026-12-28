@@ -39,7 +39,7 @@ const aliases = {
   'water-pumps': 'водяная помпа',
   'headlights-and-bulbs': 'лампочка поворотник',
   'brake-pads-discs': 'колодки передние задние тормозной диск',
-  'antifreeze-and-coolant': 'тосол охлаждайка',
+  'antifreeze-and-coolant': 'тосол охлаждайка зелёный красный синий жёлтый',
   'oils-coolant-brake-fluid': 'моторное масло тормозуха тосол',
   'air-ducts-cabin-filters': 'салонный фильтр',
   'gaz-parts': 'ГАЗель Соболь Волга',
@@ -68,6 +68,9 @@ function priceWords(value) {
     .replace(/(\d+)\s*л(?![а-я])/g, '$1 л')
     .replace(/незамерзающ[а-я]*|омывайк[а-я]*|стеклоомывател[а-я]*/g, 'незамерзайка')
     .replace(/дворник[а-я]*/g, 'щетки стеклоочистителя')
+    .replace(/[gг]\s*-?\s*12\s*\+/g, 'gplus12')
+    .replace(/[gг]\s*-?\s*(1[123])/g, 'g$1')
+    .replace(/(\d+)\s*кг/g, '$1 кг')
     .replace(/колодок/g, 'колодки')
     .replace(/ремень/g, 'ремни')
     .replace(/коленвал(?![а-я])/g, 'коленчатые валы')

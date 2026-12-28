@@ -57,11 +57,19 @@ for slug in [*retail.GROUPS, *retail.BRANDS, *retail.OIL_PAGES, 'maintenance-kit
     assert all(price > 0 for _, price, _ in expected), path
     assert f'href="{path}' in index, path
 
+coolant = page(f'catalog/{retail.COOLANT}.html')
+assert retail.COOLANT_DATE in coolant
+offers = []
+for label, body in re.findall(r'<section><h3>([^<]+)</h3><dl>(.*?)</dl></section>', coolant):
+    for kg, price in re.findall(r'<dt>(\d+) кг</dt><dd>от <data value="(\d+)">', body):
+        offers.append([f'{label}, {kg} кг', int(price), True])
+assert offers == retail.prices_for(retail.COOLANT) and offers
+print('Цены на антифризы и тосол по фасовкам:', len(offers))
 html = page(f'catalog/{retail.OILS}.html')
 body = html.split('data-oil-table')[1].split('<tbody>')[1].split('</tbody>')[0]
 assert 'hidden' not in body and retail.DATE in html
 assert len(oils) == body.count('class="oil-price"') == len({tuple(row[:3]) for row in oils})
 for name, kind, volume, price in retail.PRICES['oils']:
     assert [name, retail.TYPES[kind], volume, price] in oils, name
-print('OK. Групп с ценами без разбивки по маркам и маслам:', len(retail.GROUPS), 'строк:', sum(map(len, retail.GROUPS.values())),
+print('OK. Групп с ценами из основного прайса:', len(retail.GROUPS), 'строк:', sum(map(len, retail.GROUPS.values())),
       'масел с фасовками:', len(oils), 'адресов в карте сайта:', len(urls))

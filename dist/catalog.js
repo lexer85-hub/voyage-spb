@@ -5,7 +5,7 @@ const category = form.elements.category;
 const reset = form.querySelector('[type="reset"]');
 const statusLine = document.querySelector('#catalog-status');
 const empty = document.querySelector('.catalog-empty');
-const caption = document.querySelector('.catalog-caption');
+const captions = document.querySelectorAll('.catalog-caption');
 const catalogPage = document.querySelector('main.catalog-page');
 const quickLinks = document.querySelector('.catalog-quick-links');
 const kit = document.querySelector('#maintenance-kit-link');
@@ -13,6 +13,7 @@ const shortcuts = quickLinks.querySelectorAll('a:not(#maintenance-kit-link)');
 const guides = document.querySelector('#manufacturer-guides');
 
 const aliases = {
+  'automotive-chemicals': 'незамерзайка незамерзающая омывайка омыватель стеклоомыватель',
   'accumulators': 'АКБ AKB батарея аккумуляторная',
   'battery-chargers': 'зарядка АКБ зарядное устройство',
   'fuel-pumps-injectors': 'бензонасос электробензонасос',
@@ -57,10 +58,26 @@ function words(text) {
 const vazWords = new Set(words('ВАЗ Лада LADA'));
 const vehicleWords = new Set(words(['ВАЗ ГАЗ УАЗ', aliases['vaz-parts'], aliases['gaz-parts'], aliases['uaz-parts']].join(' ')));
 
+// В выдаче показываем цену подходящего вида товара с указанием объёма или ёмкости.
+function priceWords(value) {
+  return words(value.toLowerCase().replace(/акб|akb/g, 'аккумулятор')
+    .replace(/(\d+)\s*а[·.\s]?ч/g, '$1')
+    .replace(/(\d+)\s*л(?![а-я])/g, '$1 л')
+    .replace(/незамерзающ[а-я]*|омывайк[а-я]*|стеклоомывател[а-я]*/g, 'незамерзайка')
+    .replace(/дворник[а-я]*/g, 'щетки стеклоочистителя')
+    .replace(/колодок/g, 'колодки')
+    .replace(/(передн|задн)их(?=\s|$)/g, '$1ие')
+    .replace(/помп[а-я]*/g, 'водяные насосы'));
+}
+
 const sections = Array.from(document.querySelectorAll('section.catalog-section'), element => {
   const categoryName = element.querySelector('h2').textContent;
   const cards = Array.from(element.querySelectorAll('.catalog-card'), card => ({
     element: card,
+    link: card.querySelector('h3 a'),
+    examples: Array.from(card.querySelectorAll('.price-sample > span'), row => ({
+      row, keywords: priceWords(row.firstElementChild.textContent)
+    })),
     keywords: words([card.querySelector('h3').textContent, card.querySelector('p').textContent,
       categoryName, card.dataset.assortment, aliases[card.id]].join(' '))
   }));
@@ -108,13 +125,21 @@ function filterCatalog() {
   const filtered = Boolean(query || category.value);
   catalogPage.classList.toggle('catalog-results', filtered);
   const foundOils = updateOilCard(query);
+  const priceTerms = priceWords(query);
+  let shownPrices = 0;
   let count = 0;
   for (const section of sections) {
     const inCategory = !category.value || category.value === section.element.id;
     let visible = 0;
     for (const card of section.cards) {
       const byProduct = card.element === oilCard && foundOils;
-      card.element.hidden = !inCategory || !(byProduct || matches(card.keywords, terms));
+      const applicable = inCategory || (category.value === 'car-care' && card.element.id === 'automotive-chemicals');
+      const example = card.examples.find(item => matches(item.keywords, priceTerms));
+      for (const item of card.examples) item.row.hidden = item !== example;
+      const priceMatch = example && priceTerms.some(term => !vehicleWords.has(term));
+      if (card.examples.length) card.link.hash = priceMatch ? 'retail-prices' : '';
+      card.element.hidden = !applicable || !(byProduct || priceMatch || matches(card.keywords, terms));
+      if (example && !card.element.hidden) shownPrices++;
       if (!card.element.hidden) visible++;
     }
     section.element.hidden = visible === 0;
@@ -128,7 +153,9 @@ function filterCatalog() {
   const resultCount = count + Number(filtered && kitMatches);
   statusLine.textContent = filtered ? 'Найдено групп: ' + resultCount : 'Групп в каталоге: ' + catalogueSize;
   empty.hidden = resultCount > 0;
-  caption.hidden = !count;
+  for (const caption of captions) {
+    caption.hidden = caption.classList.contains('price-date') ? !shownPrices : !count;
+  }
   reset.disabled = !search.value && !category.value;
 }
 

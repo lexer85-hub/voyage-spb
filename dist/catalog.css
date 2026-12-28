@@ -380,3 +380,50 @@
     padding-block: 12px;
   }
 }
+
+/* Короткий пример в карточке и полный список в выбранной группе. */
+.price-sample > span:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: .6rem;
+  padding-top: 9px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: .85rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.price-sample strong, .retail td {
+  font-variant-numeric: tabular-nums;
+  color: #06696e;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.price-sample strong { font-size: 1rem; }
+.price-sample data, .retail data { white-space: nowrap; }
+.retail { max-width: 860px; }
+.retail table {
+  width: 100%;
+  border-spacing: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.retail th, .retail td {
+  text-align: left;
+  padding: clamp(10px, 1.6vw, 17px);
+  line-height: 1.35;
+}
+.retail th { font-weight: 500; overflow-wrap: anywhere; }
+.retail td { text-align: right; width: 1%; }
+.retail tr + tr > * { border-top: 1px solid var(--line); }
+.retail p { color: var(--muted); font-size: .9rem; margin: 12px 0 0; }
+.retail p a { color: var(--purple); text-decoration: underline; }
+.catalog-results .price-date { margin-top: 10px; }
+@media (max-width: 620px) {
+  .retail { scroll-margin-top: 48px; }
+  .retail table { font-size: .9rem; }
+  .price-sample > span:not([hidden]) { margin-top: 8px; padding-top: 6px; }
+}

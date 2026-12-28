@@ -4,8 +4,9 @@
 function oilWords(value) {
   return value.toLowerCase().replaceAll('ё', 'е')
     .replace(/(\d{1,2})\s*[wв]\s*[\p{Pd}−]?\s*(\d{2})\b/gu, '$1w$2')
+    .replace(/(?:0[.,]1\s*[лl]|100\s*(?:мл|ml))(?!\p{L})/gu, '100мл')
     .replace(/(\d+)\s*(?:л|l)(?!\p{L})/gu, '$1л')
-    .replace(/lukoil/g, 'лукойл').replace(/кастрол/g, 'castrol')
+    .replace(/х(?=[59]\b)/g, 'x').replace(/lukoil/g, 'лукойл').replace(/кастрол/g, 'castrol')
     .match(/[\p{L}\p{N}]+/gu) || [];
 }
 

@@ -7,6 +7,8 @@ from html import escape, unescape
 from pathlib import Path
 from string import Template
 
+import retail
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "dist"
 DATA = ROOT / "scripts/catalog"
@@ -94,7 +96,7 @@ def assortment_labels(home):
 
 def oil_index():
     """Собрать данные для поиска из той же таблицы, которую видит покупатель."""
-    details = (DATA / f"{OILS}-details.html").read_text()
+    details = retail.OIL_HTML
     rows = []
     for attrs, body in re.findall(r'<tr([^>]*)>(.*?)</tr>', details.split("<tbody>")[1], re.S):
         name = re.search(r'class="oil-name">([^<]+)', body)[1]
@@ -118,7 +120,7 @@ def render_sections(labels):
             <img src="assets/catalog/{slug}.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />
             <div>
               <h3><a href="{group_path(slug)}">{escape(group["name"])}</a></h3>
-              <p>{escape(group["description"])}</p>
+              <p>{escape(group["description"])}</p>{retail.card_prices(slug)}
             </div>
           </article>''')
         sections.append(f'''      <section class="catalog-section" id="{key}" aria-labelledby="{key}-title">
@@ -189,9 +191,17 @@ def render_group(slug, group, section, layout):
         intro_link = f'            <a href="{OILS}.html#oil-gear">Цены на трансмиссионные масла</a>\n'
     elif slug == OILS:
         extra_head = ('    <link rel="stylesheet" href="../oil-catalog.css?v=3" />\n'
-                      '    <script src="../oil-search.js?v=1" defer></script>\n'
+                      '    <script src="../oil-search.js?v=2" defer></script>\n'
                       '    <script src="../oil-catalog.js?v=3" defer></script>\n')
         intro_link = '            <a href="#oil-prices">Масла и цены ↓</a>\n'
+    if slug == OILS:
+        details = retail.OIL_HTML
+    if slug == "transmission-oils":
+        intro_link += f'            <a href="{OILS}.html#oil-gear">Масла и цены ↓</a>\n'
+    prices = retail.table(slug)
+    if prices:
+        intro_link += '            <a href="#retail-prices">Смотреть цены ↓</a>\n'
+        details = prices + details
     return layout["template"].substitute(
         name=escape(group["name"]), intro=escape(group["intro"]),
         heading=heading, details=details, extra_head=extra_head, intro_link=intro_link,
@@ -217,6 +227,8 @@ def build():
             raise ValueError(f"Отсутствует иллюстрация группы {slug}")
         if any(other not in GROUPS or other == slug for other in group["related"]):
             raise ValueError(f"Проверьте связи группы {slug}")
+    if retail.GROUPS.keys() - GROUPS.keys():
+        raise ValueError("Проверьте соответствие прайса разделам каталога")
     home = (SITE / "index.html").read_text()
     header = HEADER.search(home)[0].replace('href="#"', 'href="index.html"')
     header = header.replace('href="#', 'href="index.html#')
@@ -243,6 +255,7 @@ def build():
 {manufacturer_sources(MANUFACTURER_LINKS)}
         </ul>
       </aside>''')
+    html = replace_block(html, "prices-date", f'      <p class="catalog-caption price-date">Прайс от {retail.DATE}. Откройте группу, чтобы сравнить варианты. Перед поездкой уточните цену и наличие.</p>')
     index.write_text(html)
     # Одна панель поиска на всех страницах. В карточке форма открывает каталог по GET.
     toolbar = html.split("<!-- catalog-toolbar:start -->\n")[1].split("\n    <!-- catalog-toolbar:end -->")[0]
@@ -263,6 +276,7 @@ def build():
         page = SITE / path
         html = with_layout(add_analytics(page.read_text()), header, footer)
         html = replace_block(html, "group-toolbar", toolbar)
+        html = replace_block(html, "retail", retail.table(slug).rstrip())
         page.write_text(replace_block(html, "selection-advice", selection_advice(slug, "catalog.html")))
     sitemap = SITE / "sitemap.xml"
     sitemap.write_text(replace_block(sitemap.read_text(), "groups",

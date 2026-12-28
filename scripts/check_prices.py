@@ -134,11 +134,28 @@ def check_menu(html, groups, current=None):
         assert html.index('<section id="selection-advice"') < html.index('id="retail-prices"'), current
 
 
+def check_assortment(prices):
+    """Ссылка с главной не должна начать показывать другую деталь после обновления прайса."""
+    home = (SITE / 'index.html').read_text(encoding='utf-8')
+    grid = home.split('<div class="category-grid">')[1].split('<div class="catalog-help"')[0]
+    links = {unescape(name): url for url, name in re.findall(r'<a href="([^"]+)">([^<]+)</a>', grid)}
+    for name in ('Тормозные барабаны', 'Шаровые опоры', 'Замки зажигания', 'Тормозные трубки', 'Салонные фильтры'):
+        assert '#price-' in links[name], name
+    for name in ('Штуцеры тормозных трубок', 'Тормозные жидкости'):
+        assert links[name] == '#catalog-help', name
+    for name, url in links.items():
+        path, _, index = url.partition('#price-')
+        if index:
+            row = prices[Path(path).stem][int(index)][0]
+            assert name.removeprefix('Вакуумные ').lower() in row.lower(), (name, url, row)
+
+
 def main():
     urls = {el.text for el in ET.parse(SITE / 'sitemap.xml').iterfind('.//{*}loc')}
     index = (SITE / 'catalog.html').read_text(encoding='utf-8')
     oils, prices = read_index(index, 'oil-index'), read_index(index, 'price-index')
     check_oils(oils)
+    check_assortment(prices)
     groups = json.loads((retail.DATA / 'groups.json').read_text(encoding='utf-8'))
     slugs = [slug for section in groups.values() for slug in section['groups']] + ['maintenance-kit']
     assert len(set(slugs)) == len(slugs) and set(prices) == set(slugs)

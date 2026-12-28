@@ -15,12 +15,11 @@ const aliases = {
   'wheel-bearings': 'ступичный подшипник',
   'suspension-arms-bushes': 'сайлентблок сайлентблоки',
   'gearshift-mechanisms': 'КПП кулиса',
-  'transmission': 'коробка передач КПП подшипник сальник',
-  'braking-system': 'тормозная жидкость тормозуха тормозной барабан цилиндр штуцер усилитель тормозов',
-  'suspension': 'шаровая опора',
+  'transmission': 'коробка передач КПП',
+  'braking-system': 'цилиндр усилитель тормозов',
   'ignition-and-glow-plugs': 'катушка зажигания',
-  'electrical-system': 'замок зажигания разъем провод',
-  'exhaust-system': 'выпускной коллектор гофра выхлопа приемная труба',
+  'electrical-system': 'разъем провод',
+  'exhaust-system': 'выпускной коллектор выхлопная труба',
   'timing-belts-chains': 'ремень ГРМ газораспределение',
   'transmission-oils': 'КПП трансмиссионка',
   'heater-cores': 'печка радиатор печки отопитель',
@@ -64,6 +63,7 @@ function priceWords(value) {
     .replace(/[gг]\s*-?\s*(1[123])/g, 'g$1')
     .replace(/(\d+)\s*кг/g, '$1 кг')
     .replace(/колодок/g, 'колодки')
+    .replace(/замок(?![а-я])/g, 'замки')
     .replace(/ремень/g, 'ремни')
     .replace(/коленвал(?![а-я])/g, 'коленчатые валы')
     .replace(/распредвал(?![а-я])/g, 'распределительные валы')
@@ -178,6 +178,8 @@ function filterCatalog() {
   form.querySelector('.filter span').textContent = name;
   form.classList.toggle('filtered', !!section);
   document.querySelector('.empty').hidden = count > 0;
+  document.querySelector('.empty h2').textContent = section ? 'В этом разделе ничего не нашли' : 'Ничего не нашли';
+  document.querySelector('#search-all').hidden = !(query && section);
   document.querySelector('#show-coolant').hidden = !rowTerms.some(t => /^(антифриз|тосол|g(plus)?1[123])/.test(t));
   document.querySelector('.legend').hidden = !count;
   document.querySelector('#manufacturer-guides').hidden = !!(query || section);
@@ -218,11 +220,13 @@ clear.addEventListener('click', () => {search.value = ''; applySearch(); search.
 document.querySelector('#show-coolant').addEventListener('click', () => {
   location.assign(document.getElementById('antifreeze-and-coolant').pathname);
 });
-document.querySelector('#reset-filters').addEventListener('click', () => {
-  category.value = '';
-  search.value = '';
+function resetFilter() {
+  if (category.value) category.value = '';
+  else search.value = '';
   applySearch();
-});
+}
+document.querySelector('#reset-filters').addEventListener('click', resetFilter);
+document.querySelector('#search-all').addEventListener('click', resetFilter);
 window.addEventListener('popstate', restoreSearch);
 window.addEventListener('pageshow', event => {if (event.persisted) restoreSearch();});
 restoreSearch();

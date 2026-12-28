@@ -34,7 +34,9 @@ if (results && (results.searchParams.get('q') || results.searchParams.get('categ
   category.value = section === 'assortment-overview' ? 'brands' : section || '';
   if (!category.value) category.value = '';
 }
-catalogMenu.selectGroup(category.value);
+// Ссылка назад хранит исходную выдачу, а новый поиск учитывает только текущий раздел.
+const currentSection = catalogMenu.selectGroup(category.value);
+if (category.value !== currentSection) category.value = '';
 try {
   if (results) sessionStorage.setItem(key + location.pathname, results.href);
   else sessionStorage.removeItem(key + location.pathname);

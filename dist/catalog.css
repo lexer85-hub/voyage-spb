@@ -274,6 +274,7 @@ details[open] > summary svg:last-child { transform: rotate(180deg); }
 }
 .empty svg { margin: 0 auto 16px; color: var(--teal); }
 .empty p { margin: 9px auto 20px; color: var(--muted); }
+.empty button { margin: 4px; white-space: normal; }
 .stamp, .legend { font-size: 14px; color: var(--muted); }
 .stamp { gap: 9px; margin-top: 12px; flex-wrap: wrap; }
 .stamp i { border-radius: 50%; width: 4px; height: 4px; background: #a6a0ad; }

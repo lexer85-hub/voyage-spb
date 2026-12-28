@@ -69,7 +69,7 @@ def with_layout(page, header, footer):
 def assortment_labels(home):
     """Поиск учитывает названия, под которыми детали показаны на главной."""
     labels = {}
-    assortment = home.split('<div class="category-grid">')[1].split('<div class="catalog-help">')[0]
+    assortment = home.split('<div class="category-grid">')[1].split('<div class="catalog-help"')[0]
     for path, name in re.findall(r'<a href="([^"]+)">([^<]+)</a>', assortment):
         labels.setdefault(path.split("#")[0], []).append(unescape(name))
     return labels
@@ -116,7 +116,7 @@ def search_preview(slug, group):
 
 ICONS = json.loads((DATA / "icons.json").read_text())
 TEMPLATE = Template((DATA / "group.html").read_text())
-VERSION = "tree-20261229-4"
+VERSION = "tree-20261229-5"
 MOTOR, GEAR = "motor-oils", "transmission-oils"
 GROUPS[KIT_ADVICE] = {
     "name": "Комплект для ТО",
@@ -200,7 +200,10 @@ def oil_index():
 
 def card(slug, aliases, lazy):
     group = GROUPS[slug]
-    names = [group["name"], group["description"], *aliases.get(group_path(slug), [])]
+    # У бывших обзорных страниц описание охватывает весь раздел, а цены относятся к одной группе.
+    overview = any(section.get("overview") == slug for section in SECTIONS.values())
+    terms = group["intro"] if overview or slug == "spark-plugs-filters" else group["description"]
+    names = [group["name"], terms, *aliases.get(group_path(slug), [])]
     names.extend(DEPARTMENTS[section] for section in MEMBERSHIP[slug])
     rows = PRICES[slug]
     sample, price, selected = "Цена по запросу", "", ""
@@ -259,7 +262,8 @@ def listing(home):
           <div class="title"><h1>Каталог автозапчастей</h1><span id="catalog-status" class="num" role="status">{len(GROUPS)} групп</span></div>
           <button id="reset-filters" type="button" class="reset" hidden>Сбросить поиск</button>
           <div class="empty" hidden>
-            {icon("search", 28)}<h2>Ничего не нашли</h2><p>Попробуйте другое название или снимите фильтр.</p>
+            {icon("search", 28)}<h2>Ничего не нашли</h2><p>Попробуйте другое название или уточните цену и наличие по телефону или в MAX.</p>
+            <button class="dark" id="search-all" type="button" hidden>Искать во всех разделах</button>
             <button class="dark" id="show-coolant" type="button" hidden>Все фасовки антифризов</button>
           </div>
           <div class="cards">

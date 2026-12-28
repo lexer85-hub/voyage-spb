@@ -105,6 +105,7 @@ const catalogMenu = (() => {
     if (position) nav.scrollTop = position.top;
     reveal(selected);
     updateEdges();
+    return key;
   }
 
   function toggleDrawer(show) {

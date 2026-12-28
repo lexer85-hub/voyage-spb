@@ -303,8 +303,8 @@ details[open] > summary svg:last-child { transform: rotate(180deg); }
 .matrix .chosen td.marked { background: #dcf7f6; }
 .matrix thead .marked, .matrix .chosen th { color: #006469; }
 .matrix button:hover { background: #ceedef; }
-.matrix button[aria-pressed="true"] { background: var(--teal); }
-.matrix button[aria-pressed="true"] .money { color: white; }
+.matrix button[aria-pressed="true"] { background: var(--teal); color: white; }
+.matrix button[aria-pressed="true"] .money { color: inherit; }
 .matrix td .money { font-size: 17px; }
 .legend { margin-top: 13px; font-size: 13px; }
 .mobileMatrix { display: none; }

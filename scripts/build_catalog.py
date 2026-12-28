@@ -116,7 +116,7 @@ def search_preview(slug, group):
 
 ICONS = json.loads((DATA / "icons.json").read_text())
 TEMPLATE = Template((DATA / "group.html").read_text())
-VERSION = "tree-20261229-1"
+VERSION = "tree-20261229-2"
 MOTOR, GEAR = "motor-oils", "transmission-oils"
 GROUPS[KIT_ADVICE] = {
     "name": "Комплект для ТО",

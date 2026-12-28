@@ -305,7 +305,7 @@ details[open] > summary svg:last-child { transform: rotate(180deg); }
   font-size: 16px;
 }
 .variants > div + div { border-top: 1px solid #efecf2; }
-.pricetable > .variants > div:hover, #oil-prices .variants > div:hover { background: #f6fcfb; }
+.pricetable .variants > div:hover { background: #f6fcfb; }
 .variants > div > span { overflow-wrap: anywhere; }
 .variants > div > .money { font-size: 18px; }
 .variants > div.picked, .matrix td.picked { background: var(--pale); }
@@ -317,7 +317,7 @@ details[open] > summary svg:last-child { transform: rotate(180deg); }
 .blank { margin: 22px 0; }
 
 /* Фасовки масел и охлаждающих жидкостей */
-.oilsTable tbody tr:hover { background: #e8fafa; }
+.matrix tbody tr:hover { background: #e8fafa; }
 .mobileMatrix .grade {
   display: grid;
   grid-template-columns: 38% minmax(0, 1fr);

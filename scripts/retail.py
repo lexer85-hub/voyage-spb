@@ -125,7 +125,6 @@ def matrix(slug):
     unit = 'кг' if coolant else 'л'
     labels = {size: size.replace('.', ',') + ' ' + unit for size in sizes}
     heading = 'Тип жидкости' if coolant else 'Тип масла'
-    css = 'matrix' if coolant else 'matrix oilsTable'
     head = [f'<th scope="col">{heading}</th>']
     head.extend(f'<th scope="col">{labels[size]}</th>' for size in sizes)
     rows, grades = [], []
@@ -142,7 +141,7 @@ def matrix(slug):
             items.append(line(index, labels[size], prices[size]))
         rows.append(f'<tr>{"".join(cells)}</tr>')
         grades.append(f'<div class="grade"><b>{label}</b><div class="variants">{"".join(items)}</div></div>')
-    desktop = (f'<div class="desktopMatrix"><table class="{css}"><thead><tr>{"".join(head)}</tr></thead>'
+    desktop = (f'<div class="desktopMatrix"><table class="matrix"><thead><tr>{"".join(head)}</tr></thead>'
                f'<tbody>{"".join(rows)}</tbody></table>'
                '<p class="legend">Прочерк означает, что для этой фасовки нет цены в прайсе.</p></div>')
     mobile = f'<div class="mobileMatrix">{"".join(grades)}</div>'

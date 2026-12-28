@@ -58,39 +58,6 @@ form.addEventListener('submit', event => {
   location.assign(url.href);
 });
 
-// Обе раскладки используют те же индексы прайса. Пустая ячейка не может стать выбором.
-const matrix = document.querySelector('.matrix');
-const choices = [...document.querySelectorAll('[data-choose]')];
-const sizes = [...document.querySelectorAll('thead [data-mass]')];
-function selectCoolant(target) {
-  const [, weight] = target.dataset.choose.split('|');
-  const column = sizes.findIndex(s => s.dataset.mass === weight) + 1;
-  for (const tr of matrix.rows) {
-    for (const cell of tr.cells) cell.classList.toggle('marked', cell.cellIndex === column);
-    tr.classList.toggle('chosen', tr === target.closest('tr'));
-  }
-  for (const button of choices) button.setAttribute('aria-pressed', String(button === target));
-  for (const button of document.querySelectorAll('[data-mass]')) {
-    button.setAttribute('aria-pressed', String(button.dataset.mass === weight));
-  }
-  for (const panel of document.querySelectorAll('[data-weight]')) {
-    panel.hidden = panel.dataset.weight !== weight;
-    for (const row of panel.children) row.classList.toggle('picked', row.dataset.priceIndex === target.dataset.priceIndex);
-  }
-}
-
-if (choices.length) {
-  selectCoolant(choices.find(b => b.getAttribute('aria-pressed') === 'true') || choices[0]);
-  for (const button of choices) button.addEventListener('click', () => selectCoolant(button));
-  for (const button of document.querySelectorAll('[data-mass]')) {
-    button.addEventListener('click', () => {
-      const col = sizes.findIndex(s => s.dataset.mass === button.dataset.mass) + 1;
-      const selected = matrix.querySelector('.chosen').cells[col].querySelector('button');
-      selectCoolant(selected || choices.find(b => b.parentElement.cellIndex === col));
-    });
-  }
-}
-
 function openSelection() {
   const fragment = location.hash.slice(1);
   // Сохранённые ссылки на прежнюю общую таблицу масел.
@@ -115,8 +82,8 @@ function openSelection() {
   if (!found) return;
   const rows = [...document.querySelectorAll('[data-price-index="' + found[1] + '"]')];
   if (!rows.length) return;
-  if (choices.length) selectCoolant(rows.find(r => r.hasAttribute('data-choose')));
-  else {
+  // У антифризов ссылка из поиска только прокручивает страницу до нужной фасовки.
+  if (document.body.dataset.slug !== 'antifreeze-and-coolant') {
     document.querySelectorAll('.picked').forEach(node => node.classList.remove('picked'));
     rows.forEach(row => row.classList.add('picked'));
   }

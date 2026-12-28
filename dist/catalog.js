@@ -106,7 +106,7 @@ function showPrice(card, index, query) {
   link.querySelector('.item').replaceWith(item);
   link.hash = '';
   if (!query) {
-    if (link.dataset.example !== '' && (slug === 'antifreeze-and-coolant' || link.dataset.example !== '0')) {
+    if (link.dataset.example !== '' && link.dataset.example !== '0') {
       link.hash = 'price-' + link.dataset.example;
     }
     return;

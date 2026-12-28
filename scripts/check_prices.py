@@ -47,6 +47,13 @@ def check_price(node, name, rows, seen):
 
 def check_matrix(block, slug, rows):
     coolant = slug == retail.COOLANT
+    assert block.find('.//button') is None and block.find('.//*[@hidden]') is None, slug
+
+    def row_name(kind, size):
+        if coolant and kind != 'Тосол':
+            kind = 'Антифриз ' + kind.replace('Универсальный', 'универсальный')
+        return f'{kind}, {size}'
+
     desktop = block.find('.//div[@class="desktopMatrix"]/table')
     sizes = [' '.join(''.join(col.itertext()).split()) for col in desktop.findall('thead/tr/th')[1:]]
     seen = []
@@ -57,30 +64,14 @@ def check_matrix(block, slug, rows):
             if cell.find('span') is not None:
                 assert cell.findtext('span') == '—' and cell.find('.//data') is None
                 continue
-            if coolant:
-                name = 'Тосол' if kind == 'Тосол' else 'Антифриз ' + kind.replace('Универсальный', 'универсальный')
-                button = cell.find('button')
-                assert button.get('data-choose') == row.attrib['data-kind'] + '|' + size.split()[0]
-                check_price(button, f'{name}, {size}', rows, seen)
-            else:
-                check_price(cell, f'{kind}, {size}', rows, seen)
+            check_price(cell, row_name(kind, size), rows, seen)
     assert seen == list(range(len(rows))), slug
     seen = []
-    if coolant:
-        weights = block.findall('.//div[@data-weight]')
-        assert [node.get('data-weight') + ' кг' for node in weights] == sizes
-        assert [node.get('data-weight') for node in weights if 'hidden' not in node.attrib] == ['5']
-        for variants in weights:
-            for node in variants.findall('div'):
-                kind = node.findtext('span')
-                name = 'Тосол' if kind == 'Тосол' else 'Антифриз ' + kind.replace('Универсальный', 'универсальный')
-                check_price(node, f'{name}, {variants.get("data-weight")} кг', rows, seen)
-    else:
-        for grade in block.findall('.//div[@class="grade"]'):
-            for node in grade.findall('./div[@class="variants"]/div'):
-                size = node.findtext('span').replace('\xa0', ' ')
-                check_price(node, f'{grade.findtext("b")}, {size}', rows, seen)
-    assert sorted(seen) == list(range(len(rows))), slug
+    for grade in block.findall('.//div[@class="grade"]'):
+        for node in grade.findall('./div[@class="variants"]/div'):
+            size = node.findtext('span').replace('\xa0', ' ')
+            check_price(node, row_name(grade.findtext('b'), size), rows, seen)
+    assert seen == list(range(len(rows))), slug
 
 
 def check_page(slug, html, rows):

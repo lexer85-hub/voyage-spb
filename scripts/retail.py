@@ -116,77 +116,38 @@ def neat(kind):
     return 'Универсальный' if kind == 'универсальный' else kind
 
 
-def litres(size):
-    return size.replace('.', ',') + ' л'
-
-
-def pressed(active):
-    return 'true' if active else 'false'
-
-
 def matrix(slug):
+    """Общая таблица фасовок для масел, антифризов и тосола."""
     coolant = slug == COOLANT
     entries = MATRICES[slug]
     indices = {(kind, size): i for i, (kind, size, _) in enumerate(matrix_rows(slug))}
     sizes = sorted({size for _, size in indices}, key=float)
-    current = '5' if '5' in sizes else sizes[0]
-    selected = next((k for k in ('G12+', *entries) if current in entries.get(k, {})), None)
-    if coolant:
-        heading, css = 'Тип жидкости', 'matrix'
-    else:
-        heading, css = 'Тип масла', 'matrix oilsTable'
+    unit = 'кг' if coolant else 'л'
+    labels = {size: size.replace('.', ',') + ' ' + unit for size in sizes}
+    heading = 'Тип жидкости' if coolant else 'Тип масла'
+    css = 'matrix' if coolant else 'matrix oilsTable'
     head = [f'<th scope="col">{heading}</th>']
-    for size in sizes:
-        if coolant:
-            head.append(f'<th scope="col" class="{"marked" if size == current else ""}">'
-                        f'<button type="button" data-mass="{size}" aria-pressed="{pressed(size == current)}">'
-                        f'{size} кг</button></th>')
-        else:
-            head.append(f'<th scope="col">{litres(size)}</th>')
-    rows = []
+    head.extend(f'<th scope="col">{labels[size]}</th>' for size in sizes)
+    rows, grades = [], []
     for kind, prices in entries.items():
         label = escape(neat(kind))
-        attrs = ''
-        if coolant:
-            attrs = f' data-kind="{escape(kind)}" class="{"chosen" if kind == selected else ""}"'
         cells = [f'<th scope="row">{label}</th>']
+        items = []
         for size in sizes:
-            marked = ' class="marked"' if coolant and size == current else ''
             if size not in prices:
-                cells.append(f'<td{marked}><span aria-label="Нет цены">—</span></td>')
+                cells.append('<td><span aria-label="Нет цены">—</span></td>')
                 continue
             index = indices[kind, size]
-            price = prices[size]
-            if coolant:
-                active = pressed(kind == selected and size == current)
-                cells.append(f'<td{marked}><button type="button" data-choose="{escape(kind)}|{size}" '
-                             f'data-price-index="{index}" aria-pressed="{active}" '
-                             f'aria-label="{label}, {size} кг, от {price} рублей">{money(price)}</button></td>')
-            else:
-                cells.append(f'<td data-price-index="{index}">{money(price)}</td>')
-        rows.append(f'<tr{attrs}>{"".join(cells)}</tr>')
+            cells.append(f'<td data-price-index="{index}">{money(prices[size])}</td>')
+            items.append(line(index, labels[size], prices[size]))
+        rows.append(f'<tr>{"".join(cells)}</tr>')
+        grades.append(f'<div class="grade"><b>{label}</b><div class="variants">{"".join(items)}</div></div>')
     desktop = (f'<div class="desktopMatrix"><table class="{css}"><thead><tr>{"".join(head)}</tr></thead>'
                f'<tbody>{"".join(rows)}</tbody></table>'
                '<p class="legend">Прочерк означает, что для этой фасовки нет цены в прайсе.</p></div>')
+    mobile = f'<div class="mobileMatrix">{"".join(grades)}</div>'
     if coolant:
-        buttons = ''.join(f'<button type="button" data-mass="{s}" aria-pressed="{pressed(s == current)}">'
-                          f'{s} кг</button>' for s in sizes)
-        weights = []
-        for size in sizes:
-            hidden = '' if size == current else ' hidden'
-            items = ''.join(line(indices[kind, size], neat(kind), prices[size])
-                            for kind, prices in entries.items() if size in prices)
-            weights.append(f'<div class="variants" data-weight="{size}"{hidden}>{items}</div>')
-        mobile = ('<div class="mobileMatrix"><b class="micro">Вес канистры</b>'
-                  f'<div class="pills weights">{buttons}</div>{"".join(weights)}</div>')
         return desktop + mobile
-
-    grades = []
-    for kind, prices in entries.items():
-        items = ''.join(line(indices[kind, size], litres(size), prices[size])
-                        for size in sorted(prices, key=float))
-        grades.append(f'<div class="grade"><b>{escape(kind)}</b><div class="variants">{items}</div></div>')
-    mobile = f'<div class="mobileMatrix oilGrouped">{"".join(grades)}</div>'
     # Старые ссылки работают на обеих ширинах экрана, вне скрываемых таблиц.
     anchors = ''.join(f'<span id="oil-{kind}"></span>' for kind in OIL_GROUPS if oil_group(kind) == slug)
     return f'<div id="oil-prices">{anchors}{desktop}{mobile}</div>'

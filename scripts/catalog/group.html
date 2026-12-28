@@ -6,53 +6,48 @@
     <title>$title</title>
     <meta name="description" content="$meta" />
     <link rel="canonical" href="$canonical" />
-    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=single-cyan" />
-    <link rel="stylesheet" href="../styles.css?v=mobile-contacts-1" />
-    <script src="../navigation.js?v=layout-1" defer></script>
-    <link rel="stylesheet" href="../catalog.css?v=retail-1" />
-    <link rel="stylesheet" href="../group.css?v=1" />
-$extra_head    <script src="../group.js?v=1" defer></script>
-    <script src="../analytics.js?v=20261122-catalog-group-names" defer></script>
+    <link rel="icon" type="image/svg+xml" href="${root}assets/favicon.svg?v=single-cyan" />
+    <link rel="preload" href="${root}assets/manrope-extrabold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="${root}catalog.css?v=$version" />
+    <script src="${root}analytics.js?v=20261122-catalog-group-names" defer></script>
+    $scripts
     <script type="application/ld+json">$schema</script>
   </head>
-  <body>
-    <a class="skip-link" href="#main">Перейти к содержанию</a>
-$header
-$toolbar
-    <main class="container catalog-page group-page" id="main">
-      <nav class="catalog-breadcrumbs" aria-label="Путь к странице">
-        <a href="../index.html">Главная</a>
-        <a data-catalog-return href="../catalog.html#$slug">Каталог</a>
-$parent_link        <span aria-current="page">$name</span>
-      </nav>
-      <div class="catalog-detail">
-        <div class="catalog-intro">
-          <h1>$heading</h1>
-          <p>$intro</p>
-          <section class="group-selection" aria-labelledby="selection-title">
-            <h2 id="selection-title">Что уточнить при подборе</h2>
-            <p>$selection</p>
-          </section>
-          <div class="catalog-detail-actions">
-            <a class="button button-dark" href="$phone">Уточнить цену и наличие</a>
-            <a href="$messenger">Написать в MAX</a>
-$intro_link          </div>
-          <p class="group-location"><a href="../index.html#contacts">Маршала Говорова, 10</a> · Санкт-Петербург · круглосуточно</p>
-        </div>
-        <figure class="catalog-detail-photo">
-          <img src="../assets/catalog/$slug.jpg" width="512" height="512" alt="$name" />
-          <figcaption>Иллюстрация ассортимента</figcaption>
-        </figure>
+  <body class="v1 $view" data-slug="$slug">
+    <a class="skip-link" href="#out">Перейти к содержанию</a>
+    <header>
+      <div class="wrap head">
+        <a class="logo" href="${root}index.html"><img src="${root}assets/logo.svg" alt="Вояж-СПб — главная" /></a>
+        <div class="hours" title="Открыто круглосуточно"><i></i>24/7</div>
+        <form id="searchBox" role="search" class="catalog-filters" action="${root}catalog.html" method="get">
+          <button type="submit" class="find" aria-label="Найти">$search_icon</button>
+          <input type="search" name="q" id="q" placeholder="Деталь, марка или размер" aria-label="Поиск по каталогу" enterkeyhint="search" autocomplete="off" />
+          <button type="button" id="emptyQ" hidden aria-label="Очистить поиск">$clear_icon</button>
+          <label class="filter">$filter_icon<span>Все разделы</span>$down_icon
+            <select id="category" name="category" aria-label="Фильтр по разделу">
+              $options
+            </select>
+          </label>
+        </form>
+        <a class="location" href="${root}index.html#contacts">$pin_icon<span>Маршала Говорова, 10<small>Санкт-Петербург</small></span></a>
+        <div class="contacts desk">$contacts</div>
       </div>
-$details$advice
-      <section class="catalog-section" aria-labelledby="group-links-title">
-        <h2 id="group-links-title">$links_title</h2>
-        <ul class="group-links">
-$related_links
-        </ul>
-      </section>
-    </main>
-$footer
+    </header>
 $analytics
+    <main id="out">
+$content
+    </main>
+    <footer class="site-bottom" id="footer">
+      <div class="wrap">
+        <a href="${root}index.html">Вояж-СПб</a>
+        <a href="${root}index.html#contacts">Как добраться</a>
+        <a href="${root}index.html#requisites">Реквизиты</a>
+        <a href="${root}privacy.html">Конфиденциальность</a>
+        <button type="button" class="analytics-settings" hidden>Настройки аналитики</button>
+      </div>
+    </footer>
+    <nav class="mobile-contact-bar" aria-label="Связаться с магазином">
+      <div class="contacts dock">$contacts</div>
+    </nav>
   </body>
 </html>

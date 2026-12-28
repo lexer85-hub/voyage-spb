@@ -1,16 +1,4 @@
-const form = document.querySelector('.catalog-filters');
-const toolsBar = form.closest('.catalog-tools');
-const search = form.elements.q;
-const category = form.elements.category;
-const reset = form.querySelector('[type="reset"]');
-const statusLine = document.querySelector('#catalog-status');
-const empty = document.querySelector('.catalog-empty');
-const captions = document.querySelectorAll('.catalog-caption');
-const catalogPage = document.querySelector('main.catalog-page');
-const quickLinks = document.querySelector('.catalog-quick-links');
-const kit = document.querySelector('#maintenance-kit-link');
-const shortcuts = quickLinks.querySelectorAll('a:not(#maintenance-kit-link)');
-const guides = document.querySelector('#manufacturer-guides');
+'use strict';
 
 const aliases = {
   'automotive-chemicals': 'незамерзайка незамерзающая омывайка омыватель стеклоомыватель',
@@ -28,7 +16,7 @@ const aliases = {
   'suspension-arms-bushes': 'сайлентблок сайлентблоки',
   'gearshift-mechanisms': 'КПП кулиса',
   'transmission': 'коробка передач КПП подшипник сальник',
-  'braking-system': 'тормозной барабан цилиндр штуцер усилитель тормозов',
+  'braking-system': 'тормозная жидкость тормозуха тормозной барабан цилиндр штуцер усилитель тормозов',
   'suspension': 'шаровая опора',
   'ignition-and-glow-plugs': 'катушка зажигания',
   'electrical-system': 'замок зажигания разъем провод',
@@ -40,7 +28,9 @@ const aliases = {
   'headlights-and-bulbs': 'лампочка поворотник',
   'brake-pads-discs': 'колодки передние задние тормозной диск',
   'antifreeze-and-coolant': 'тосол охлаждайка зелёный красный синий жёлтый',
-  'oils-coolant-brake-fluid': 'моторное масло тормозуха тосол',
+  'motor-oils': 'масло моторное двигатель ДВС',
+  'maintenance-kit': 'комплект для ТО техническое обслуживание плановое техобслуживание набор расходники',
+  'oils-coolant-brake-fluid': 'гидравлическое индустриальное масло ВМГЗ промывочное бытовое',
   'air-ducts-cabin-filters': 'салонный фильтр',
   'gaz-parts': 'ГАЗель Соболь Волга',
   'vaz-parts': 'LADA Лада Нива Гранта Приора Калина Веста Ларгус Granta Vesta Niva Largus Kalina Priora',
@@ -59,6 +49,8 @@ function words(text) {
 }
 
 const vazWords = new Set(words('ВАЗ Лада LADA'));
+const brands = ['vaz-parts', 'gaz-parts', 'uaz-parts'];
+const brandTerms = brands.map((id, i) => words(['ВАЗ', 'ГАЗ', 'УАЗ'][i] + ' ' + aliases[id]));
 const vehicleWords = new Set(words(['ВАЗ ГАЗ УАЗ', aliases['vaz-parts'], aliases['gaz-parts'], aliases['uaz-parts']].join(' ')));
 
 // В выдаче показываем цену подходящего вида товара с указанием объёма или ёмкости.
@@ -66,7 +58,7 @@ function priceWords(value) {
   return words(value.toLowerCase().replace(/акб|akb/g, 'аккумулятор')
     .replace(/(\d+)\s*а[·.\s]?ч/g, '$1')
     .replace(/(\d+)\s*л(?![а-я])/g, '$1 л')
-    .replace(/незамерзающ[а-я]*|омывайк[а-я]*|стеклоомывател[а-я]*/g, 'незамерзайка')
+    .replace(/незамерзающ[а-я]*(?:\s+жидкост[а-я]*)?|(?:стекло)?омывайк[а-я]*|(?:жидкост[а-я]*\s+)?стеклоомывател[а-я]*/g, 'незамерзайка')
     .replace(/дворник[а-я]*/g, 'щетки стеклоочистителя')
     .replace(/[gг]\s*-?\s*12\s*\+/g, 'gplus12')
     .replace(/[gг]\s*-?\s*(1[123])/g, 'g$1')
@@ -80,113 +72,139 @@ function priceWords(value) {
     .replace(/(передн|задн)их(?=\s|$)/g, '$1ие')
     .replace(/помп[а-я]*/g, 'водяные насосы'));
 }
-
-const overview = {
-  engine: 'engine-parts', maintenance: 'consumables', electrical: 'electrical-system',
-  brakes: 'braking-system', chassis: 'suspension', gearbox: 'transmission',
-  cooling: 'cooling-system', climate: 'climate-system', exhaust: 'exhaust-system',
-  bodywork: 'body-parts', equipment: 'accessories', 'car-care': 'automotive-chemicals'
-};
-
-const sections = Array.from(document.querySelectorAll('section.catalog-section'), element => {
-  const categoryName = element.querySelector('h2').textContent;
-  const cards = Array.from(element.querySelectorAll('.catalog-card'), card => ({
-    element: card,
-    link: card.querySelector('h3 a'),
-    examples: Array.from(card.querySelectorAll('.price-sample > span'), row => ({
-      row, keywords: priceWords(row.firstElementChild.textContent)
-    })),
-    keywords: words([card.querySelector('h3').textContent, card.querySelector('p').textContent,
-      categoryName, card.dataset.assortment, aliases[card.id]].join(' '))
-  }));
-  return {element, cards};
-});
-const catalogueSize = sections.reduce((sum, section) => sum + section.cards.length, 0);
-const kitWords = words('комплект для ТО техническое обслуживание плановое техобслуживание набор расходники');
-
-const oilCard = document.querySelector('#oils-coolant-brake-fluid');
-const oilLink = oilCard.querySelector('h3 a');
-const oilDescription = oilCard.querySelector('p');
-const oilDefault = { href: oilLink.getAttribute('href'), title: oilLink.textContent, text: oilDescription.textContent };
+const form = document.querySelector('#searchBox');
+const {q: search, category} = form.elements;
+const clear = document.querySelector('#emptyQ');
+const title = document.querySelector('h1');
+const statusLine = document.querySelector('#catalog-status');
+const filters = document.querySelectorAll('[data-cat]');
+const prices = JSON.parse(document.querySelector('#price-index').textContent);
 const oils = JSON.parse(document.querySelector('#oil-index').textContent)
-  .map(([name, type, volume, price]) => ({ keywords: oilKeywords(name, type, volume), price }));
-
-function updateOilCard(query) {
-  const terms = oilTerms(query);
-  const matches = terms.some(term => term.length >= 2 && term !== 'то' && !vehicleWords.has(term))
-    ? oils.filter(item => matchesOil(item.keywords, terms)) : [];
-  if (!matches.length) {
-    oilLink.href = oilDefault.href;
-    oilLink.textContent = oilDefault.title;
-    oilDescription.textContent = oilDefault.text;
-    return false;
-  }
-  const price = Math.min(...matches.map(item => item.price)).toLocaleString('ru');
-  oilLink.href = oilDefault.href + '?oil=' + encodeURIComponent(query) + '#oil-prices';
-  oilLink.textContent = 'Масла и цены';
-  oilDescription.textContent = oilCount(matches.length) + ' · от ' + price + ' ₽ за упаковку';
-  return true;
-}
+  .map(([name, type, volume, , slug, index]) => ({slug, index, keywords: oilKeywords(name, type, volume)}));
+const oilPages = new Set(oils.map(row => row.slug));
+const cards = Array.from(document.querySelectorAll('.card'), link => ({
+  link,
+  slug: link.id,
+  sections: link.dataset.sections.split(' '),
+  terms: words([link.querySelector('b').textContent, link.dataset.terms, aliases[link.id]].join(' ')),
+  entries: prices[link.id].map(([name]) => priceWords(name)),
+  original: link.querySelector('.item').cloneNode(true)
+}));
 
 function matches(keywords, terms) {
-  return terms.every(term => keywords.some(word => term.length < 3 ? term === word : word.startsWith(term)));
+  return terms.every(t => keywords.some(w => t.length < 3 || /\d/.test(t) ? t === w : w.startsWith(t)));
+}
+
+function groupCount(n) {
+  return n + ' ' + ({one: 'группа', few: 'группы', many: 'групп', other: 'группы'})[oilPlural.select(n)];
+}
+
+function showPrice(card, index, query) {
+  const {link, slug, original} = card;
+  if (query === card.lastQuery) return;
+  card.lastQuery = query;
+  const item = original.cloneNode(true);
+  link.querySelector('.item').replaceWith(item);
+  link.hash = '';
+  if (!query) {
+    if (link.dataset.example !== '' && (slug === 'antifreeze-and-coolant' || link.dataset.example !== '0')) {
+      link.hash = 'price-' + link.dataset.example;
+    }
+    return;
+  }
+  item.querySelector('.money, .pricehint')?.remove();
+  const caption = item.querySelector('.sample');
+  if (index === undefined) {
+    if (prices[slug].length) caption.textContent = 'Посмотреть варианты';
+    return;
+  }
+  link.hash = 'price-' + index;
+  const [name, price, from] = prices[slug][index];
+  caption.textContent = name.replace(/^(Аккумуляторы|Незамерзайка|Антифриз) /, '');
+  const amount = document.createElement('strong');
+  amount.className = 'money';
+  if (from) {
+    const prefix = document.createElement('small');
+    prefix.textContent = 'от ';
+    amount.append(prefix);
+  }
+  const value = document.createElement('data');
+  value.value = price;
+  value.textContent = String(price).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽';
+  amount.append(value);
+  item.append(amount);
 }
 
 function filterCatalog() {
   const query = search.value.trim();
-  const queryWords = words(query);
-  // Model indices such as «ВАЗ 2114» qualify the car, not the type of part.
-  const vazQuery = queryWords.some(word => vazWords.has(word));
-  const tokens = queryWords.filter(word => !(vazQuery && /^2[1-3]\d{2,3}$/.test(word)));
-  const partNames = tokens.filter(word => !vehicleWords.has(word));
-  const terms = partNames.length ? partNames : tokens;
-  const filtered = Boolean(query || category.value);
-  catalogPage.classList.toggle('catalog-results', filtered);
-  const foundOils = updateOilCard(query);
-  const priceTerms = priceWords(query);
-  let shownPrices = 0;
-  let count = 0;
-  for (const section of sections) {
-    const inCategory = !category.value || category.value === section.element.id;
-    let visible = 0;
-    for (const card of section.cards) {
-      const byProduct = card.element === oilCard && foundOils;
-      const applicable = inCategory || (query && card.element.id === overview[category.value]);
-      const example = card.examples.find(item => matches(item.keywords, priceTerms));
-      for (const item of card.examples) item.row.hidden = item !== example;
-      const priceMatch = example && priceTerms.some(term => !vehicleWords.has(term));
-      if (card.examples.length) card.link.hash = priceMatch ? 'retail-prices' : '';
-      card.element.hidden = !applicable || !(byProduct || priceMatch || matches(card.keywords, terms));
-      if (example && !card.element.hidden) shownPrices++;
-      if (!card.element.hidden) visible++;
+  const section = category.value;
+  const tokens = words(query);
+  const vaz = tokens.some(w => vazWords.has(w));
+  const requestedBrands = brands.filter((id, i) => tokens.some(t => brandTerms[i].includes(t)));
+  const parts = tokens.filter(w => !vehicleWords.has(w) && !(vaz && /^2[1-3]\d{2,3}$/.test(w)));
+  const terms = parts.length ? parts : tokens;
+  const rowTerms = priceWords(query).filter(w => !vehicleWords.has(w) && !(vaz && /^2[1-3]\d{2,3}$/.test(w)));
+  const oilQuery = oilTerms(query);
+  const oilHits = new Map();
+  if (query && oilQuery.some(t => t.length >= 2 && t !== 'то' && !vehicleWords.has(t))) {
+    for (const {slug, index, keywords} of oils) {
+      if (!matchesOil(keywords, oilQuery)) continue;
+      const prev = oilHits.get(slug);
+      if (prev === undefined || prices[slug][prev][1] > prices[slug][index][1]) oilHits.set(slug, index);
     }
-    section.element.hidden = visible === 0;
-    count += visible;
   }
-  const kitMatches = (!category.value || category.value === 'maintenance') && matches(kitWords, terms);
-  quickLinks.hidden = filtered && !kitMatches;
-  for (const link of shortcuts) link.hidden = filtered;
-  guides.hidden = filtered;
-  kit.hidden = filtered && !kitMatches;
-  const resultCount = count + Number(filtered && kitMatches);
-  statusLine.textContent = filtered ? 'Найдено групп: ' + resultCount : 'Групп в каталоге: ' + catalogueSize;
-  empty.hidden = resultCount > 0;
-  for (const caption of captions) {
-    caption.hidden = caption.classList.contains('price-date') ? !shownPrices : !count;
+  let count = 0;
+  for (const card of cards) {
+    const {link, slug, entries} = card;
+    let index;
+    if (query && rowTerms.length) {
+      if (oilPages.has(slug)) index = oilHits.get(slug);
+      else {
+        const i = entries.findIndex(entry => matches(entry, rowTerms));
+        if (i !== -1) index = i;
+      }
+    }
+    const wrongBrand = requestedBrands.length && brands.includes(slug) && !requestedBrands.includes(slug);
+    const match = !wrongBrand && (index !== undefined || matches(card.terms, terms));
+    link.hidden = (section && !card.sections.includes(section)) || !match;
+    if (link.hidden) continue;
+    count++;
+    showPrice(card, index, query);
   }
-  reset.disabled = !search.value && !category.value;
+  for (const link of filters) {
+    const on = link.dataset.cat === section;
+    link.classList.toggle('active', on);
+    if (on) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+  const name = category.selectedOptions[0].textContent;
+  title.textContent = query ? 'Результаты поиска' : section ? name : 'Каталог автозапчастей';
+  statusLine.textContent = groupCount(count);
+  clear.hidden = !query;
+  form.querySelector('.filter span').textContent = name;
+  form.classList.toggle('filtered', !!section);
+  document.querySelector('.empty').hidden = count > 0;
+  document.querySelector('#show-coolant').hidden = !rowTerms.some(t => /^(антифриз|тосол|g(plus)?1[123])/.test(t));
+  document.querySelector('.legend').hidden = !count;
+  document.querySelector('#manufacturer-guides').hidden = !!(query || section);
+  const reset = document.querySelector('#reset-filters');
+  reset.hidden = !(query || section);
+  reset.textContent = section ? name + ' ×' : 'Сбросить поиск';
 }
 
 function restoreSearch() {
   const params = new URLSearchParams(location.search);
   search.value = params.get('q') || '';
-  category.value = params.get('category') || '';
+  const old = params.get('category');
+  category.value = old === 'assortment-overview' ? 'brands' : old || '';
   if (!category.value) category.value = '';
+  const key = location.hash.slice(1);
+  if (!category.value && !search.value && [...filters].some(el => el.dataset.cat === key)) category.value = key;
   filterCatalog();
+  if (key === 'manufacturer-guides') document.querySelector('#manufacturer-guides').open = true;
 }
 
 function applySearch() {
-  const jumpToResults = statusLine.getBoundingClientRect().top < toolsBar.offsetHeight;
   const url = new URL(location.href);
   for (const field of [search, category]) {
     const value = field.value.trim();
@@ -196,31 +214,30 @@ function applySearch() {
   url.hash = '';
   if (url.href !== location.href) history.replaceState(history.state, '', url);
   filterCatalog();
-  if (jumpToResults) {
-    const start = quickLinks.hidden ? statusLine : quickLinks;
-    start.scrollIntoView({block: 'start', behavior: 'instant'});
-  }
+  if (window.scrollY > 0) window.scrollTo(0, 0);
 }
 
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  applySearch();
-  if (matchMedia('(pointer: coarse)').matches) search.blur();
-});
-form.addEventListener('reset', event => {
-  event.preventDefault();
-  search.value = '';
-  category.value = '';
-  applySearch();
-});
+form.addEventListener('submit', event => {event.preventDefault(); applySearch(); search.blur();});
 search.addEventListener('input', applySearch);
 category.addEventListener('change', applySearch);
-window.addEventListener('pageshow', restoreSearch);
+clear.addEventListener('click', () => {search.value = ''; applySearch(); search.focus();});
+document.querySelector('#show-coolant').addEventListener('click', () => {
+  location.assign(document.getElementById('antifreeze-and-coolant').pathname);
+});
+document.querySelector('#reset-filters').addEventListener('click', () => {
+  category.value = '';
+  search.value = '';
+  applySearch();
+});
+for (const link of filters) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+    event.preventDefault();
+    category.value = link.dataset.cat;
+    search.value = '';
+    applySearch();
+  });
+}
 window.addEventListener('popstate', restoreSearch);
-toolsBar.hidden = false;
-const updateScrollPadding = () => {
-  document.documentElement.style.setProperty('--catalog-tools-height', toolsBar.offsetHeight + 'px');
-};
-updateScrollPadding();
-new ResizeObserver(updateScrollPadding).observe(toolsBar);
+window.addEventListener('pageshow', event => {if (event.persisted) restoreSearch();});
 restoreSearch();

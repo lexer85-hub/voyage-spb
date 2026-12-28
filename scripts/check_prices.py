@@ -1,75 +1,164 @@
 #!/usr/bin/env python3
-"""Сверить опубликованные в HTML названия, суммы и пометки «от» с открытым прайсом."""
+"""Сверить поисковые индексы, статические цены и их привязку на двух ширинах экрана."""
 import json
 import re
+from collections import Counter
 from html import unescape
 from pathlib import Path
-from xml.etree import ElementTree
+from xml.etree import ElementTree as ET
 
 import retail
 
 SITE = Path(__file__).resolve().parents[1] / 'dist'
 ROOT = 'https://xn----btbbq3bin3i.xn--p1ai/'
-urls = {el.text for el in ElementTree.parse(SITE / 'sitemap.xml').iterfind('.//{*}loc')}
-index = (SITE / 'catalog.html').read_text()
-oils = json.loads(re.search(r'id="oil-index">([^<]+)</script>', index)[1])
 
 
-def page(path):
-    assert ROOT + path in urls, path
-    html = (SITE / path).read_text()
-    assert f'rel="canonical" href="{ROOT}{path}"' in html and 'noindex' not in html.lower(), path
-    return re.sub(r'<script\b.*?</script>', '', html, flags=re.S)
+def read_index(html, name):
+    block = re.search(fr'<script\b[^>]*id="{name}"[^>]*>(.*?)</script>', html, re.S)
+    assert block, name
+    return json.loads(block[1])
 
 
-def prices(html):
-    rows = []
-    for name, prefix, price, printed in re.findall(
-            r'<tr><th scope="row">([^<]+)</th><td>(от )?<data value="(\d+)">([^<]+)</data></td></tr>', html):
-        assert ''.join(printed.split()) == price + '₽'
-        rows.append([unescape(name), int(price), bool(prefix)])
-    return rows
+def price_block(html):
+    start = re.search(r'<div\b[^>]*id="retail-prices"[^>]*>', html)
+    assert start and 'pricetable' in start[0]
+    depth = 1
+    for tag in re.finditer(r'</?div\b[^>]*>', html[start.end():]):
+        depth += -1 if tag[0].startswith('</') else 1
+        if not depth:
+            block = html[start.start():start.end() + tag.end()]
+            # Для XML-парсера логический атрибут hidden должен иметь значение.
+            return ET.fromstring(re.sub(r' hidden(?=[ >])', ' hidden="hidden"', block))
+    raise AssertionError('Не найден конец блока цен')
 
 
-groups = json.loads((retail.DATA / 'groups.json').read_text())
-titles, descriptions = set(), set()
-for section in groups.values():
-    for slug in section['groups']:
-        path = 'akkumulyatory.html' if slug == 'accumulators' else f'catalog/{slug}.html'
-        text = page(path)
-        assert f'href="{path}"' in index and text.count('<h1>') == 1, path
-        title = re.search('<title>([^<]+)</title>', text)[1]
-        desc = re.search('<meta name="description" content="([^"]+)"', text)[1]
-        assert title not in titles and desc not in descriptions, path
-        titles.add(title)
-        descriptions.add(desc)
-        assert bool(retail.prices_for(slug)) == ('id="retail-prices"' in text), path
-print('Группы с уникальными заголовками, описаниями и ссылками:', len(titles))
+def check_price(node, name, rows, seen):
+    index = int(node.attrib['data-price-index'])
+    assert 0 <= index < len(rows), index
+    label, price, prefix = rows[index]
+    assert label == name, (name, label)
+    money = node.find('./strong[@class="money"]')
+    assert money is not None, label
+    assert money.findtext('small', '').strip() == ('от' if prefix else ''), label
+    data = money.find('data')
+    assert data.get('value') == str(price) and ''.join(data.text.split()) == f'{price}₽', label
+    seen.append(index)
 
-for slug in [*retail.GROUPS, *retail.BRANDS, *retail.OIL_PAGES, 'maintenance-kit']:
-    path = {'accumulators': 'akkumulyatory.html', 'maintenance-kit': 'komplekt-dlya-to.html'}.get(slug, f'catalog/{slug}.html')
-    text = page(path)
-    section = text.split('id="retail-prices"', 1)[1].split('</section>', 1)[0]
-    assert retail.DATE in section and 'hidden' not in section, path
-    expected = retail.prices_for(slug)
-    assert prices(section) == expected and expected, path
-    assert len({name for name, _, _ in expected}) == len(expected), path
-    assert all(price > 0 for _, price, _ in expected), path
-    assert f'href="{path}' in index, path
 
-coolant = page(f'catalog/{retail.COOLANT}.html')
-assert retail.COOLANT_DATE in coolant
-offers = []
-for label, body in re.findall(r'<section><h3>([^<]+)</h3><dl>(.*?)</dl></section>', coolant):
-    for kg, price in re.findall(r'<dt>(\d+) кг</dt><dd>от <data value="(\d+)">', body):
-        offers.append([f'{label}, {kg} кг', int(price), True])
-assert offers == retail.prices_for(retail.COOLANT) and offers
-print('Цены на антифризы и тосол по фасовкам:', len(offers))
-html = page(f'catalog/{retail.OILS}.html')
-body = html.split('data-oil-table')[1].split('<tbody>')[1].split('</tbody>')[0]
-assert 'hidden' not in body and retail.DATE in html
-assert len(oils) == body.count('class="oil-price"') == len({tuple(row[:3]) for row in oils})
-for name, kind, volume, price in retail.PRICES['oils']:
-    assert [name, retail.TYPES[kind], volume, price] in oils, name
-print('OK. Групп с ценами из основного прайса:', len(retail.GROUPS), 'строк:', sum(map(len, retail.GROUPS.values())),
-      'масел с фасовками:', len(oils), 'адресов в карте сайта:', len(urls))
+def check_matrix(block, slug, rows):
+    coolant = slug == retail.COOLANT
+    desktop = block.find('.//div[@class="desktopMatrix"]/table')
+    sizes = [' '.join(''.join(col.itertext()).split()) for col in desktop.findall('thead/tr/th')[1:]]
+    seen = []
+    for row in desktop.findall('tbody/tr'):
+        kind = row.findtext('th')
+        assert len(row.findall('td')) == len(sizes)
+        for size, cell in zip(sizes, row.findall('td')):
+            if cell.find('span') is not None:
+                assert cell.findtext('span') == '—' and cell.find('.//data') is None
+                continue
+            if coolant:
+                name = 'Тосол' if kind == 'Тосол' else 'Антифриз ' + kind.replace('Универсальный', 'универсальный')
+                button = cell.find('button')
+                assert button.get('data-choose') == row.attrib['data-kind'] + '|' + size.split()[0]
+                check_price(button, f'{name}, {size}', rows, seen)
+            else:
+                check_price(cell, f'{kind}, {size}', rows, seen)
+    assert seen == list(range(len(rows))), slug
+    seen = []
+    if coolant:
+        weights = block.findall('.//div[@data-weight]')
+        assert [node.get('data-weight') + ' кг' for node in weights] == sizes
+        assert [node.get('data-weight') for node in weights if 'hidden' not in node.attrib] == ['5']
+        for variants in weights:
+            for node in variants.findall('div'):
+                kind = node.findtext('span')
+                name = 'Тосол' if kind == 'Тосол' else 'Антифриз ' + kind.replace('Универсальный', 'универсальный')
+                check_price(node, f'{name}, {variants.get("data-weight")} кг', rows, seen)
+    else:
+        for grade in block.findall('.//div[@class="grade"]'):
+            for node in grade.findall('./div[@class="variants"]/div'):
+                size = node.findtext('span').replace('\xa0', ' ')
+                check_price(node, f'{grade.findtext("b")}, {size}', rows, seen)
+    assert sorted(seen) == list(range(len(rows))), slug
+
+
+def check_page(slug, html, rows):
+    block = price_block(html)
+    if not rows:
+        assert block.find('.//data') is None and block.findtext('p'), slug
+        return
+    assert len({name for name, _, _ in rows}) == len(rows), slug
+    assert all(type(p) is int and p > 0 and type(b) is bool for _, p, b in rows), slug
+    stamp = re.search(r'<(div|p)\b[^>]*class="stamp"[^>]*>(.*?)</\1>', html, re.S)
+    if slug in retail.OIL_PAGES:
+        fresh = {tuple(row[:3]) for row in retail.PRICES['oils']}
+        dates = {retail.DATE if key in fresh else retail.OIL_DATE
+                 for key in retail.OIL_ITEMS if retail.oil_group(key[1]) == slug}
+    else:
+        dates = {retail.COOLANT_DATE if slug == retail.COOLANT else retail.DATE}
+    assert stamp and all(date in stamp[2] for date in dates), slug
+    if slug in retail.OIL_PAGES:
+        assert block.find('.//*[@id="oil-prices"]') is not None
+        for kind, group in retail.OIL_GROUPS.items():
+            if group == slug:
+                assert block.find(f'.//*[@id="oil-{kind}"]') is not None
+    if slug in retail.MATRICES:
+        check_matrix(block, slug, rows)
+    else:
+        seen = []
+        for node in block.findall('./div[@class="variants"]/div'):
+            check_price(node, node.findtext('span'), rows, seen)
+        assert seen == list(range(len(rows))), slug
+
+
+def check_oils(oils):
+    """Индекс указывает на минимум за тот же объём и класс, а не на цену отдельной марки."""
+    assert len(oils) == len(retail.OIL_ITEMS)
+    known = {}
+    minima = {}
+    types = {v: k for k, v in retail.TYPES.items()}
+    for name, kind, size, price, slug, index in oils:
+        code = types.get(kind, kind)
+        assert slug == retail.oil_group(code) and type(index) is int and index >= 0
+        known[name, code, size] = price
+        label = f'{retail.oil_grade(name, code)}, {size.replace(".", ",")} л'
+        assert retail.prices_for(slug)[index][0] == label, (slug, name)
+        minima[slug, index] = min(price, minima.get((slug, index), price))
+    assert known == retail.OIL_ITEMS
+    assert minima == {(slug, i): p for slug in retail.OIL_PAGES
+                      for i, (_, p, _) in enumerate(retail.prices_for(slug))}
+
+
+def main():
+    urls = {el.text for el in ET.parse(SITE / 'sitemap.xml').iterfind('.//{*}loc')}
+    index = (SITE / 'catalog.html').read_text(encoding='utf-8')
+    oils, prices = read_index(index, 'oil-index'), read_index(index, 'price-index')
+    check_oils(oils)
+    groups = json.loads((retail.DATA / 'groups.json').read_text(encoding='utf-8'))
+    slugs = [slug for section in groups.values() for slug in section['groups']] + ['maintenance-kit']
+    assert len(set(slugs)) == len(slugs) and set(prices) == set(slugs)
+    assert prices == {slug: retail.prices_for(slug) for slug in slugs}
+    paths = {'accumulators': 'akkumulyatory.html', 'maintenance-kit': 'komplekt-dlya-to.html'}
+    titles, descriptions = [], []
+    for slug in slugs:
+        path = paths.get(slug, f'catalog/{slug}.html')
+        assert ROOT + path in urls, path
+        card = re.search(fr'<a\b[^>]*\bid="{re.escape(slug)}"[^>]*>', index)
+        assert card and 'card' in card[0] and f'href="{path}' in card[0], path
+        text = (SITE / path).read_text(encoding='utf-8')
+        assert f'rel="canonical" href="{ROOT}{path}"' in text and 'noindex' not in text.lower(), path
+        html = re.sub(r'<script\b.*?</script>', '', text, flags=re.S)
+        assert len(re.findall(r'<h1\b', html)) == 1, path
+        titles.append(unescape(re.search(r'<title>([^<]+)</title>', html)[1]))
+        descriptions.append(unescape(re.search(r'<meta name="description" content="([^"]+)"', html)[1]))
+        check_page(slug, html, prices[slug])
+    for values in (titles, descriptions):
+        assert len(set(values)) == len(slugs), [s for s, n in Counter(values).items() if n > 1]
+    print('Проверено групп:', len(slugs), 'строк цен:', sum(map(len, prices.values())),
+          'масел с фасовками:', len(oils), 'сводных цен масел:', sum(len(prices[s]) for s in retail.OIL_PAGES),
+          'цен на антифризы и тосол:', len(prices[retail.COOLANT]), 'адресов в карте сайта:', len(urls))
+
+
+if __name__ == '__main__':
+    main()

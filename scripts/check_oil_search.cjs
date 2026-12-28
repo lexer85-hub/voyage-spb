@@ -8,9 +8,11 @@ const search = {};
 vm.runInNewContext(read("oil-search.js"), search);
 
 const index = JSON.parse(read("catalog.html").match(/id="oil-index">([^<]+)<\/script>/)[1]);
-const table = read("catalog/oils-coolant-brake-fluid.html");
+const prices = JSON.parse(read("catalog.html").match(/id="price-index">([^<]+)<\/script>/)[1]);
 assert(index.length > 0);
-assert.equal(index.length, (table.match(/class="oil-name"/g) || []).length);
+for (const [name, , , price, slug, i] of index) {
+  assert(prices[slug][i][1] <= price, name);
+}
 const keywords = index.map(([name, type, volume]) => search.oilKeywords(name, type, volume));
 
 function find(query) {

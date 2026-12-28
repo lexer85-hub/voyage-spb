@@ -14,6 +14,9 @@ const guides = document.querySelector('#manufacturer-guides');
 
 const aliases = {
   'automotive-chemicals': 'незамерзайка незамерзающая омывайка омыватель стеклоомыватель',
+  'relays-sensors-fuses': 'ДПКВ ДМРВ датчик распредвала',
+  'engine-parts': 'коленвал распредвал маслосъемные колпачки',
+  'body-parts': 'локеры подкрылки ручка стеклоподъемник',
   'accumulators': 'АКБ AKB батарея аккумуляторная',
   'battery-chargers': 'зарядка АКБ зарядное устройство',
   'fuel-pumps-injectors': 'бензонасос электробензонасос',
@@ -66,9 +69,21 @@ function priceWords(value) {
     .replace(/незамерзающ[а-я]*|омывайк[а-я]*|стеклоомывател[а-я]*/g, 'незамерзайка')
     .replace(/дворник[а-я]*/g, 'щетки стеклоочистителя')
     .replace(/колодок/g, 'колодки')
+    .replace(/ремень/g, 'ремни')
+    .replace(/коленвал(?![а-я])/g, 'коленчатые валы')
+    .replace(/распредвал(?![а-я])/g, 'распределительные валы')
+    .replace(/дпкв/g, 'датчик положения коленвала')
+    .replace(/дмрв/g, 'датчик массового расхода воздуха')
     .replace(/(передн|задн)их(?=\s|$)/g, '$1ие')
     .replace(/помп[а-я]*/g, 'водяные насосы'));
 }
+
+const overview = {
+  engine: 'engine-parts', maintenance: 'consumables', electrical: 'electrical-system',
+  brakes: 'braking-system', chassis: 'suspension', gearbox: 'transmission',
+  cooling: 'cooling-system', climate: 'climate-system', exhaust: 'exhaust-system',
+  bodywork: 'body-parts', equipment: 'accessories', 'car-care': 'automotive-chemicals'
+};
 
 const sections = Array.from(document.querySelectorAll('section.catalog-section'), element => {
   const categoryName = element.querySelector('h2').textContent;
@@ -133,7 +148,7 @@ function filterCatalog() {
     let visible = 0;
     for (const card of section.cards) {
       const byProduct = card.element === oilCard && foundOils;
-      const applicable = inCategory || (category.value === 'car-care' && card.element.id === 'automotive-chemicals');
+      const applicable = inCategory || (query && card.element.id === overview[category.value]);
       const example = card.examples.find(item => matches(item.keywords, priceTerms));
       for (const item of card.examples) item.row.hidden = item !== example;
       const priceMatch = example && priceTerms.some(term => !vehicleWords.has(term));

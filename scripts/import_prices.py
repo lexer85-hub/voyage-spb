@@ -10,8 +10,25 @@ from openpyxl import load_workbook
 from price_electrical import RULES as ELECTRICAL
 from price_comfort import RULES as COMFORT
 from price_mechanics import RULES as MECHANICS
+from price_extra_body import RULES as BODY
+from price_extra_mechanics import RULES as EXTRA
 
-RULES = {**ELECTRICAL, **MECHANICS, **COMFORT}
+RULES = {}
+for block in (ELECTRICAL, MECHANICS, COMFORT, BODY, EXTRA):
+    for slug, rules in block.items():
+        RULES.setdefault(slug, []).extend(rules)
+
+# Цены для марок считаем только по строкам с прямым указанием марки или индекса ГАЗели.
+BRANDS = {
+    'vaz-parts': re.compile(r'\bВАЗ\b', re.I),
+    'gaz-parts': re.compile(r'\b(?:ГАЗель|3302)\b', re.I),
+    'uaz-parts': re.compile(r'\bУАЗ\b', re.I),
+}
+EXAMPLES = {
+    'Масляные фильтры', 'Ступичные подшипники', 'Водяные насосы', 'Передние амортизаторы',
+    'Передние тормозные колодки, комплект', 'Тормозные диски', 'Радиаторы охлаждения',
+    'Комплекты сцепления', 'Задние тормозные колодки, комплект',
+}
 
 TARGET = Path(__file__).resolve().parents[1] / 'scripts' / 'catalog' / 'retail.json'
 # Пропускаем служебные строки, упаковку и помеченные для уточнения позиции.
@@ -80,11 +97,22 @@ def read_prices(path):
         price, cheapest = min(items)
         print(f'{label} [{len(items)}] {price} — {cheapest}')
         groups.setdefault(slug, []).append([label, price, len(items) > 1])
+    brands = {}
+    for key, pattern in BRANDS.items():
+        brand_rows = []
+        for _, label, _, items in buckets:
+            if label in EXAMPLES:
+                offers = [price for price, name in items if pattern.search(name)]
+                if len(offers) >= 2:
+                    brand_rows.append([label, min(offers), True])
+        if not brand_rows:
+            raise ValueError(f'Нет данных для марки {key}')
+        brands[key] = brand_rows
     print('Групп:', len(groups), 'Видов товаров:', sum(map(len, groups.values())),
           'Строк прайса:', sum(len(r[3]) for r in buckets), 'Масла:', len(oils))
     if not oils:
         raise ValueError('Нет данных для обновления масел')
-    return dict(date=stamp, groups=groups, oils=oils)
+    return dict(date=stamp, groups=groups, brands=brands, oils=oils)
 
 
 if __name__ == '__main__':

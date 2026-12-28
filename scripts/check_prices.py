@@ -31,7 +31,22 @@ def prices(html):
     return rows
 
 
-for slug in [*retail.GROUPS, 'maintenance-kit']:
+groups = json.loads((retail.DATA / 'groups.json').read_text())
+titles, descriptions = set(), set()
+for section in groups.values():
+    for slug in section['groups']:
+        path = 'akkumulyatory.html' if slug == 'accumulators' else f'catalog/{slug}.html'
+        text = page(path)
+        assert f'href="{path}"' in index and text.count('<h1>') == 1, path
+        title = re.search('<title>([^<]+)</title>', text)[1]
+        desc = re.search('<meta name="description" content="([^"]+)"', text)[1]
+        assert title not in titles and desc not in descriptions, path
+        titles.add(title)
+        descriptions.add(desc)
+        assert bool(retail.prices_for(slug)) == ('id="retail-prices"' in text), path
+print('Группы с уникальными заголовками, описаниями и ссылками:', len(titles))
+
+for slug in [*retail.GROUPS, *retail.BRANDS, *retail.OIL_PAGES, 'maintenance-kit']:
     path = {'accumulators': 'akkumulyatory.html', 'maintenance-kit': 'komplekt-dlya-to.html'}.get(slug, f'catalog/{slug}.html')
     text = page(path)
     section = text.split('id="retail-prices"', 1)[1].split('</section>', 1)[0]
@@ -43,10 +58,10 @@ for slug in [*retail.GROUPS, 'maintenance-kit']:
     assert f'href="{path}' in index, path
 
 html = page(f'catalog/{retail.OILS}.html')
-body = html.split('<tbody>')[1].split('</tbody>')[0]
+body = html.split('data-oil-table')[1].split('<tbody>')[1].split('</tbody>')[0]
 assert 'hidden' not in body and retail.DATE in html
 assert len(oils) == body.count('class="oil-price"') == len({tuple(row[:3]) for row in oils})
 for name, kind, volume, price in retail.PRICES['oils']:
     assert [name, retail.TYPES[kind], volume, price] in oils, name
-print('OK. Групп с прайсами без масел и ТО:', len(retail.GROUPS), 'строк:', sum(map(len, retail.GROUPS.values())),
+print('OK. Групп с ценами без разбивки по маркам и маслам:', len(retail.GROUPS), 'строк:', sum(map(len, retail.GROUPS.values())),
       'масел с фасовками:', len(oils), 'адресов в карте сайта:', len(urls))

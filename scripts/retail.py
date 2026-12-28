@@ -56,13 +56,37 @@ def merge_oils():
                 <td class="oil-price">{money(price, True)}</td>
               </tr>''')
             anchor = ''
-    return head + '<tbody>\n' + '\n'.join(lines) + '\n            </tbody>' + tail
+    return head + '<tbody>\n' + '\n'.join(lines) + '\n            </tbody>' + tail, items, old_date
 
 
-OIL_HTML = merge_oils()
+OIL_HTML, OIL_ITEMS, OIL_DATE = merge_oils()
+BRANDS = PRICES['brands']
+OIL_PAGES = {OILS, 'transmission-oils'}
+
+
+def oil_examples(kind, grades):
+    result = []
+    for grade, volume in grades:
+        values = [price for (name, code, size), price in OIL_ITEMS.items()
+                  if code == kind and size == volume and re.search(r'\b' + grade + r'\b', name, re.I)]
+        if values:
+            product = 'Жидкость для АКПП' if kind == 'atf' else TYPES[kind] + ' масло'
+            result.append([f'{product} {grade}, {volume} л', min(values), True])
+    return result
+
+
+MOTOR = oil_examples('motor', [('5W-30', '4'), ('5W-40', '4'), ('10W-40', '4'), ('15W-40', '5')])
+GEAR = oil_examples('gear', [(grade, '1') for grade in ('75W-85', '75W-90', '80W-85', '80W-90', '85W-90')])
+ATF = oil_examples('atf', [('ATF', '1'), ('ATF', '4')])
 
 
 def prices_for(slug):
+    if slug in BRANDS:
+        return BRANDS[slug]
+    if slug == OILS:
+        return MOTOR
+    if slug == 'transmission-oils':
+        return GEAR + ATF
     if slug == 'maintenance-kit':
         return [r for key in ('oil-and-air-filters', 'air-ducts-cabin-filters',
                               'spark-plugs-filters', 'ignition-and-glow-plugs')
@@ -88,15 +112,30 @@ def table(slug):
     rows = prices_for(slug)
     if not rows:
         return ''
-    heading = {'automotive-chemicals': 'Незамерзайка для стёкол',
+    heading = {'automotive-chemicals': 'Цены на незамерзайку для стёкол',
+               'vaz-parts': 'Цены на запчасти ВАЗ и LADA',
+               'gaz-parts': 'Цены на запчасти для ГАЗели',
+               'uaz-parts': 'Цены на запчасти УАЗ',
+               OILS: 'Моторные масла по вязкости',
+               'transmission-oils': 'Масла для коробки передач и жидкости ATF',
                'maintenance-kit': 'Цены на отдельные товары для ТО',
-               'accumulators': 'Цены по ёмкости аккумулятора'}.get(slug, 'Розничные цены')
+               'accumulators': 'Цены по ёмкости аккумулятора'}.get(slug, 'Ориентировочные цены')
+    date = f'Прайс от {escape(DATE)}.'
     note = 'Цена зависит от модели и производителя. Перед поездкой уточните наличие и стоимость.'
+    if slug in BRANDS:
+        note = 'Это минимальные цены для разных моделей. Для точного подбора назовите модель, двигатель и год выпуска.'
+    if slug in OIL_PAGES:
+        date = f'Прайсы от {OIL_DATE} и {DATE}.'
+        note = 'Цена за упаковку. Сверьте вязкость и допуски с руководством автомобиля.'
     if slug == 'maintenance-kit':
         note = 'Цены указаны за отдельные товары. Стоимость комплекта зависит от автомобиля и перечня работ.'
     if slug == 'automotive-chemicals':
         note = 'Цена за канистру указанного объёма. Перед поездкой уточните цену и наличие.'
     oil_link = ''
+    if slug in BRANDS:
+        oil_link = ' <a href="../catalog.html">Все группы запчастей и цены</a>'
+    if slug == 'transmission-oils':
+        oil_link = f' <a href="{OILS}.html#oil-gear">Сравнить фасовки</a> · <a href="{OILS}.html#oil-atf">Жидкости ATF</a>'
     if slug in ('maintenance-kit', 'spark-plugs-filters', 'oil-and-air-filters'):
         prefix = 'catalog/' if slug == 'maintenance-kit' else ''
         oil_link = f' <a href="{prefix}{OILS}.html#oil-prices">Выбрать масло по вязкости и объёму</a>'
@@ -109,6 +148,6 @@ def table(slug):
 {chr(10).join(lines)}
           </tbody>
         </table>
-        <p>Прайс от {escape(DATE)}. {note}{oil_link}</p>
+        <p>{date} {note}{oil_link}</p>
       </section>
 '''

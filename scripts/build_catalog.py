@@ -166,6 +166,33 @@ def selection_advice(slug, catalog_path):
       </section>'''
 
 
+def search_preview(slug, group):
+    """Заголовок и описание основаны на открытых ценах этой страницы."""
+    names = {
+        "gaz-parts": "Запчасти для ГАЗели и ГАЗ",
+        "vaz-parts": "Запчасти ВАЗ и LADA",
+        "uaz-parts": "Запчасти УАЗ",
+        "automotive-chemicals": "Незамерзайка и автохимия",
+        "heater-cores": "Радиаторы печки",
+        "cylinder-heads": "Головки блока цилиндров (ГБЦ)",
+        "clutch-components": "Комплекты и диски сцепления",
+    }
+    label = names.get(slug, group.get("page_heading", group["name"]))
+    rows = retail.prices_for(slug)
+    if not rows:
+        return (f"{label} в Санкт-Петербурге — Вояж-СПб",
+                group["description"] + " Уточните цену и наличие в «Вояж-СПб» на Маршала Говорова, 10.")
+    title = f"{label} в СПб — цены | Вояж-СПб"
+    offers = []
+    for name, price, multiple in rows[:2]:
+        amount = f"{price:,}".replace(",", " ")
+        offers.append(f"{name} {'от ' if multiple else '— '}{amount} ₽.")
+    place = "Круглосуточный магазин автозапчастей в Санкт-Петербурге, ул. Маршала Говорова, 10."
+    if len(" ".join(offers)) > 82:
+        place = "Санкт-Петербург, Маршала Говорова, 10. Открыто 24/7."
+    return title, " ".join([*offers, place])
+
+
 def render_group(slug, group, section, layout):
     path = group_path(slug)
     crumbs = [("Главная", ""), ("Каталог", "catalog.html")]
@@ -194,20 +221,20 @@ def render_group(slug, group, section, layout):
                       '    <script src="../oil-search.js?v=2" defer></script>\n'
                       '    <script src="../oil-catalog.js?v=3" defer></script>\n')
         intro_link = '            <a href="#oil-prices">Масла и цены ↓</a>\n'
-    if slug == OILS:
         details = retail.OIL_HTML
     if slug == "transmission-oils":
-        intro_link += f'            <a href="{OILS}.html#oil-gear">Масла и цены ↓</a>\n'
+        intro_link += '            <a href="#retail-prices">Сравнить цены ↓</a>\n'
     prices = retail.table(slug)
-    if prices:
+    if prices and slug not in retail.OIL_PAGES:
         intro_link += '            <a href="#retail-prices">Смотреть цены ↓</a>\n'
-        details = prices + details
+    details = prices + details
+    title, description = search_preview(slug, group)
     return layout["template"].substitute(
         name=escape(group["name"]), intro=escape(group["intro"]),
         heading=heading, details=details, extra_head=extra_head, intro_link=intro_link,
         advice=selection_advice(slug, "../catalog.html"),
         selection=escape(group["selection"]), slug=slug, canonical=BASE + path,
-        meta=escape(group["description"] + " Уточните цену и наличие в «Вояж-СПб» на Маршала Говорова, 10."),
+        title=escape(title), meta=escape(description),
         parent_link=parent_link, schema=json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c"),
         links_title="Группы в этом разделе" if children else "Смежные группы",
         related_links=related_list(children or group["related"]), toolbar=layout["toolbar"].replace('action="catalog.html"', 'action="../catalog.html"'),
@@ -255,7 +282,7 @@ def build():
 {manufacturer_sources(MANUFACTURER_LINKS)}
         </ul>
       </aside>''')
-    html = replace_block(html, "prices-date", f'      <p class="catalog-caption price-date">Прайс от {retail.DATE}. Откройте группу, чтобы сравнить варианты. Перед поездкой уточните цену и наличие.</p>')
+    html = replace_block(html, "prices-date", f'      <p class="catalog-caption price-date">Ориентировочные цены на запчасти по прайсу от {retail.DATE}. Откройте группу, чтобы сравнить варианты.</p>')
     index.write_text(html)
     # Одна панель поиска на всех страницах. В карточке форма открывает каталог по GET.
     toolbar = html.split("<!-- catalog-toolbar:start -->\n")[1].split("\n    <!-- catalog-toolbar:end -->")[0]

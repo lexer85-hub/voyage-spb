@@ -94,8 +94,9 @@ for identifier in parser.aria_references:
         errors.append(f"ARIA ссылается на отсутствующий id: {identifier}")
 for reference in parser.references:
     check_reference(reference, "HTML")
-for reference in re.findall(r"url\([\"']?([^\s)'\"]+)", (SITE / "styles.css").read_text()):
-    check_reference(reference, "CSS")
+for stylesheet in ('catalog.css', 'shared.css', 'home.css'):
+    for reference in re.findall(r"url\([\"']?([^\s)'\"]+)", (SITE / stylesheet).read_text()):
+        check_reference(reference, stylesheet)
 if len(parser.json_blocks) != 1:
     errors.append("Ожидался один блок JSON-LD магазина")
 for block in parser.json_blocks:

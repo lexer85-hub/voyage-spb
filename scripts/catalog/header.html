@@ -1,0 +1,26 @@
+<header class="common">
+<div class="rail"><div class="wrap">
+ <div class="open"><i></i>Мы открыты <b>24/7</b></div>
+ <a class="where" href="$address">$ico_pin<span>Санкт-Петербург</span><span class="address-street">Маршала Говорова, 10</span></a>
+</div></div>
+<div class="wrap console">
+ <a href="${root}index.html" class="vlogo"><img src="${root}assets/logo.svg" alt="Вояж-СПб на главную"></a>
+ <a href="${root}catalog.html" class="vcat">$ico_grid Каталог</a>
+ <form id="searchBox" role="search" class="catalog-filters" action="${root}catalog.html" method="get">
+          <button type="submit" class="find" aria-label="Найти">$search_icon</button>
+          <input type="search" name="q" id="q" placeholder="Деталь, марка или размер" aria-label="Поиск по каталогу" enterkeyhint="search" autocomplete="off" />
+          <button type="button" id="emptyQ" hidden aria-label="Очистить поиск">$clear_icon</button>
+          <label class="filter">$filter_icon<span>Все разделы</span>$down_icon
+            <select id="category" name="category" aria-label="Фильтр по разделу">
+              $options
+            </select>
+          </label>
+        </form>
+ <div class="numbers" role="group" aria-label="Телефоны магазина">
+  <a href="$city" class="tel-desk" aria-label="Городской телефон +7 (812) 747-26-70">$ico_phone<span><small>Городской</small>+7 (812) 747-26-70</span></a>
+  <a href="$mobile" class="tel-cell" aria-label="Мобильный телефон +7 (965) 774-51-12">$ico_mobile<span><small>Мобильный</small>+7 (965) 774-51-12</span></a>
+ </div>
+ <a class="vmax" href="$max_url" target="_blank" rel="noopener noreferrer">$ico_max MAX</a>
+</div>
+
+</header>

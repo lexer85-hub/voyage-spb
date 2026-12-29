@@ -8,6 +8,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 import retail
+from factories import display
 
 SITE = Path(__file__).resolve().parents[1] / 'dist'
 ROOT = 'https://xn----btbbq3bin3i.xn--p1ai/'
@@ -36,7 +37,7 @@ def check_price(node, name, rows, seen):
     index = int(node.attrib['data-price-index'])
     assert 0 <= index < len(rows), index
     label, price, prefix = rows[index]
-    assert label == name, (name, label)
+    assert display(label) == name, (name, label)
     money = node.find('./strong[@class="money"]')
     assert money is not None, label
     assert money.findtext('small', '').strip() == ('от' if prefix else ''), label
@@ -137,7 +138,7 @@ def check_menu(html, groups, current=None):
 def check_assortment(prices):
     """Ссылка с главной не должна начать показывать другую деталь после обновления прайса."""
     home = (SITE / 'index.html').read_text(encoding='utf-8')
-    grid = home.split('<div class="category-grid">')[1].split('<div class="catalog-help"')[0]
+    grid = home.split('<div class="category-grid">')[1].split('</dialog>')[0]
     links = {unescape(name): url for url, name in re.findall(r'<a href="([^"]+)">([^<]+)</a>', grid)}
     for name in ('Тормозные барабаны', 'Шаровые опоры', 'Замки зажигания', 'Тормозные трубки', 'Салонные фильтры'):
         assert '#price-' in links[name], name

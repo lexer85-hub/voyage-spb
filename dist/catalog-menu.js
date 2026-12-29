@@ -13,7 +13,7 @@ const catalogMenu = (() => {
   const sections = [...nav.querySelectorAll('details')];
   const storageKey = 'voyazh-menu-position';
   const slug = document.body.dataset.slug;
-  const background = document.querySelectorAll('header, main, footer, .mobile-contact-bar, .analytics-banner, .skip-link');
+  const background = document.querySelectorAll('header, .mobile-strip, main, footer, .mobile-contact-bar, .analytics-banner, .skip-link');
 
   function updateEdges() {
     nav.classList.toggle('above', nav.scrollTop > 4);

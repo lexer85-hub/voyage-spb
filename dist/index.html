@@ -8,7 +8,7 @@
       name="description"
       content="Автозапчасти для ВАЗ, ГАЗ и УАЗ, автотовары и аксессуары в Санкт-Петербурге. Круглосуточно, в наличии и под заказ. Поможем подобрать деталь и уточнить наличие. Маршала Говорова, 10."
     />
-    <meta name="theme-color" content="#352443" />
+    <meta name="theme-color" content="#322040" />
     <link rel="canonical" href="https://xn----btbbq3bin3i.xn--p1ai/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
@@ -26,10 +26,12 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=mobile-contacts-1" />
-    <script src="navigation.js?v=layout-1" defer></script>
-    <script src="script.js?v=layout-1" defer></script>
+    <link rel="stylesheet" href="catalog.css?v=store-20261229-1" />
+    <link rel="stylesheet" href="shared.css?v=store-20261229-1" />
+    <script src="shared.js?v=store-20261229-1" defer></script>
+    <link rel="stylesheet" href="home.css?v=store-20261229-1" />
     <script src="analytics.js?v=20261122-catalog-group-names" defer></script>
+    <script src="script.js?v=store-20261229-1" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -67,781 +69,48 @@
       }
     </script>
   </head>
-  <body>
-    <a class="skip-link" href="#main">Перейти к содержанию</a>
-    <div class="topline">
-      <a class="container" href="#contacts">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
-          <circle cx="12" cy="10" r="3" />
-        </svg>
-        Санкт-Петербург, Маршала Говорова, 10
-      </a>
-    </div>
-    <!-- Из этой шапки и подвала scripts/build_catalog.py собирает остальные страницы. -->
-    <header class="header">
-      <div class="container header-inner">
-        <a class="brand" href="#" aria-label="Вояж-СПб — на главную">
-          <img src="assets/logo.svg?v=safari-mask-20261022" width="360" height="82" alt="Вояж-СПб — автозапчасти" />
-        </a>
-        <a class="header-catalog" href="catalog.html">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="1.4" />
-            <rect x="14" y="3" width="7" height="7" rx="1.4" />
-            <rect x="3" y="14" width="7" height="7" rx="1.4" />
-            <rect x="14" y="14" width="7" height="7" rx="1.4" />
-          </svg>
-          Каталог
-        </a>
-        <button class="menu-toggle" type="button" aria-label="Открыть меню"
-          aria-expanded="false" aria-controls="mobile-menu" hidden>
-          <span></span><span></span><span></span>
-        </button>
-        <div class="header-panel" id="mobile-menu">
-          <nav class="site-nav" aria-label="Основная навигация">
-            <a href="#advantages">О магазине</a>
-            <a href="#business">Для бизнеса</a>
-            <a href="#contacts">Контакты</a>
-            <a class="menu-whatsapp" href="https://wa.me/79657745112" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          </nav>
-          <a class="header-location" href="#contacts">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-            <span>Санкт-Петербург</span>
-            <strong>Маршала Говорова, 10</strong>
-          </a>
-          <div class="header-phones">
-            <a href="tel:+79657745112">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="5.5" y="2" width="13" height="20" rx="2.5" />
-                <path d="M11 18.5h2" />
-              </svg>
-              +7 (965) 774-51-12
-            </a>
-            <a href="tel:+78127472670">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7.5 3H4a2 2 0 0 0-2 2.2A19 19 0 0 0 18.8 22a2 2 0 0 0 2.2-2v-3.5l-5-2-2 2a15 15 0 0 1-6.5-6.5l2-2Z" />
-              </svg>
-              +7 (812) 747-26-70
-            </a>
-          </div>
-        </div>
-      </div>
-    </header>
-    <main id="main">
-      <!-- Первый экран и марки автомобилей -->
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <div class="eyebrow"><span class="status-light"></span>РАБОТАЕМ КРУГЛОСУТОЧНО</div>
-            <h1 id="hero-title">За запчастями —<br />в любое <em>время.</em></h1>
-            <p class="hero-description">
-              Автозапчасти для ВАЗ, ГАЗ и УАЗ, автотовары и аксессуары в Санкт-Петербурге. Оригиналы и аналоги для
-              обслуживания и ремонта — в наличии и под заказ.
-            </p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="tel:+79657745112"
-                ><svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path
-                    d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.08 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.9Z"
-                  /></svg
-                ><span>Позвонить в магазин</span></a
-              ><a
-                class="button button-secondary"
-                href="https://max.ru/u/f9LHodD0cOIT0VccJN0rAumpwBpoOjVRFpXMM5znHhc2SBPJiB9pDtbRqnQ"
-                target="_blank"
-                rel="noopener noreferrer"
-                ><svg
-                  class="button-icon button-icon-brand"
-                  viewBox="0 0 100 100"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="M50.7571 0.261719C78.2929 0.261719 99.8857 22.5974 99.8857 50.1474C99.8857 77.6974 77.6071 99.4903 51.0214 99.4903C41.5857 99.4903 37.0143 98.1617 29.65 92.9474C29.1429 92.5903 28.45 92.6831 28.0214 93.1403C22.3571 99.1831 7.85 103.426 7.18571 95.176C7.18571 80.7903 0 71.4474 0 49.876C0 21.5546 23.2214 0.261719 50.7571 0.261719ZM51.5286 24.8117C38.4643 24.126 28.2643 33.1974 26.0143 47.3831C24.15 59.1332 27.45 73.4546 30.2786 74.176C31.4786 74.4832 34.3571 72.276 36.4571 70.2974C36.85 69.926 37.45 69.8617 37.9071 70.1474C41.1786 72.1474 44.8786 73.6474 48.9571 73.8617C62.3714 74.5617 74.2571 64.0617 74.9643 50.6474C75.6643 37.2331 64.9429 25.5046 51.5286 24.8046V24.8117Z"
-                  /></svg
-                ><span>Написать в MAX</span></a
-              ><a
-                class="button button-whatsapp"
-                href="https://wa.me/79657745112"
-                target="_blank"
-                rel="noopener noreferrer"
-                ><svg
-                  class="button-icon button-icon-brand"
-                  viewBox="0 0 720 720"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="M360,0C161.18,0,0,161.18,0,360c0,65.41,17.45,126.75,47.94,179.61L0,720l187.02-44.21c51.34,28.18,110.28,44.21,172.98,44.21,198.82,0,360-161.18,360-360S558.82,0,360,0ZM360,655.52c-60.17,0-116.13-17.98-162.82-48.87l-110.49,28.14,30.99-105.61c-33.53-47.93-53.2-106.26-53.2-169.19,0-163.21,132.31-295.52,295.52-295.52s295.52,132.31,295.52,295.52-132.31,295.52-295.52,295.52Z"
-                  />
-                  <path
-                    d="M444.35,407.52l87.1,41.06c4,1.88,6.56,5.94,6.2,10.34-.94,11.46-5.54,34.43-26.13,55.02-58.12,58.12-162.49-7.64-166.74-10.18-25.67-13.79-50.06-32.24-73.19-55.36-23.12-23.12-41.58-47.52-55.37-73.19-2.55-4.24-68.31-108.61-10.18-166.74,20.59-20.59,43.56-25.19,55.02-26.13,4.41-.36,8.46,2.2,10.34,6.2l41.07,87.1c1.94,4.12,1.09,9.02-2.13,12.24l-30.61,30.61c-6.62,6.62-8.56,16.93-4,25.11,11.17,20.03,26.19,39.32,43.59,57.07,17.75,17.4,37.04,32.43,57.07,43.59,8.18,4.56,18.48,2.62,25.11-4l30.61-30.61c3.22-3.22,8.12-4.08,12.24-2.13Z"
-                  /></svg
-                ><span>Написать в WhatsApp</span></a
-              >
-            </div>
-          </div>
-          <div class="hero-art" aria-label="Магазин открыт 24 часа в сутки, 7 дней в неделю">
-            <img
-              class="disc"
-              src="assets/brake-disc.svg?v=20261022-no-shadow"
-              width="620"
-              height="620"
-              alt=""
-            />
-            <div class="around-clock">
-              <span>24<span class="clock-slash">/</span>7</span><small>ВСЕГДА В ДВИЖЕНИИ</small>
-            </div>
-          </div>
-        </div>
-        <div class="hero-bottom">
-          <div class="container manufacturer-profile">
-            <div class="manufacturer-heading">
-              <h2 aria-label="Для отечественных автомобилей">
-                <span class="manufacturer-heading-first" aria-hidden="true">Для отечественных</span>
-                <span class="manufacturer-heading-second" aria-hidden="true">автомобилей</span>
-              </h2>
-            </div>
-            <ul class="manufacturer-list" aria-label="Автомобильные заводы">
-              <li>
-                <a href="catalog/vaz-parts.html" aria-label="Запчасти для ВАЗ и LADA">
-                  <img
-                    src="assets/manufacturer-vaz.svg?v=white"
-                    width="128"
-                    height="76"
-                    alt="Логотип ВАЗ — LADA"
-                  />
-                  <span class="manufacturer-name">Волжский <span>автозавод</span></span>
-                </a>
-              </li>
-              <li>
-                <a href="catalog/gaz-parts.html" aria-label="Запчасти для ГАЗ">
-                  <img
-                    src="assets/manufacturer-gaz.svg?v=bolder-20261022"
-                    width="128"
-                    height="76"
-                    alt="Логотип ГАЗ"
-                  />
-                  <span class="manufacturer-name">Горьковский <span>автозавод</span></span>
-                </a>
-              </li>
-              <li>
-                <a href="catalog/uaz-parts.html" aria-label="Запчасти для УАЗ">
-                  <img
-                    src="assets/manufacturer-uaz.svg?v=white"
-                    width="128"
-                    height="76"
-                    alt="Логотип УАЗ"
-                  />
-                  <span class="manufacturer-name">Ульяновский <span>автозавод</span></span>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
+  <body class="landing">
+    <a class="skip-link" href="#content">Перейти к содержанию</a>
+    <header class="common">
+<div class="rail"><div class="wrap">
+ <div class="open"><i></i>Мы открыты <b>24/7</b></div>
+ <a class="where" href="#contacts"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><span>Санкт-Петербург</span><span class="address-street">Маршала Говорова, 10</span></a>
+</div></div>
+<div class="wrap console">
+ <a href="index.html" class="vlogo"><img src="assets/logo.svg" alt="Вояж-СПб на главную"></a>
+ <a href="catalog.html" class="vcat"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Каталог</a>
+ <form id="searchBox" role="search" class="catalog-filters" action="catalog.html" method="get">
+          <button type="submit" class="find" aria-label="Найти"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
+          <input type="search" name="q" id="q" placeholder="Деталь, марка или размер" aria-label="Поиск по каталогу" enterkeyhint="search" autocomplete="off" />
+          <button type="button" id="emptyQ" hidden aria-label="Очистить поиск"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+          <label class="filter"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/></svg><span>Все разделы</span><svg width="15" height="15" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            <select id="category" name="category" aria-label="Фильтр по разделу">
+              <option value="">Все разделы</option>
+<option value="car-care">Автохимия</option>
+<option value="engine">Двигатель</option>
+<option value="maintenance">Расходники и ТО</option>
+<option value="gearbox">Трансмиссия</option>
+<option value="electrical">Электрика</option>
+<option value="brakes">Тормоза</option>
+<option value="chassis">Подвеска и руль</option>
+<option value="cooling">Охлаждение</option>
+<option value="climate">Отопление и климат</option>
+<option value="bodywork">Кузов</option>
+<option value="exhaust">Выхлопная система</option>
+<option value="equipment">Аксессуары</option>
+<option value="brands">По марке автомобиля</option>
+            </select>
+          </label>
+        </form>
+ <div class="numbers" role="group" aria-label="Телефоны магазина">
+  <a href="tel:+78127472670" class="tel-desk" aria-label="Городской телефон +7 (812) 747-26-70"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.1 3.2 4.2 4c-1.6.4-1.8 2.8-1 5A21 21 0 0 0 15 20.8c2.4.9 4.6.7 5.1-1l.8-3a1.2 1.2 0 0 0-.8-1.3l-4.3-1.8a1.3 1.3 0 0 0-1.5.4l-1.6 1.7a16 16 0 0 1-4.6-4.6l1.8-1.6c.4-.4.5-1 .4-1.5L8.5 4c-.2-.6-.8-1-1.4-.8Z"/></svg><span><small>Городской</small>+7 (812) 747-26-70</span></a>
+  <a href="tel:+79657745112" class="tel-cell" aria-label="Мобильный телефон +7 (965) 774-51-12"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2h9a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM10.5 18.5h3"/></svg><span><small>Мобильный</small>+7 (965) 774-51-12</span></a>
+ </div>
+ <a class="vmax" href="https://max.ru/u/f9LHodD0cOIT0VccJN0rAumpwBpoOjVRFpXMM5znHhc2SBPJiB9pDtbRqnQ" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.6a9 9 0 0 1-9 9 10 10 0 0 1-5-1.3L3 21l.9-5A9 9 0 1 1 21 11.6zM8 12h.1M12 12h.1M16 12h.1"/></svg> MAX</a>
+</div>
 
-      <!-- Ассортимент: на узких экранах карточками управляет script.js -->
-      <section class="section assortment" id="assortment" aria-labelledby="assortment-title">
-        <div class="container">
-          <div class="section-heading">
-            <div>
-              <span class="eyebrow">АССОРТИМЕНТ</span>
-              <h2 id="assortment-title">От расходников<br />до крупных узлов.</h2>
-            </div>
-            <div class="heading-aside"><a class="button button-dark" href="catalog.html">Смотреть каталог</a></div>
-          </div>
-          <div class="category-grid">
-            <article class="category">
-              <div class="category-heading">
-                <span class="category-top"
-                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M3 8h4V5h7v3h4l3 3v8H6l-3-4V8Zm-2 2v5M9 2h4m-2 0v3m7 7h3M8 11v5m4-5v5"
-                    /></svg
-                ></span>
-                <h3 class="category-title">Двигатель и компоненты</h3>
-              </div>
-              <div class="category-content">
-                <ul>
-                  <li><a href="catalog/motor-oils.html">Моторные масла</a></li>
-                  <li><a href="catalog/pistons-and-rings.html">Поршни и кольца</a></li>
-                  <li><a href="catalog/cylinder-heads.html">Головки блока цилиндров</a></li>
-                  <li><a href="catalog/engine-gaskets-seals.html">Прокладки и сальники</a></li>
-                  <li><a href="catalog/timing-belts-chains.html">Ремни и цепи ГРМ</a></li>
-                  <li><a href="catalog/engine-parts.html#price-14">Натяжные ролики</a></li>
-                  <li><a href="catalog/fuel-pumps-injectors.html">Топливные насосы и форсунки</a></li>
-                  <li><a href="catalog/turbochargers-compressors.html">Турбины и компрессоры</a></li>
-                </ul>
-              </div>
-            </article>
-            <article class="category">
-              <div class="category-heading">
-                <span class="category-top"
-                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M9 3h6v4l3 2 3-1 2 5-4 2v4h-6l-2-3-4-1-3 2-2-5 3-2V7h4V3Zm1 6a4 4 0 1 0 5 6 4 4 0 0 0-5-6"
-                    /></svg
-                ></span>
-                <h3 class="category-title">Трансмиссия</h3>
-              </div>
-              <div class="category-content">
-                <ul>
-                  <li><a href="catalog/transmission-oils.html">Масла для трансмиссии и ATF</a></li>
-                  <li><a href="catalog/clutch-components.html">Диски и корзины сцепления</a></li>
-                  <li><a href="catalog/clutch-components.html#price-3">Выжимные подшипники</a></li>
-                  <li><a href="catalog/drive-shafts.html">Карданные валы</a></li>
-                  <li><a href="catalog/gearshift-mechanisms.html">Механизмы переключения передач</a></li>
-                  <li><a href="catalog/cv-joints-boots.html">ШРУСы и пыльники</a></li>
-                  <li><a href="#catalog-help">Подшипники и сальники КПП</a></li>
-                </ul>
-              </div>
-            </article>
-            <article class="category">
-              <div class="category-heading">
-                <span class="category-top"
-                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="m13 2 4 2-3 5-7 12-3-2 7-12 2-5Zm-4 7 7 4M7 12l7 4M5 15l7 4M13 2l-2 4"
-                    /></svg
-                ></span>
-                <h3 class="category-title">Ходовая часть</h3>
-              </div>
-              <div class="category-content">
-                <ul>
-                  <li><a href="catalog/shocks-and-struts.html">Амортизаторы и стойки</a></li>
-                  <li><a href="catalog/shocks-and-struts.html#price-3">Опоры стоек</a></li>
-                  <li><a href="#catalog-help">Пыльники и отбойники амортизаторов</a></li>
-                  <li><a href="catalog/springs-and-stabilizers.html">Пружины и стабилизаторы</a></li>
-                  <li><a href="catalog/suspension-arms-bushes.html">Рычаги и сайлентблоки</a></li>
-                  <li><a href="catalog/wheel-bearings.html">Ступичные подшипники</a></li>
-                  <li><a href="catalog/suspension-arms-bushes.html#price-2">Шаровые опоры</a></li>
-                </ul>
-              </div>
-            </article>
-            <article class="category">
-              <div class="category-heading">
-                <span class="category-top"
-                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M12 2a10 10 0 1 0 10 10M12 7a5 5 0 1 0 5 5M12 11a1 1 0 1 0 1 1M17 3h4v7h-4V3ZM5 7l1 1m-1 8 1-1m8 4v-1"
-                    /></svg
-                ></span>
-                <h3 class="category-title">Тормозная система</h3>
-              </div>
-              <div class="category-content">
-                <ul>
-                  <li><a href="catalog/brake-pads-discs.html">Тормозные колодки и диски</a></li>
-                  <li><a href="catalog/calipers-and-repair-kits.html">Суппорты и ремкомплекты</a></li>
-                  <li><a href="catalog/brake-hoses.html">Тормозные шланги</a></li>
-                  <li><a href="catalog/brake-pads-discs.html#price-5">Тормозные барабаны</a></li>
-                  <li><a href="catalog/braking-system.html#price-0">Главные тормозные цилиндры</a></li>
-                  <li><a href="catalog/braking-system.html">Рабочие тормозные цилиндры</a></li>
-                  <li><a href="catalog/braking-system.html#price-3">Вакуумные усилители тормозов</a></li>
-                  <li><a href="catalog/brake-hoses.html#price-2">Тормозные трубки</a></li>
-                  <li><a href="#catalog-help">Штуцеры тормозных трубок</a></li>
-                </ul>
-              </div>
-            </article>
-            <article class="category">
-              <div class="category-heading">
-                <span class="category-top"
-                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M7 5V3h3v2m4 0V3h3v2M3 5h18v16H3V5Zm9 3-3 6h4l-1 4 4-6h-4l1-4M5 8h2m10 0h2"
-                    /></svg
-                ></span>
-                <h3 class="category-title">Электрика и свет</h3>
-              </div>
-              <div class="category-content">
-                <ul>
-                  <li><a href="catalog/alternators-and-starters.html">Генераторы и стартеры</a></li>
-                  <li><a href="akkumulyatory.html">Аккумуляторы</a></li>
-                  <li><a href="catalog/ignition-and-glow-plugs.html">Свечи и катушки зажигания</a></li>
-                  <li><a href="catalog/ignition-and-glow-plugs.html#price-1">Свечи накаливания</a></li>
-                  <li><a href="catalog/headlights-and-bulbs.html">Фары, лампы и указатели поворотов</a></li>
-                  <li><a href="catalog/relays-sensors-fuses.html">Реле, датчики и предохранители</a></li>
-                  <li><a href="catalog/electrical-system.html">Провода и разъёмы</a></li>
-                  <li><a href="catalog/ignition-and-glow-plugs.html#price-4">Замки зажигания</a></li>
-                </ul>
-              </div>
-            </article>
-            <article class="category">
-              <div class="category-heading">
-                <span class="category-top"
-                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M8 3h8v3h4v15H4V6h4V3Zm0 6v9m4-9v9m4-9v9M1 9h3m16 9h3M10 1h4" /></svg
-                ></span>
-                <h3 class="category-title">Охлаждение и климат</h3>
-              </div>
-              <div class="category-content">
-                <ul>
-                  <li><a href="catalog/radiators-and-caps.html">Радиаторы и крышки</a></li>
-                  <li><a href="catalog/water-pumps.html">Водяные насосы (помпы)</a></li>
-                  <li><a href="catalog/radiator-fans.html">Вентиляторы охлаждения</a></li>
-                  <li><a href="catalog/coolant-hoses.html">Патрубки и шланги</a></li>
-                  <li><a href="catalog/heater-cores.html">Радиаторы отопителя</a></li>
-                  <li><a href="catalog/air-conditioning-compressors.html">Компрессоры кондиционера</a></li>
-                  <li><a href="catalog/evaporators-condensers.html">Испарители и конденсаторы</a></li>
-                  <li><a href="catalog/air-ducts-cabin-filters.html#price-2">Воздуховоды</a></li>
-                </ul>
-              </div>
-            </article>
-            <article class="category">
-              <div class="category-heading">
-                <span class="category-top"
-                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M2 8h5v8H2m5-10h9l3 3v6l-3 3H7V6Zm12 4h3v4h-3M10 8v8m3-8v8" /></svg
-                ></span>
-                <h3 class="category-title">Выхлопная система</h3>
-              </div>
-              <div class="category-content">
-                <ul>
-                  <li><a href="catalog/mufflers-and-resonators.html">Глушители и резонаторы</a></li>
-                  <li><a href="catalog/catalytic-converters.html">Катализаторы и пламегасители</a></li>
-                  <li><a href="catalog/oxygen-sensors.html">Лямбда-зонды</a></li>
-                  <li><a href="catalog/exhaust-gaskets-mounts.html">Прокладки и крепления выхлопной системы</a></li>
-                  <li><a href="catalog/exhaust-system.html#price-0">Выпускные коллекторы</a></li>
-                  <li><a href="catalog/mufflers-and-resonators.html#price-2">Приёмные трубы</a></li>
-                  <li><a href="catalog/exhaust-system.html">Соединительные трубы</a></li>
-                  <li><a href="#catalog-help">Гофры выхлопной системы</a></li>
-                </ul>
-              </div>
-            </article>
-            <article class="category">
-              <div class="category-heading">
-                <span class="category-top"
-                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M8 2h6v4l4 3v13H4V8l4-2V2Zm0 4h6M5 11h12m-6 2-3 4a3 3 0 0 0 6 0l-3-4"
-                    /></svg
-                ></span>
-                <h3 class="category-title">Масла и расходники</h3>
-              </div>
-              <div class="category-content">
-                <ul>
-                  <li><a href="catalog/motor-oils.html">Моторные масла</a></li>
-                  <li><a href="catalog/transmission-oils.html">Масла для трансмиссии и ATF</a></li>
-                  <li><a href="catalog/antifreeze-and-coolant.html">Антифризы и тосол</a></li>
-                  <li><a href="#catalog-help">Тормозные жидкости</a></li>
-                  <li><a href="catalog/oil-and-air-filters.html">Масляные и воздушные фильтры</a></li>
-                  <li><a href="catalog/air-ducts-cabin-filters.html#price-0">Салонные фильтры</a></li>
-                  <li><a href="catalog/wiper-blades.html">Щётки стеклоочистителя</a></li>
-                  <li><a href="catalog/gaskets-fasteners-clamps.html">Крепёж и хомуты</a></li>
-                  <li><a href="catalog/bodywork-care.html">Средства для кузова</a></li>
-                  <li><a href="catalog/interior-care.html">Средства для салона</a></li>
-                  <li><a href="catalog/automotive-additives.html">Присадки</a></li>
-                  <li><a href="catalog/air-fresheners.html">Освежители воздуха</a></li>
-                </ul>
-              </div>
-            </article>
-            <article class="category">
-              <div class="category-heading">
-                <span class="category-top"
-                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="m3 13 3-7h12l3 7v7h-3v-3H6v3H3v-7Zm0 0h18M6 6l-1 7m13-7 1 7M6 15h2m8 0h2M1 11h3m16 0h3"
-                    /></svg
-                ></span>
-                <h3 class="category-title">Кузов и аксессуары</h3>
-              </div>
-              <div class="category-content">
-                <ul>
-                  <li><a href="catalog/mirrors-and-glass.html">Зеркала и стёкла</a></li>
-                  <li><a href="catalog/body-mouldings.html">Молдинги и накладки</a></li>
-                  <li><a href="catalog/radiator-grilles.html">Решётки радиатора</a></li>
-                  <li><a href="catalog/seat-covers-mats.html">Чехлы и коврики</a></li>
-                  <li><a href="catalog/roof-racks.html">Багажники и крепления</a></li>
-                  <li><a href="catalog/battery-chargers.html">Зарядные устройства и инверторы</a></li>
-                  <li><a href="catalog/accessories.html">Инструменты</a></li>
-                  <li><a href="catalog/car-accessories.html">Дорожные аксессуары</a></li>
-                </ul>
-              </div>
-            </article>
-          </div>
-          <div class="catalog-help" id="catalog-help">
-            <div class="catalog-help-mark">?</div>
-            <div>
-              <h3>Сомневаетесь или не нашли нужную деталь?</h3>
-              <p>
-                Назовите модель и год выпуска автомобиля или номер детали — поможем с подбором
-                и уточним наличие.
-              </p>
-            </div>
-            <a class="button button-dark" href="tel:+79657745112"
-              ><svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path
-                  d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.08 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.9Z"
-                /></svg
-              >Уточнить наличие</a
-            >
-          </div>
-        </div>
-      </section>
-      <!-- О магазине: описание, преимущества и отзывы Яндекса -->
-      <section class="section advantages" id="advantages" aria-labelledby="advantages-title">
-        <div class="container advantages-grid">
-          <div class="about-left">
-            <div class="story">
-              <span class="eyebrow">О МАГАЗИНЕ</span>
-              <h2 id="advantages-title">25 лет на рынке<br />Санкт-Петербурга</h2>
-              <p>
-                ООО «Вояж-СПб» — это компания, реализующая автозапчасти для отечественных
-                автомобилей производства Ульяновского, Горьковского и Волжского автозаводов.
-                Организованная в 1999 году, компания является розничным продавцом как оригинальных
-                автозапчастей и расходных материалов, так и их аналогов, производимых ведущими
-                отечественными и зарубежными фирмами.
-              </p>
-              <p>
-                У нас ищут детали для планового обслуживания и срочного ремонта. Если вы не уверены,
-                какая запчасть подойдёт, поможем разобраться в вариантах и уточним наличие перед
-                поездкой.
-              </p>
-            </div>
-            <div class="advantages-disclosure">
-              <button
-                class="advantages-toggle"
-                type="button"
-                aria-expanded="true"
-                aria-controls="store-advantages"
-                hidden
-              >
-                <span>Наши преимущества</span
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14" />
-                  <path d="M12 5v14" />
-                </svg>
-              </button>
-              <div class="advantage-list" id="store-advantages">
-                <article>
-                  <h3>Оригиналы и аналоги</h3>
-                  <p>Варианты под ваш автомобиль и бюджет.</p>
-                </article>
-                <article>
-                  <h3>Популярное — в наличии</h3>
-                  <p>Востребованные детали держим на складе.</p>
-                </article>
-                <article>
-                  <h3>Поможем с выбором</h3>
-                  <p>Подскажем по телефону и в магазине.</p>
-                </article>
-                <article>
-                  <h3>Удобная оплата</h3>
-                  <p>Наличные, карта, QR-код и оплата по счёту.</p>
-                </article>
-                <article>
-                  <h3>Низкие цены и большой ассортимент</h3>
-                  <p>Варианты для планового и срочного ремонта.</p>
-                </article>
-                <article>
-                  <h3>Детали под заказ</h3>
-                  <p>Уточним возможность заказа и срок поставки нужной детали.</p>
-                </article>
-              </div>
-            </div>
-          </div>
-          <section class="about-reviews" id="reviews" aria-label="Отзывы на Яндекс Картах">
-            <div class="reviews-widget">
-              <iframe
-                title="Отзывы о магазине Вояж-СПб на Яндекс Картах"
-                src="https://yandex.ru/maps-reviews-widget/1118968046?comments"
-                loading="eager"
-                referrerpolicy="strict-origin-when-cross-origin"
-              ></iframe>
-              <a
-                class="reviews-widget-attribution"
-                href="https://yandex.ru/maps/org/voyazh_spb/1118968046/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Вояж-СПб на карте Санкт-Петербурга — Яндекс Карты</a
-              >
-            </div>
-          </section>
-        </div>
-      </section>
-      <!-- Для организаций: условия работы и PDF с реквизитами -->
-      <section class="business-section" id="business" aria-labelledby="business-title">
-        <div class="container">
-          <div class="business-panel">
-            <div class="business-copy">
-              <span class="eyebrow">ДЛЯ СТО, АВТОПАРКОВ И ОРГАНИЗАЦИЙ</span>
-              <h2 id="business-title">Ваш транспорт<br />должен работать.</h2>
-              <p>
-                Для СТО и автопарков подбираем условия на индивидуальной основе. Рассчитываем на
-                долгосрочное сотрудничество — от разовой заявки до регулярных поставок.
-              </p>
-              <p class="business-tenders">
-                Участвуем в тендерах на поставку запчастей. Работаем с муниципальными и
-                государственными организациями.
-              </p>
-              <div class="business-benefits">
-                <span
-                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m4 12 5 5L20 6"></path></svg
-                  >Работаем с НДС</span
-                ><span
-                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m4 12 5 5L20 6"></path></svg
-                  >Работаем с «Честным знаком» по&nbsp;ЭДО</span
-                ><span
-                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m4 12 5 5L20 6"></path></svg
-                  >Поставки по заявкам</span
-                ><span
-                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m4 12 5 5L20 6"></path></svg
-                  >Индивидуальные цены</span
-                >
-              </div>
-            </div>
-            <div class="business-aside">
-              <div class="business-document">
-                <div class="paper-corner" aria-hidden="true"></div>
-                <svg class="icon document-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 2h10l5 5v15H5V2Zm10 0v6h5M8 12h9M8 16h9"></path>
-                </svg>
-                <h3>Реквизиты компании и идентификаторы ЭДО</h3>
-                <a
-                  class="button button-light"
-                  href="downloads/voyazh-spb-requisites.pdf?v=2"
-                  download=""
-                  >Скачать реквизиты <span>PDF</span></a
-                >
-              </div>
-              <div class="business-actions">
-                <a
-                  class="button button-dark"
-                  href="mailto:voyage-spb@mail.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BF%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D1%83%20%D0%B7%D0%B0%D0%BF%D1%87%D0%B0%D1%81%D1%82%D0%B5%D0%B9"
-                  ><svg
-                    class="button-icon"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <rect x="2" y="4" width="20" height="16" rx="3" />
-                    <path d="m3 6 7.8 5.85a2 2 0 0 0 2.4 0L21 6" /></svg
-                  >Обсудить сотрудничество</a
-                >
-              </div>
-              <p class="business-contact-note">
-                <a href="mailto:voyage-spb@mail.ru">voyage-spb@mail.ru</a>
-                Пришлите список деталей и количество.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Как добраться: фото входа, адрес, станции метро и Яндекс Карта -->
-      <section class="contacts-section" id="contacts" aria-labelledby="contacts-title">
-        <div class="container">
-          <div class="contacts-heading">
-            <div>
-              <span class="eyebrow">ЖДЁМ ВАС</span>
-              <h2 id="contacts-title">Как нас найти.</h2>
-            </div>
-          </div>
-          <div class="contacts-grid">
-            <div class="contact-card">
-              <img
-                class="contact-storefront"
-                src="assets/storefront.jpg"
-                width="1100"
-                height="825"
-                loading="lazy"
-                decoding="async"
-                alt="Фасад магазина Вояж-СПб: вывеска «Автозапчасти 24 часа» и вход с улицы Маршала Говорова"
-              />
-              <h3>Маршала Говорова,&nbsp;10</h3>
-              <p class="contact-city">Санкт-Петербург</p>
-              <div class="metro-access" aria-label="Пешком от метро">
-                <div class="metro-access-row">
-                  <span class="metro-symbol metro-symbol-purple" aria-hidden="true">М</span>
-                  <div><strong>Путиловская</strong><span>пешком до магазина</span></div>
-                  <span class="metro-time">3 мин</span>
-                </div>
-                <div class="metro-access-row">
-                  <span class="metro-symbol metro-symbol-red" aria-hidden="true">М</span>
-                  <div><strong>Кировский завод</strong><span>пешком до магазина</span></div>
-                  <span class="metro-time">5 мин</span>
-                </div>
-              </div>
-            </div>
-            <div class="map-panel">
-              <div class="map-container">
-                <div class="map-fallback">
-                  <div class="map-grid" aria-hidden="true"></div>
-                  <div class="map-pin">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"
-                      />
-                    </svg>
-                  </div>
-                  <strong>Вояж-СПб</strong><span>Маршала Говорова, 10</span
-                  ><a
-                    href="https://yandex.ru/maps/org/voyazh_spb/1118968046/"
-                    target="_blank"
-                    rel="noopener"
-                    >Открыть в Яндекс Картах</a
-                  >
-                </div>
-                <iframe
-                  class="map-frame"
-                  title="Вояж-СПб на Яндекс Картах: Маршала Говорова, 10"
-                  data-map-src="https://yandex.ru/map-widget/v1/?um=constructor%3A29dbdd07c254b752baa227f8f0bb0b70ab7665156f027a16403c4e481bd06906&amp;source=constructor"
-                  referrerpolicy="no-referrer-when-downgrade"
-                  allowfullscreen
-                ></iframe>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- Из этих же данных scripts/build_requisites.py собирает карточку для печати. -->
-      <section class="section requisites" id="requisites" aria-labelledby="requisites-title">
-        <div class="container">
-          <div class="section-heading">
-            <div>
-              <span class="eyebrow">ООО «ВОЯЖ-СПБ»</span>
-              <h2 id="requisites-title">Реквизиты организации</h2>
-            </div>
-            <a class="button button-primary" href="downloads/voyazh-spb-requisites.pdf?v=2" download="">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
-              </svg>
-              Скачать реквизиты · PDF
-            </a>
-          </div>
-          <div class="requisites-grid">
-            <div class="requisites-group">
-              <h3>Общие сведения</h3>
-              <dl>
-                <div>
-                  <dt>Полное наименование</dt>
-                  <dd>Общество с ограниченной ответственностью «ВОЯЖ-СПБ»</dd>
-                </div>
-                <div><dt>ИНН</dt><dd>7805137025</dd></div>
-                <div><dt>КПП</dt><dd>780501001</dd></div>
-                <div><dt>ОГРН</dt><dd>1027802755287</dd></div>
-                <div>
-                  <dt>Юридический адрес</dt>
-                  <dd>198188, Санкт-Петербург, вн. тер. г. муниципальный округ Автово, ул. Маршала Говорова, д. 10, лит. А, помещ. 8Н</dd>
-                </div>
-              </dl>
-            </div>
-            <div class="requisites-group">
-              <h3>Банковские реквизиты</h3>
-              <dl>
-                <div><dt>Получатель</dt><dd>ООО «ВОЯЖ-СПБ»</dd></div>
-                <div><dt>Банк</dt><dd>Северо-Западный банк ПАО Сбербанк</dd></div>
-                <div><dt>БИК</dt><dd>044030653</dd></div>
-                <div><dt>Расчётный счёт</dt><dd>40702810555240147089</dd></div>
-                <div><dt>Корреспондентский счёт</dt><dd>30101810500000000653</dd></div>
-              </dl>
-            </div>
-          </div>
-          <div class="requisites-edo">
-            <h3>Идентификаторы ЭДО</h3>
-            <dl>
-              <div>
-                <dt>СБИС <span>Для обмена документами</span></dt>
-                <dd><code>2BE4487AC7A93E911E38E70005056917125</code></dd>
-              </div>
-              <div>
-                <dt>Калуга Астрал <span>Для маркированных товаров</span></dt>
-                <dd><code>2AE8CA6BA06-B304-42C2-BCBF-4B0B35579BD9</code></dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </section>
-    </main>
-    <!-- Общие контакты для всех страниц. После правок запустите scripts/build_catalog.py. -->
-    <footer class="footer" id="footer">
-      <div class="container">
-        <div class="footer-main">
-          <div class="footer-identity">
-            <a class="footer-brand" href="index.html" aria-label="Вояж-СПб — на главную">
-              <img src="assets/logo.svg?v=safari-mask-20261022" width="360" height="82" alt="Вояж-СПб — автозапчасти" />
-            </a>
-            <span class="footer-hours">Работаем круглосуточно</span>
-          </div>
-          <div class="footer-column footer-store">
-            <h2>Магазин</h2>
-            <a href="#contacts">
-              Маршала Говорова, 10
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg>
-            </a>
-            <span>Санкт-Петербург</span>
-          </div>
-          <div class="footer-column footer-phones">
-            <h2>Телефоны</h2>
-            <a href="tel:+79657745112">+7 (965) 774-51-12 <span>Мобильный</span></a>
-            <a href="tel:+78127472670">+7 (812) 747-26-70 <span>Городской</span></a>
-          </div>
-          <div class="footer-column footer-messages">
-            <h2>Написать</h2>
-            <div class="footer-chats">
-              <a href="https://max.ru/u/f9LHodD0cOIT0VccJN0rAumpwBpoOjVRFpXMM5znHhc2SBPJiB9pDtbRqnQ" target="_blank" rel="noopener noreferrer">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 2a10 10 0 1 1-4.9 18.7L3 22l.2-4A10 10 0 0 1 12 2Z" />
-                  <path d="M7 16c-1-3-.1-8.7 5-9a5 5 0 1 1-2.7 9.2L7 17Z" />
-                </svg>
-                MAX
-              </a>
-              <a href="https://wa.me/79657745112" target="_blank" rel="noopener noreferrer">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 20.6 2 22l1.4-5A10 10 0 1 1 7 20.6Z" />
-                  <path d="M9 7H7.6c-2 2.2 1.4 8.5 7 9.8 1.6.4 2.5-.7 2.6-2.2L14 13l-1.2 1.3a8 8 0 0 1-3.4-3.4l1-1.2Z" />
-                </svg>
-                WhatsApp
-              </a>
-            </div>
-            <a href="mailto:voyage-spb@mail.ru">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="2" y="4.5" width="20" height="15" rx="2.5" /><path d="m3 6 9 7 9-7" />
-              </svg>
-              voyage-spb@mail.ru
-            </a>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <div class="footer-legal">
-            <span>© <span data-year>2026</span> ООО «ВОЯЖ-СПБ»</span>
-            <span>ИНН 7805137025 · ОГРН 1027802755287</span>
-          </div>
-          <div class="footer-links">
-            <a class="footer-requisites" href="downloads/voyazh-spb-requisites.pdf?v=2" download>Реквизиты компании</a>
-            <a href="privacy.html">Конфиденциальность</a>
-            <button class="analytics-settings" type="button" hidden>Настройки аналитики</button>
-          </div>
-          <a href="#" class="back-top" aria-label="В начало страницы" title="Наверх">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 20V4m-7 7 7-7 7 7" />
-            </svg>
-          </a>
-        </div>
-      </div>
-      <nav class="mobile-contact-bar" aria-label="Быстрая связь с магазином">
-        <a class="button button-primary" href="tel:+79657745112">
-          <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.08 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.9Z" />
-          </svg>
-          Позвонить
-        </a>
-        <a class="button button-dark" href="https://max.ru/u/f9LHodD0cOIT0VccJN0rAumpwBpoOjVRFpXMM5znHhc2SBPJiB9pDtbRqnQ" target="_blank" rel="noopener noreferrer">
-          <svg class="button-icon button-icon-brand" viewBox="0 0 100 100" aria-hidden="true">
-            <path d="M50.7571 0.261719C78.2929 0.261719 99.8857 22.5974 99.8857 50.1474C99.8857 77.6974 77.6071 99.4903 51.0214 99.4903C41.5857 99.4903 37.0143 98.1617 29.65 92.9474C29.1429 92.5903 28.45 92.6831 28.0214 93.1403C22.3571 99.1831 7.85 103.426 7.18571 95.176C7.18571 80.7903 0 71.4474 0 49.876C0 21.5546 23.2214 0.261719 50.7571 0.261719ZM51.5286 24.8117C38.4643 24.126 28.2643 33.1974 26.0143 47.3831C24.15 59.1332 27.45 73.4546 30.2786 74.176C31.4786 74.4832 34.3571 72.276 36.4571 70.2974C36.85 69.926 37.45 69.8617 37.9071 70.1474C41.1786 72.1474 44.8786 73.6474 48.9571 73.8617C62.3714 74.5617 74.2571 64.0617 74.9643 50.6474C75.6643 37.2331 64.9429 25.5046 51.5286 24.8046V24.8117Z" />
-          </svg>
-          Написать в MAX
-        </a>
-      </nav>
-    </footer>
-    <section
+</header>
+        <section
       class="analytics-banner"
       id="analytics-banner"
       role="dialog"
@@ -864,5 +133,409 @@
         <button class="button button-primary" type="button" id="analytics-accept">Разрешить</button>
       </div>
     </section>
+
+<main id="content" tabindex="-1">
+<section class="welcome" id="main">
+ <div class="wrap introbox">
+  <div class="introtext">
+   <h1 id="hero-title">За запчастями —<br>в любое <em>время.</em></h1>
+   <p>Запчасти для отечественных автомобилей.<br class="big"> Оригиналы и аналоги в наличии и под заказ.</p>
+   <div class="quick">
+    <a class="vbtn solid" href="catalog.html" id="pick" aria-haspopup="dialog" aria-controls="parts-picker">Подобрать деталь <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <a class="vbtn outline" href="#contacts"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10l8 3 3 8z"/></svg> Как добраться</a>
+   </div>
+  </div>
+  <div class="rotor" role="img" aria-label="Работаем круглосуточно"><img src="assets/brake-disc.svg" alt=""><b>24/7</b><span>Всегда в движении</span></div>
+ </div>
+</section>
+<nav class="makes" aria-label="Запчасти по маркам">
+ <div class="wrap makesrow">
+  <a href="catalog/vaz-parts.html"><img src="assets/manufacturer-vaz.svg" alt=""><span>Волжский <br>автомобильный завод</span><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  <a href="catalog/gaz-parts.html"><img src="assets/manufacturer-gaz.svg" alt=""><span>Горьковский <br>автомобильный завод</span><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  <a href="catalog/uaz-parts.html"><img src="assets/manufacturer-uaz.svg" alt=""><span>Ульяновский <br>автомобильный завод</span><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+ </div>
+</nav>
+<section id="assortment" class="wrap vb">
+ <div class="vtit"><h2 id="assortment-title">Каталог запчастей</h2><a href="catalog.html">Все группы <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+ <div id="shortcuts"><a href="catalog/motor-oils.html"><img src="assets/catalog/oils-coolant-brake-fluid.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />Моторные масла</a>
+<a href="catalog/brake-pads-discs.html"><img src="assets/catalog/brake-pads-discs.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />Колодки и диски</a>
+<a href="akkumulyatory.html"><img src="assets/catalog/accumulators.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />Аккумуляторы</a>
+<a href="catalog/antifreeze-and-coolant.html"><img src="assets/catalog/antifreeze-and-coolant.jpg" width="512" height="512" alt="" loading="lazy" decoding="async" />Антифризы и тосол</a></div>
+ <div id="sections"><a href="catalog.html?category=car-care"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V10l4-4h5l2 4v11ZM11 6V3h8v2h-3M4 3H2m3 4L3 8m4 6h11"/></svg>Автохимия<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="catalog.html?category=engine"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h3l2-3h6l2 3h2v3h3v6h-3v-2h-2v3H9l-3-3H4ZM2 9v8m0-4h2M9 3h6m-3 0v3"/></svg>Двигатель<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="catalog.html?category=maintenance"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5a6 6 0 0 1-7.5 7.5L6 20a2 2 0 0 1-3-3l7.5-7.5A6 6 0 0 1 18 2l-4 4 3 3Z"/></svg>Расходники и ТО<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="catalog.html?category=gearbox"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><path d="M5 7v12m7-12v12m7-12v6H5"/></svg>Трансмиссия<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="catalog.html?category=electrical"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M5 3h4m6 0h4M5 13h4m6 0h4m-2-2v4"/></svg>Электрика<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="catalog.html?category=brakes"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 6v.2M6 12v.2M12 18v.2M13 3a9 9 0 0 1 8 9h-4a5 5 0 0 0-4-5Z"/></svg>Тормоза<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="catalog.html?category=chassis"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3m0 14v3M7 5h10L7 9h10L7 13h10L7 17h10v2H7"/></svg>Подвеска и руль<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="catalog.html?category=cooling"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0c0-4-5-8-7-12ZM8 14a4 4 0 0 0 4 4"/></svg>Охлаждение<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="catalog.html?category=climate"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0 0-5M4 16h9a3 3 0 1 1-3 3"/></svg>Отопление и климат<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="catalog.html?category=bodywork"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 2.5-6h13L21 11v8h-4v-2H7v2H3Zm0 0h18m-15 3h2m8 0h2"/></svg>Кузов<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="catalog.html?category=exhaust"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16h4l3-3-2-2 7-7 2 2 3-3h3M9 13l3 3 7-7-3-3M2 20h5l4-4"/></svg>Выхлопная система<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="catalog.html?category=equipment"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V4h8v3M2 12h20m-11 0v2h2v-2"/></svg>Аксессуары<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="catalog.html?category=brands"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l2.2-5A2 2 0 0 1 7 5h10a2 2 0 0 1 1.8 1.1L21 11M5 11h14c1.7 0 3 1.3 3 3v3H2v-3c0-1.7 1.3-3 3-3ZM4 17v2M20 17v2M5.5 14h2M16.5 14h2"/></svg>По марке автомобиля<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+ <nav class="mobile-sections" aria-label="Разделы каталога">
+          <details class="section" name="mobile-section">
+            <summary class="dept" data-expand="car-care"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V10l4-4h5l2 4v11ZM11 6V3h8v2h-3M4 3H2m3 4L3 8m4 6h11"/></svg><span>Автохимия</span><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="children">
+              <a class="child" data-child="antifreeze-and-coolant" data-from="car-care" href="catalog/antifreeze-and-coolant.html">Антифризы и тосол</a>
+              <a class="child" data-child="automotive-chemicals" data-from="car-care" href="catalog/automotive-chemicals.html">Незамерзайка</a>
+              <a class="child" data-child="air-fresheners" data-from="car-care" href="catalog/air-fresheners.html">Освежители воздуха</a>
+              <a class="child" data-child="automotive-additives" data-from="car-care" href="catalog/automotive-additives.html">Присадки и добавки</a>
+              <a class="child" data-child="interior-care" data-from="car-care" href="catalog/interior-care.html">Чистящие средства для салона</a>
+              <a class="child" data-child="bodywork-care" data-from="car-care" href="catalog/bodywork-care.html">Средства для ухода за кузовом</a>
+            </div>
+          </details>
+          <details class="section" name="mobile-section">
+            <summary class="dept" data-expand="engine"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h3l2-3h6l2 3h2v3h3v6h-3v-2h-2v3H9l-3-3H4ZM2 9v8m0-4h2M9 3h6m-3 0v3"/></svg><span>Двигатель</span><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="children">
+              <a class="child" data-child="motor-oils" data-from="engine" href="catalog/motor-oils.html">Моторные масла</a>
+              <a class="child" data-child="oil-and-air-filters" data-from="engine" href="catalog/oil-and-air-filters.html">Масляные и воздушные фильтры</a>
+              <a class="child" data-child="fuel-pumps-injectors" data-from="engine" href="catalog/fuel-pumps-injectors.html">Топливные насосы и форсунки</a>
+              <a class="child" data-child="turbochargers-compressors" data-from="engine" href="catalog/turbochargers-compressors.html">Турбины и компрессоры</a>
+              <a class="child" data-child="engine-gaskets-seals" data-from="engine" href="catalog/engine-gaskets-seals.html">Прокладки и сальники</a>
+              <a class="child" data-child="cylinder-heads" data-from="engine" href="catalog/cylinder-heads.html">Головки блока цилиндров</a>
+              <a class="child" data-child="pistons-and-rings" data-from="engine" href="catalog/pistons-and-rings.html">Поршни и кольца</a>
+              <a class="child" data-child="timing-belts-chains" data-from="engine" href="catalog/timing-belts-chains.html">Ремни и цепи ГРМ</a>
+              <a class="child" data-child="engine-parts" data-from="engine" href="catalog/engine-parts.html">Детали двигателя</a>
+            </div>
+          </details>
+          <details class="section" name="mobile-section">
+            <summary class="dept" data-expand="maintenance"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5a6 6 0 0 1-7.5 7.5L6 20a2 2 0 0 1-3-3l7.5-7.5A6 6 0 0 1 18 2l-4 4 3 3Z"/></svg><span>Расходники и ТО</span><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="children">
+              <a class="child" data-child="motor-oils" data-from="maintenance" href="catalog/motor-oils.html">Моторные масла</a>
+              <a class="child" data-child="transmission-oils" data-from="maintenance" href="catalog/transmission-oils.html">Масла для трансмиссии</a>
+              <a class="child" data-child="wiper-blades" data-from="maintenance" href="catalog/wiper-blades.html">Щётки стеклоочистителя</a>
+              <a class="child" data-child="maintenance-kit" data-from="maintenance" href="komplekt-dlya-to.html">Комплект для ТО</a>
+              <a class="child" data-child="gaskets-fasteners-clamps" data-from="maintenance" href="catalog/gaskets-fasteners-clamps.html">Прокладки, крепёж и хомуты</a>
+              <a class="child" data-child="spark-plugs-filters" data-from="maintenance" href="catalog/spark-plugs-filters.html">Свечи и фильтры для ТО</a>
+              <a class="child" data-child="oils-coolant-brake-fluid" data-from="maintenance" href="catalog/oils-coolant-brake-fluid.html">Другие масла</a>
+              <a class="child" data-child="consumables" data-from="maintenance" href="catalog/consumables.html">Смазки и герметики</a>
+            </div>
+          </details>
+          <details class="section" name="mobile-section">
+            <summary class="dept" data-expand="gearbox"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><path d="M5 7v12m7-12v12m7-12v6H5"/></svg><span>Трансмиссия</span><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="children">
+              <a class="child" data-child="transmission-oils" data-from="gearbox" href="catalog/transmission-oils.html">Масла для трансмиссии</a>
+              <a class="child" data-child="gearshift-mechanisms" data-from="gearbox" href="catalog/gearshift-mechanisms.html">Механизмы переключения передач</a>
+              <a class="child" data-child="drive-shafts" data-from="gearbox" href="catalog/drive-shafts.html">Карданные валы</a>
+              <a class="child" data-child="clutch-components" data-from="gearbox" href="catalog/clutch-components.html">Сцепление</a>
+              <a class="child" data-child="transmission" data-from="gearbox" href="catalog/transmission.html">КПП, сцепление и мосты</a>
+            </div>
+          </details>
+          <details class="section" name="mobile-section">
+            <summary class="dept" data-expand="electrical"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M5 3h4m6 0h4M5 13h4m6 0h4m-2-2v4"/></svg><span>Электрика</span><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="children">
+              <a class="child" data-child="accumulators" data-from="electrical" href="akkumulyatory.html">Аккумуляторы</a>
+              <a class="child" data-child="ignition-and-glow-plugs" data-from="electrical" href="catalog/ignition-and-glow-plugs.html">Свечи зажигания и накаливания</a>
+              <a class="child" data-child="alternators-and-starters" data-from="electrical" href="catalog/alternators-and-starters.html">Генераторы и стартеры</a>
+              <a class="child" data-child="headlights-and-bulbs" data-from="electrical" href="catalog/headlights-and-bulbs.html">Фары, лампы и указатели поворота</a>
+              <a class="child" data-child="relays-sensors-fuses" data-from="electrical" href="catalog/relays-sensors-fuses.html">Реле, датчики и предохранители</a>
+              <a class="child" data-child="electrical-system" data-from="electrical" href="catalog/electrical-system.html">Автоэлектрика</a>
+            </div>
+          </details>
+          <details class="section" name="mobile-section">
+            <summary class="dept" data-expand="brakes"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 6v.2M6 12v.2M12 18v.2M13 3a9 9 0 0 1 8 9h-4a5 5 0 0 0-4-5Z"/></svg><span>Тормоза</span><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="children">
+              <a class="child" data-child="brake-pads-discs" data-from="brakes" href="catalog/brake-pads-discs.html">Колодки и диски</a>
+              <a class="child" data-child="brake-hoses" data-from="brakes" href="catalog/brake-hoses.html">Тормозные шланги</a>
+              <a class="child" data-child="calipers-and-repair-kits" data-from="brakes" href="catalog/calipers-and-repair-kits.html">Суппорты и ремкомплекты</a>
+              <a class="child" data-child="braking-system" data-from="brakes" href="catalog/braking-system.html">Цилиндры и тросы</a>
+            </div>
+          </details>
+          <details class="section" name="mobile-section">
+            <summary class="dept" data-expand="chassis"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3m0 14v3M7 5h10L7 9h10L7 13h10L7 17h10v2H7"/></svg><span>Подвеска и руль</span><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="children">
+              <a class="child" data-child="shocks-and-struts" data-from="chassis" href="catalog/shocks-and-struts.html">Амортизаторы и стойки</a>
+              <a class="child" data-child="cv-joints-boots" data-from="chassis" href="catalog/cv-joints-boots.html">ШРУСы и пыльники</a>
+              <a class="child" data-child="wheel-bearings" data-from="chassis" href="catalog/wheel-bearings.html">Подшипники ступицы</a>
+              <a class="child" data-child="suspension-arms-bushes" data-from="chassis" href="catalog/suspension-arms-bushes.html">Рычаги подвески и сайлентблоки</a>
+              <a class="child" data-child="springs-and-stabilizers" data-from="chassis" href="catalog/springs-and-stabilizers.html">Пружины и стабилизаторы</a>
+              <a class="child" data-child="suspension" data-from="chassis" href="catalog/suspension.html">Рулевое управление</a>
+            </div>
+          </details>
+          <details class="section" name="mobile-section">
+            <summary class="dept" data-expand="cooling"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0c0-4-5-8-7-12ZM8 14a4 4 0 0 0 4 4"/></svg><span>Охлаждение</span><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="children">
+              <a class="child" data-child="coolant-hoses" data-from="cooling" href="catalog/coolant-hoses.html">Патрубки и шланги</a>
+              <a class="child" data-child="radiator-fans" data-from="cooling" href="catalog/radiator-fans.html">Вентиляторы охлаждения</a>
+              <a class="child" data-child="water-pumps" data-from="cooling" href="catalog/water-pumps.html">Водяные насосы (помпы)</a>
+              <a class="child" data-child="radiators-and-caps" data-from="cooling" href="catalog/radiators-and-caps.html">Радиаторы и их крышки</a>
+              <a class="child" data-child="cooling-system" data-from="cooling" href="catalog/cooling-system.html">Термостаты и бачки</a>
+            </div>
+          </details>
+          <details class="section" name="mobile-section">
+            <summary class="dept" data-expand="climate"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0 0-5M4 16h9a3 3 0 1 1-3 3"/></svg><span>Отопление и климат</span><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="children">
+              <a class="child" data-child="air-ducts-cabin-filters" data-from="climate" href="catalog/air-ducts-cabin-filters.html">Фильтры салона и воздуховоды</a>
+              <a class="child" data-child="evaporators-condensers" data-from="climate" href="catalog/evaporators-condensers.html">Испарители и конденсаторы</a>
+              <a class="child" data-child="air-conditioning-compressors" data-from="climate" href="catalog/air-conditioning-compressors.html">Компрессоры кондиционеров</a>
+              <a class="child" data-child="heater-cores" data-from="climate" href="catalog/heater-cores.html">Радиаторы отопителя</a>
+              <a class="child" data-child="climate-system" data-from="climate" href="catalog/climate-system.html">Детали печки</a>
+            </div>
+          </details>
+          <details class="section" name="mobile-section">
+            <summary class="dept" data-expand="bodywork"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 2.5-6h13L21 11v8h-4v-2H7v2H3Zm0 0h18m-15 3h2m8 0h2"/></svg><span>Кузов</span><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="children">
+              <a class="child" data-child="radiator-grilles" data-from="bodywork" href="catalog/radiator-grilles.html">Решётки радиатора</a>
+              <a class="child" data-child="body-mouldings" data-from="bodywork" href="catalog/body-mouldings.html">Декоративные молдинги и накладки</a>
+              <a class="child" data-child="mirrors-and-glass" data-from="bodywork" href="catalog/mirrors-and-glass.html">Зеркала и стёкла</a>
+              <a class="child" data-child="body-parts" data-from="bodywork" href="catalog/body-parts.html">Детали кузова</a>
+            </div>
+          </details>
+          <details class="section" name="mobile-section">
+            <summary class="dept" data-expand="exhaust"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16h4l3-3-2-2 7-7 2 2 3-3h3M9 13l3 3 7-7-3-3M2 20h5l4-4"/></svg><span>Выхлопная система</span><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="children">
+              <a class="child" data-child="exhaust-gaskets-mounts" data-from="exhaust" href="catalog/exhaust-gaskets-mounts.html">Прокладки и крепления выхлопной системы</a>
+              <a class="child" data-child="oxygen-sensors" data-from="exhaust" href="catalog/oxygen-sensors.html">Лямбда-зонды</a>
+              <a class="child" data-child="catalytic-converters" data-from="exhaust" href="catalog/catalytic-converters.html">Катализаторы и пламегасители</a>
+              <a class="child" data-child="mufflers-and-resonators" data-from="exhaust" href="catalog/mufflers-and-resonators.html">Глушители и резонаторы</a>
+              <a class="child" data-child="exhaust-system" data-from="exhaust" href="catalog/exhaust-system.html">Выхлопные трубы и коллекторы</a>
+            </div>
+          </details>
+          <details class="section" name="mobile-section">
+            <summary class="dept" data-expand="equipment"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V4h8v3M2 12h20m-11 0v2h2v-2"/></svg><span>Аксессуары</span><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="children">
+              <a class="child" data-child="battery-chargers" data-from="equipment" href="catalog/battery-chargers.html">Зарядные устройства и инверторы</a>
+              <a class="child" data-child="roof-racks" data-from="equipment" href="catalog/roof-racks.html">Багажники и крепления</a>
+              <a class="child" data-child="seat-covers-mats" data-from="equipment" href="catalog/seat-covers-mats.html">Чехлы на сиденья и коврики</a>
+              <a class="child" data-child="car-accessories" data-from="equipment" href="catalog/car-accessories.html">Автоаксессуары</a>
+              <a class="child" data-child="accessories" data-from="equipment" href="catalog/accessories.html">Инструменты</a>
+            </div>
+          </details>
+          <details class="section" name="mobile-section">
+            <summary class="dept" data-expand="brands"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l2.2-5A2 2 0 0 1 7 5h10a2 2 0 0 1 1.8 1.1L21 11M5 11h14c1.7 0 3 1.3 3 3v3H2v-3c0-1.7 1.3-3 3-3ZM4 17v2M20 17v2M5.5 14h2M16.5 14h2"/></svg><span>По марке автомобиля</span><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="children">
+              <a class="child" data-child="gaz-parts" data-from="brands" href="catalog/gaz-parts.html">Горьковский автомобильный завод</a>
+              <a class="child" data-child="vaz-parts" data-from="brands" href="catalog/vaz-parts.html">Волжский автомобильный завод</a>
+              <a class="child" data-child="uaz-parts" data-from="brands" href="catalog/uaz-parts.html">Ульяновский автомобильный завод</a>
+            </div>
+          </details>
+        </nav>
+</section>
+<section class="vwhite" id="advantages"><div class="wrap vb split">
+ <div class="story">
+  <div class="sup">О магазине</div>
+  <h2 id="advantages-title">Работаем в Петербурге<br><span>с 1999 года</span></h2>
+  <p><span class="desktop-detail">Поможем подобрать запчасти для ремонта и обслуживания. </span>Перед поездкой позвоните или пришлите фото детали, чтобы уточнить наличие.</p>
+  <a class="vlink reviews" href="https://yandex.ru/maps/org/voyazh_spb/1118968046/reviews/" target="_blank" rel="noopener noreferrer" id="reviews"><span class="phone-detail"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10.7a9.1 8.5 0 0 1-9 8.5c-1.3 0-2.8-.2-3.8-.7L3 21l1.5-5.3A8.3 8.3 0 0 1 3 10.7a9 8.5 0 0 1 18 0ZM12 6.4l1.35 2.8 3.1.45-2.23 2.19.52 3.08L12 13.46l-2.76 1.46.53-3.08-2.24-2.19 3.1-.45Z"/></svg></span>Отзывы на Яндекс Картах <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+ </div>
+ <div class="vfacts" id="store-advantages">
+  <div><span class="phone-detail"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.7 12 2l9 4.7v10.6L12 22l-9-4.7zM3 6.7l9 4.8 9-4.8M12 11.5V22M7.5 4.4l9 4.7v3.8"/></svg></span><b>В наличии и под заказ</b><p>Предложим оригинал или аналог, уточним цену и срок поставки.</p></div>
+  <div><span class="phone-detail"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM2 9h20M6 15h4"/></svg></span><b>Оплата удобным способом</b><p>Наличными, картой, по QR-коду или по счёту.</p></div>
+ </div>
+</div></section>
+<section id="business" class="wrap vb"><div class="b2b split">
+ <div class="supply">
+  <div class="sup">СТО, автопаркам и организациям</div>
+  <h2 id="business-title">Поставка запчастей</h2>
+  <p><span class="supply-terms">Работаем с НДС и ЭДО, в том числе с «Честным знаком». </span><span class="supply-order">Согласуем цены для разовой заявки или регулярных поставок.</span><span class="supply-bids"> Участвуем в тендерах, работаем с государственными и муниципальными организациями.</span></p>
+ </div>
+ <div class="req">
+  <p>Укажите детали и количество в письме на <b><a href="mailto:voyage-spb@mail.ru">voyage-spb@mail.ru</a></b></p>
+  <a class="vbtn solid" href="mailto:voyage-spb@mail.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BF%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D1%83%20%D0%B7%D0%B0%D0%BF%D1%87%D0%B0%D1%81%D1%82%D0%B5%D0%B9"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg> <span>Отправить список<span class="desktop-detail"> деталей</span></span></a>
+  <a class="vlink" href="downloads/voyazh-spb-requisites.pdf" target="_blank" rel="noopener noreferrer">Скачать реквизиты · PDF <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+ </div>
+</div></section>
+<section id="contacts" class="vwhite"><div class="wrap vb split locationbox">
+ <div class="visit"><div class="sup">Как добраться</div><h2 id="contacts-title">Маршала Говорова, 10</h2>
+ <p>Санкт-Петербург · Открыто круглосуточно</p>
+ <a class="vbtn solid" href="https://yandex.ru/maps/?rtext=~%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9C%D0%B0%D1%80%D1%88%D0%B0%D0%BB%D0%B0%20%D0%93%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D0%B2%D0%B0%2C%2010&amp;rtt=auto" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10l8 3 3 8z"/></svg> Построить маршрут</a>
+ </div>
+ <div class="address-map">
+   <iframe class="ymap" src="https://yandex.ru/map-widget/v1/?um=constructor%3A29dbdd07c254b752baa227f8f0bb0b70ab7665156f027a16403c4e481bd06906&amp;source=constructor" loading="lazy" allowfullscreen referrerpolicy="no-referrer" title="Вояж-СПб на Яндекс Картах, Маршала Говорова, 10" inert></iframe>
+   <button class="map-switch" type="button" aria-pressed="false"><span>Управлять картой</span></button>
+ </div>
+ <div class="walk">
+ <div class="metros"><div><b>М</b>Путиловская<span>3 мин пешком</span></div><div><b>М</b>Кировский завод<span>5 мин пешком</span></div></div>
+ <div class="lastlinks"><a class="vlink" href="tel:+78127472670"><span class="phone-detail"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.1 3.2 4.2 4c-1.6.4-1.8 2.8-1 5A21 21 0 0 0 15 20.8c2.4.9 4.6.7 5.1-1l.8-3a1.2 1.2 0 0 0-.8-1.3l-4.3-1.8a1.3 1.3 0 0 0-1.5.4l-1.6 1.7a16 16 0 0 1-4.6-4.6l1.8-1.6c.4-.4.5-1 .4-1.5L8.5 4c-.2-.6-.8-1-1.4-.8Z"/></svg></span>+7 (812) 747-26-70</a><a class="vlink" href="https://wa.me/79657745112" target="_blank" rel="noopener noreferrer"><span class="phone-detail"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.6a9 9 0 0 1-9 9 10 10 0 0 1-5-1.3L3 21l.9-5A9 9 0 1 1 21 11.6zM8 12h.1M12 12h.1M16 12h.1"/></svg></span>WhatsApp</a></div></div>
+ <img class="store" loading="lazy" decoding="async" src="assets/storefront.jpg" alt="Вход в магазин Вояж-СПб на улице Маршала Говорова, 10">
+</div></section>
+<section class="wrap vb" id="requisites"><div class="vtit"><h2 id="requisites-title">Реквизиты</h2><a href="downloads/voyazh-spb-requisites.pdf" target="_blank" rel="noopener noreferrer">Скачать PDF <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><details id="org"><summary><span>ООО «Вояж-СПб»</span><span class="desktop-org"> · данные организации и ЭДО</span></summary>
+<div class="requisites-group">
+              <h3 class="visually-hidden">Общие сведения</h3>
+              <dl>
+                <div>
+                  <dt>Полное наименование</dt>
+                  <dd>Общество с ограниченной ответственностью «ВОЯЖ-СПБ»</dd>
+                </div>
+                <div><dt>ИНН</dt><dd>7805137025</dd></div>
+                <div><dt>КПП</dt><dd>780501001</dd></div>
+                <div><dt>ОГРН</dt><dd>1027802755287</dd></div>
+                <div>
+                  <dt>Юридический адрес</dt>
+                  <dd>198188, Санкт-Петербург, вн. тер. г. муниципальный округ Автово, ул. Маршала Говорова, д. 10, лит. А, помещ. 8Н</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="requisites-group">
+              <h3 class="visually-hidden">Банковские реквизиты</h3>
+              <dl>
+                <div><dt>Получатель</dt><dd>ООО «ВОЯЖ-СПБ»</dd></div>
+                <div><dt>Банк</dt><dd>Северо-Западный банк ПАО Сбербанк</dd></div>
+                <div><dt>БИК</dt><dd>044030653</dd></div>
+                <div><dt>Расчётный счёт</dt><dd>40702810555240147089</dd></div>
+                <div><dt>Корреспондентский счёт</dt><dd>30101810500000000653</dd></div>
+              </dl>
+            </div>
+          <div class="requisites-edo">
+            <h3 class="visually-hidden">Идентификаторы ЭДО</h3>
+            <dl>
+              <div>
+                <dt>СБИС <span>Для обмена документами</span></dt>
+                <dd><code>2BE4487AC7A93E911E38E70005056917125</code></dd>
+              </div>
+              <div>
+                <dt>Калуга Астрал <span>Для маркированных товаров</span></dt>
+                <dd><code>2AE8CA6BA06-B304-42C2-BCBF-4B0B35579BD9</code></dd>
+              </div>
+            </dl>
+          </div>
+</details></section>
+</main>
+
+<dialog id="parts-picker" aria-labelledby="pick-title">
+  <div class="catalog-help" id="catalog-help">
+    <form method="dialog"><button class="close" aria-label="Закрыть" autofocus><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <h2 id="pick-title">Подбор запчасти</h2>
+    <p>Укажите марку, модель и год автомобиля. Если сохранилась старая деталь, пригодится фото маркировки.</p>
+    <div class="quick">
+      <a class="vbtn solid" href="tel:+79657745112"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.1 3.2 4.2 4c-1.6.4-1.8 2.8-1 5A21 21 0 0 0 15 20.8c2.4.9 4.6.7 5.1-1l.8-3a1.2 1.2 0 0 0-.8-1.3l-4.3-1.8a1.3 1.3 0 0 0-1.5.4l-1.6 1.7a16 16 0 0 1-4.6-4.6l1.8-1.6c.4-.4.5-1 .4-1.5L8.5 4c-.2-.6-.8-1-1.4-.8Z"/></svg> Позвонить</a>
+      <a class="vbtn outline" href="https://max.ru/u/f9LHodD0cOIT0VccJN0rAumpwBpoOjVRFpXMM5znHhc2SBPJiB9pDtbRqnQ" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18a9 9 0 1 1 4 2.4L3 22Z"/><path d="M8 11.6h.2m3.7 0h.2m3.7 0h.2" stroke-width="2.6"/></svg> MAX</a>
+    </div>
+  </div>
+  <div class="category-grid">
+    <h3>Перейти к ценам</h3>
+      <details name="parts"><summary>Двигатель и компоненты</summary>
+        <ul>
+                  <li><a href="catalog/motor-oils.html">Моторные масла</a></li>
+                  <li><a href="catalog/pistons-and-rings.html">Поршни и кольца</a></li>
+                  <li><a href="catalog/cylinder-heads.html">Головки блока цилиндров</a></li>
+                  <li><a href="catalog/engine-gaskets-seals.html">Прокладки и сальники</a></li>
+                  <li><a href="catalog/timing-belts-chains.html">Ремни и цепи ГРМ</a></li>
+                  <li><a href="catalog/engine-parts.html#price-14">Натяжные ролики</a></li>
+                  <li><a href="catalog/fuel-pumps-injectors.html">Топливные насосы и форсунки</a></li>
+                  <li><a href="catalog/turbochargers-compressors.html">Турбины и компрессоры</a></li>
+                </ul>
+      </details>
+      <details name="parts"><summary>Трансмиссия</summary>
+        <ul>
+                  <li><a href="catalog/transmission-oils.html">Масла для трансмиссии и ATF</a></li>
+                  <li><a href="catalog/clutch-components.html">Диски и корзины сцепления</a></li>
+                  <li><a href="catalog/clutch-components.html#price-3">Выжимные подшипники</a></li>
+                  <li><a href="catalog/drive-shafts.html">Карданные валы</a></li>
+                  <li><a href="catalog/gearshift-mechanisms.html">Механизмы переключения передач</a></li>
+                  <li><a href="catalog/cv-joints-boots.html">ШРУСы и пыльники</a></li>
+                  <li><a href="#catalog-help">Подшипники и сальники КПП</a></li>
+                </ul>
+      </details>
+      <details name="parts"><summary>Ходовая часть</summary>
+        <ul>
+                  <li><a href="catalog/shocks-and-struts.html">Амортизаторы и стойки</a></li>
+                  <li><a href="catalog/shocks-and-struts.html#price-3">Опоры стоек</a></li>
+                  <li><a href="#catalog-help">Пыльники и отбойники амортизаторов</a></li>
+                  <li><a href="catalog/springs-and-stabilizers.html">Пружины и стабилизаторы</a></li>
+                  <li><a href="catalog/suspension-arms-bushes.html">Рычаги и сайлентблоки</a></li>
+                  <li><a href="catalog/wheel-bearings.html">Ступичные подшипники</a></li>
+                  <li><a href="catalog/suspension-arms-bushes.html#price-2">Шаровые опоры</a></li>
+                </ul>
+      </details>
+      <details name="parts"><summary>Тормозная система</summary>
+        <ul>
+                  <li><a href="catalog/brake-pads-discs.html">Тормозные колодки и диски</a></li>
+                  <li><a href="catalog/calipers-and-repair-kits.html">Суппорты и ремкомплекты</a></li>
+                  <li><a href="catalog/brake-hoses.html">Тормозные шланги</a></li>
+                  <li><a href="catalog/brake-pads-discs.html#price-5">Тормозные барабаны</a></li>
+                  <li><a href="catalog/braking-system.html#price-0">Главные тормозные цилиндры</a></li>
+                  <li><a href="catalog/braking-system.html">Рабочие тормозные цилиндры</a></li>
+                  <li><a href="catalog/braking-system.html#price-3">Вакуумные усилители тормозов</a></li>
+                  <li><a href="catalog/brake-hoses.html#price-2">Тормозные трубки</a></li>
+                  <li><a href="#catalog-help">Штуцеры тормозных трубок</a></li>
+                </ul>
+      </details>
+      <details name="parts"><summary>Электрика и свет</summary>
+        <ul>
+                  <li><a href="catalog/alternators-and-starters.html">Генераторы и стартеры</a></li>
+                  <li><a href="akkumulyatory.html">Аккумуляторы</a></li>
+                  <li><a href="catalog/ignition-and-glow-plugs.html">Свечи и катушки зажигания</a></li>
+                  <li><a href="catalog/ignition-and-glow-plugs.html#price-1">Свечи накаливания</a></li>
+                  <li><a href="catalog/headlights-and-bulbs.html">Фары, лампы и указатели поворотов</a></li>
+                  <li><a href="catalog/relays-sensors-fuses.html">Реле, датчики и предохранители</a></li>
+                  <li><a href="catalog/electrical-system.html">Провода и разъёмы</a></li>
+                  <li><a href="catalog/ignition-and-glow-plugs.html#price-4">Замки зажигания</a></li>
+                </ul>
+      </details>
+      <details name="parts"><summary>Охлаждение и климат</summary>
+        <ul>
+                  <li><a href="catalog/radiators-and-caps.html">Радиаторы и крышки</a></li>
+                  <li><a href="catalog/water-pumps.html">Водяные насосы (помпы)</a></li>
+                  <li><a href="catalog/radiator-fans.html">Вентиляторы охлаждения</a></li>
+                  <li><a href="catalog/coolant-hoses.html">Патрубки и шланги</a></li>
+                  <li><a href="catalog/heater-cores.html">Радиаторы отопителя</a></li>
+                  <li><a href="catalog/air-conditioning-compressors.html">Компрессоры кондиционера</a></li>
+                  <li><a href="catalog/evaporators-condensers.html">Испарители и конденсаторы</a></li>
+                  <li><a href="catalog/air-ducts-cabin-filters.html#price-2">Воздуховоды</a></li>
+                </ul>
+      </details>
+      <details name="parts"><summary>Выхлопная система</summary>
+        <ul>
+                  <li><a href="catalog/mufflers-and-resonators.html">Глушители и резонаторы</a></li>
+                  <li><a href="catalog/catalytic-converters.html">Катализаторы и пламегасители</a></li>
+                  <li><a href="catalog/oxygen-sensors.html">Лямбда-зонды</a></li>
+                  <li><a href="catalog/exhaust-gaskets-mounts.html">Прокладки и крепления выхлопной системы</a></li>
+                  <li><a href="catalog/exhaust-system.html#price-0">Выпускные коллекторы</a></li>
+                  <li><a href="catalog/mufflers-and-resonators.html#price-2">Приёмные трубы</a></li>
+                  <li><a href="catalog/exhaust-system.html">Соединительные трубы</a></li>
+                  <li><a href="#catalog-help">Гофры выхлопной системы</a></li>
+                </ul>
+      </details>
+      <details name="parts"><summary>Масла и расходники</summary>
+        <ul>
+                  <li><a href="catalog/motor-oils.html">Моторные масла</a></li>
+                  <li><a href="catalog/transmission-oils.html">Масла для трансмиссии и ATF</a></li>
+                  <li><a href="catalog/antifreeze-and-coolant.html">Антифризы и тосол</a></li>
+                  <li><a href="#catalog-help">Тормозные жидкости</a></li>
+                  <li><a href="catalog/oil-and-air-filters.html">Масляные и воздушные фильтры</a></li>
+                  <li><a href="catalog/air-ducts-cabin-filters.html#price-0">Салонные фильтры</a></li>
+                  <li><a href="catalog/wiper-blades.html">Щётки стеклоочистителя</a></li>
+                  <li><a href="catalog/gaskets-fasteners-clamps.html">Крепёж и хомуты</a></li>
+                  <li><a href="catalog/bodywork-care.html">Средства для кузова</a></li>
+                  <li><a href="catalog/interior-care.html">Средства для салона</a></li>
+                  <li><a href="catalog/automotive-additives.html">Присадки</a></li>
+                  <li><a href="catalog/air-fresheners.html">Освежители воздуха</a></li>
+                </ul>
+      </details>
+      <details name="parts"><summary>Кузов и аксессуары</summary>
+        <ul>
+                  <li><a href="catalog/mirrors-and-glass.html">Зеркала и стёкла</a></li>
+                  <li><a href="catalog/body-mouldings.html">Молдинги и накладки</a></li>
+                  <li><a href="catalog/radiator-grilles.html">Решётки радиатора</a></li>
+                  <li><a href="catalog/seat-covers-mats.html">Чехлы и коврики</a></li>
+                  <li><a href="catalog/roof-racks.html">Багажники и крепления</a></li>
+                  <li><a href="catalog/battery-chargers.html">Зарядные устройства и инверторы</a></li>
+                  <li><a href="catalog/accessories.html">Инструменты</a></li>
+                  <li><a href="catalog/car-accessories.html">Дорожные аксессуары</a></li>
+                </ul>
+      </details>
+  </div>
+</dialog>
+    <footer class="shop-footer" id="footer">
+ <div class="wrap">
+  <span class="shop-caption">Вояж-СПб</span>
+  <a class="shop-address" href="#contacts" aria-label="Санкт-Петербург, улица Маршала Говорова, 10. Показать на карте">
+   <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+   <span><span class="city">Санкт-Петербург</span> <strong>ул. Маршала Говорова, 10</strong></span>
+   <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+<a class="privacy-link" href="privacy.html">Конфиденциальность</a>
+ </div>
+</footer>
+
+<nav class="mobile-contact-bar" aria-label="Связаться с магазином">
+  <div class="contacts dock">
+    <a class="call" href="tel:+79657745112"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.1 3.2 4.2 4c-1.6.4-1.8 2.8-1 5A21 21 0 0 0 15 20.8c2.4.9 4.6.7 5.1-1l.8-3a1.2 1.2 0 0 0-.8-1.3l-4.3-1.8a1.3 1.3 0 0 0-1.5.4l-1.6 1.7a16 16 0 0 1-4.6-4.6l1.8-1.6c.4-.4.5-1 .4-1.5L8.5 4c-.2-.6-.8-1-1.4-.8Z"/></svg> Позвонить</a>
+    <a class="max" href="https://max.ru/u/f9LHodD0cOIT0VccJN0rAumpwBpoOjVRFpXMM5znHhc2SBPJiB9pDtbRqnQ" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18a9 9 0 1 1 4 2.4L3 22Z"/><path d="M8 11.6h.2m3.7 0h.2m3.7 0h.2" stroke-width="2.6"/></svg><span>Написать в </span>MAX</a>
+  </div>
+</nav>
   </body>
 </html>

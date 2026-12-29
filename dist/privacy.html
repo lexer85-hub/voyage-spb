@@ -8,68 +8,82 @@
       name="description"
       content="Как сайт Вояж-СПб использует аналитику, сохраняет ваш выбор и загружает виджеты Яндекс Карт."
     />
-    <meta name="theme-color" content="#352443" />
+    <meta name="theme-color" content="#322040" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=single-cyan" />
-    <link rel="stylesheet" href="styles.css?v=mobile-contacts-1" />
-    <script src="navigation.js?v=layout-1" defer></script>
-    <script src="analytics.js?v=20261113-metrika" defer></script>
+    <link rel="stylesheet" href="catalog.css?v=store-20261229-1" />
+    <link rel="stylesheet" href="shared.css?v=store-20261229-1" />
+    <script src="shared.js?v=store-20261229-1" defer></script>
+    <link rel="stylesheet" href="home.css?v=store-20261229-1" />
+    <script src="analytics.js?v=20261122-catalog-group-names" defer></script>
   </head>
-  <body>
-    <a class="skip-link" href="#main">Перейти к содержанию</a>
-    <header class="header">
-      <div class="container header-inner">
-        <a class="brand" href="index.html" aria-label="Вояж-СПб — на главную">
-          <img src="assets/logo.svg?v=safari-mask-20261022" width="360" height="82" alt="Вояж-СПб — автозапчасти" />
-        </a>
-        <a class="header-catalog" href="catalog.html">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="1.4" />
-            <rect x="14" y="3" width="7" height="7" rx="1.4" />
-            <rect x="3" y="14" width="7" height="7" rx="1.4" />
-            <rect x="14" y="14" width="7" height="7" rx="1.4" />
-          </svg>
-          Каталог
-        </a>
-        <button class="menu-toggle" type="button" aria-label="Открыть меню"
-          aria-expanded="false" aria-controls="mobile-menu" hidden>
-          <span></span><span></span><span></span>
-        </button>
-        <div class="header-panel" id="mobile-menu">
-          <nav class="site-nav" aria-label="Основная навигация">
-            <a href="index.html#advantages">О магазине</a>
-            <a href="index.html#business">Для бизнеса</a>
-            <a href="index.html#contacts">Контакты</a>
-            <a class="menu-whatsapp" href="https://wa.me/79657745112" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          </nav>
-          <a class="header-location" href="index.html#contacts">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-            <span>Санкт-Петербург</span>
-            <strong>Маршала Говорова, 10</strong>
-          </a>
-          <div class="header-phones">
-            <a href="tel:+79657745112">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="5.5" y="2" width="13" height="20" rx="2.5" />
-                <path d="M11 18.5h2" />
-              </svg>
-              +7 (965) 774-51-12
-            </a>
-            <a href="tel:+78127472670">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7.5 3H4a2 2 0 0 0-2 2.2A19 19 0 0 0 18.8 22a2 2 0 0 0 2.2-2v-3.5l-5-2-2 2a15 15 0 0 1-6.5-6.5l2-2Z" />
-              </svg>
-              +7 (812) 747-26-70
-            </a>
-          </div>
-        </div>
+  <body class="policy">
+    <a class="skip-link" href="#content">Перейти к содержанию</a>
+    <header class="common">
+<div class="rail"><div class="wrap">
+ <div class="open"><i></i>Мы открыты <b>24/7</b></div>
+ <a class="where" href="index.html#contacts"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><span>Санкт-Петербург</span><span class="address-street">Маршала Говорова, 10</span></a>
+</div></div>
+<div class="wrap console">
+ <a href="index.html" class="vlogo"><img src="assets/logo.svg" alt="Вояж-СПб на главную"></a>
+ <a href="catalog.html" class="vcat"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Каталог</a>
+ <form id="searchBox" role="search" class="catalog-filters" action="catalog.html" method="get">
+          <button type="submit" class="find" aria-label="Найти"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
+          <input type="search" name="q" id="q" placeholder="Деталь, марка или размер" aria-label="Поиск по каталогу" enterkeyhint="search" autocomplete="off" />
+          <button type="button" id="emptyQ" hidden aria-label="Очистить поиск"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+          <label class="filter"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/></svg><span>Все разделы</span><svg width="15" height="15" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            <select id="category" name="category" aria-label="Фильтр по разделу">
+              <option value="">Все разделы</option>
+<option value="car-care">Автохимия</option>
+<option value="engine">Двигатель</option>
+<option value="maintenance">Расходники и ТО</option>
+<option value="gearbox">Трансмиссия</option>
+<option value="electrical">Электрика</option>
+<option value="brakes">Тормоза</option>
+<option value="chassis">Подвеска и руль</option>
+<option value="cooling">Охлаждение</option>
+<option value="climate">Отопление и климат</option>
+<option value="bodywork">Кузов</option>
+<option value="exhaust">Выхлопная система</option>
+<option value="equipment">Аксессуары</option>
+<option value="brands">По марке автомобиля</option>
+            </select>
+          </label>
+        </form>
+ <div class="numbers" role="group" aria-label="Телефоны магазина">
+  <a href="tel:+78127472670" class="tel-desk" aria-label="Городской телефон +7 (812) 747-26-70"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.1 3.2 4.2 4c-1.6.4-1.8 2.8-1 5A21 21 0 0 0 15 20.8c2.4.9 4.6.7 5.1-1l.8-3a1.2 1.2 0 0 0-.8-1.3l-4.3-1.8a1.3 1.3 0 0 0-1.5.4l-1.6 1.7a16 16 0 0 1-4.6-4.6l1.8-1.6c.4-.4.5-1 .4-1.5L8.5 4c-.2-.6-.8-1-1.4-.8Z"/></svg><span><small>Городской</small>+7 (812) 747-26-70</span></a>
+  <a href="tel:+79657745112" class="tel-cell" aria-label="Мобильный телефон +7 (965) 774-51-12"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2h9a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM10.5 18.5h3"/></svg><span><small>Мобильный</small>+7 (965) 774-51-12</span></a>
+ </div>
+ <a class="vmax" href="https://max.ru/u/f9LHodD0cOIT0VccJN0rAumpwBpoOjVRFpXMM5znHhc2SBPJiB9pDtbRqnQ" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.6a9 9 0 0 1-9 9 10 10 0 0 1-5-1.3L3 21l.9-5A9 9 0 1 1 21 11.6zM8 12h.1M12 12h.1M16 12h.1"/></svg> MAX</a>
+</div>
+
+</header>
+        <section
+      class="analytics-banner"
+      id="analytics-banner"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="analytics-title"
+      aria-describedby="analytics-description"
+      hidden
+    >
+      <div class="analytics-banner-copy">
+        <h2 id="analytics-title">Аналитика сайта</h2>
+        <p id="analytics-description">
+          Разрешить Яндекс Метрику, чтобы помочь нам улучшить сайт? Можно продолжить без аналитики.
+          <a href="privacy.html">Подробнее</a>
+        </p>
       </div>
-    </header>
-    <main class="container privacy-content" id="main">
+      <div class="analytics-banner-actions">
+        <button class="button analytics-reject" type="button" id="analytics-reject">
+          Без аналитики
+        </button>
+        <button class="button button-primary" type="button" id="analytics-accept">Разрешить</button>
+      </div>
+    </section>
+
+<main class="wrap privacy-content" id="content" tabindex="-1">
       <a href="index.html">← Вернуться на сайт</a>
-      <h1>Конфиденциальность и аналитика</h1>
+      <h1 id="main">Конфиденциальность и аналитика</h1>
       <p>
         Информация об использовании данных на сайте ООО «Вояж-СПб». Обновлено 13 ноября 2026 года.
       </p>
@@ -123,7 +137,7 @@
 
       <h2>Как отказаться от аналитики</h2>
       <p>
-        Откройте «Настройки аналитики» в подвале сайта и нажмите «Без аналитики». Дальнейшая работа
+        Нажмите «Изменить настройки аналитики» в разделе «Ваш выбор» на этой странице и выберите «Без аналитики». Дальнейшая работа
         счётчика прекратится. Это не удаляет уже переданные сведения; по вопросам их обработки
         обращайтесь по указанной выше почте. Сохранённые cookies можно удалить в настройках
         браузера.
@@ -131,7 +145,7 @@
 
       <h2>Карта и отзывы</h2>
       <p>
-        Карта и отзывы — отдельные виджеты Яндекса. Они загружаются при открытии главной страницы
+        Карта загружается при приближении к блоку «Как добраться». Отзывы открываются по ссылке на Яндекс Картах. Эти сервисы работают
         независимо от выбора аналитики. При загрузке браузер обращается к Яндексу и передаёт
         технические сведения, включая IP-адрес и информацию о браузере; сервис может использовать
         собственные cookies.
@@ -145,108 +159,23 @@
         сотрудникам сведения, необходимые для ответа на ваш вопрос.
       </p>
     </main>
-    <footer class="footer" id="footer">
-      <div class="container">
-        <div class="footer-main">
-          <div class="footer-identity">
-            <a class="footer-brand" href="index.html" aria-label="Вояж-СПб — на главную">
-              <img src="assets/logo.svg?v=safari-mask-20261022" width="360" height="82" alt="Вояж-СПб — автозапчасти" />
-            </a>
-            <span class="footer-hours">Работаем круглосуточно</span>
-          </div>
-          <div class="footer-column footer-store">
-            <h2>Магазин</h2>
-            <a href="index.html#contacts">
-              Маршала Говорова, 10
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg>
-            </a>
-            <span>Санкт-Петербург</span>
-          </div>
-          <div class="footer-column footer-phones">
-            <h2>Телефоны</h2>
-            <a href="tel:+79657745112">+7 (965) 774-51-12 <span>Мобильный</span></a>
-            <a href="tel:+78127472670">+7 (812) 747-26-70 <span>Городской</span></a>
-          </div>
-          <div class="footer-column footer-messages">
-            <h2>Написать</h2>
-            <div class="footer-chats">
-              <a href="https://max.ru/u/f9LHodD0cOIT0VccJN0rAumpwBpoOjVRFpXMM5znHhc2SBPJiB9pDtbRqnQ" target="_blank" rel="noopener noreferrer">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 2a10 10 0 1 1-4.9 18.7L3 22l.2-4A10 10 0 0 1 12 2Z" />
-                  <path d="M7 16c-1-3-.1-8.7 5-9a5 5 0 1 1-2.7 9.2L7 17Z" />
-                </svg>
-                MAX
-              </a>
-              <a href="https://wa.me/79657745112" target="_blank" rel="noopener noreferrer">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 20.6 2 22l1.4-5A10 10 0 1 1 7 20.6Z" />
-                  <path d="M9 7H7.6c-2 2.2 1.4 8.5 7 9.8 1.6.4 2.5-.7 2.6-2.2L14 13l-1.2 1.3a8 8 0 0 1-3.4-3.4l1-1.2Z" />
-                </svg>
-                WhatsApp
-              </a>
-            </div>
-            <a href="mailto:voyage-spb@mail.ru">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="2" y="4.5" width="20" height="15" rx="2.5" /><path d="m3 6 9 7 9-7" />
-              </svg>
-              voyage-spb@mail.ru
-            </a>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <div class="footer-legal">
-            <span>© <span data-year>2026</span> ООО «ВОЯЖ-СПБ»</span>
-            <span>ИНН 7805137025 · ОГРН 1027802755287</span>
-          </div>
-          <div class="footer-links">
-            <a class="footer-requisites" href="downloads/voyazh-spb-requisites.pdf?v=2" download>Реквизиты компании</a>
-            <a href="index.html">На главную</a>
-            <button class="analytics-settings" type="button" hidden>Настройки аналитики</button>
-          </div>
-          <a href="#" class="back-top" aria-label="В начало страницы" title="Наверх">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 20V4m-7 7 7-7 7 7" />
-            </svg>
-          </a>
-        </div>
-      </div>
-      <nav class="mobile-contact-bar" aria-label="Быстрая связь с магазином">
-        <a class="button button-primary" href="tel:+79657745112">
-          <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.08 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.9Z" />
-          </svg>
-          Позвонить
-        </a>
-        <a class="button button-dark" href="https://max.ru/u/f9LHodD0cOIT0VccJN0rAumpwBpoOjVRFpXMM5znHhc2SBPJiB9pDtbRqnQ" target="_blank" rel="noopener noreferrer">
-          <svg class="button-icon button-icon-brand" viewBox="0 0 100 100" aria-hidden="true">
-            <path d="M50.7571 0.261719C78.2929 0.261719 99.8857 22.5974 99.8857 50.1474C99.8857 77.6974 77.6071 99.4903 51.0214 99.4903C41.5857 99.4903 37.0143 98.1617 29.65 92.9474C29.1429 92.5903 28.45 92.6831 28.0214 93.1403C22.3571 99.1831 7.85 103.426 7.18571 95.176C7.18571 80.7903 0 71.4474 0 49.876C0 21.5546 23.2214 0.261719 50.7571 0.261719ZM51.5286 24.8117C38.4643 24.126 28.2643 33.1974 26.0143 47.3831C24.15 59.1332 27.45 73.4546 30.2786 74.176C31.4786 74.4832 34.3571 72.276 36.4571 70.2974C36.85 69.926 37.45 69.8617 37.9071 70.1474C41.1786 72.1474 44.8786 73.6474 48.9571 73.8617C62.3714 74.5617 74.2571 64.0617 74.9643 50.6474C75.6643 37.2331 64.9429 25.5046 51.5286 24.8046V24.8117Z" />
-          </svg>
-          Написать в MAX
-        </a>
-      </nav>
-    </footer>
-    <section
-      class="analytics-banner"
-      id="analytics-banner"
-      role="dialog"
-      aria-modal="false"
-      aria-labelledby="analytics-title"
-      aria-describedby="analytics-description"
-      hidden
-    >
-      <div class="analytics-banner-copy">
-        <h2 id="analytics-title">Аналитика сайта</h2>
-        <p id="analytics-description">
-          Разрешить Яндекс Метрику, чтобы помочь нам улучшить сайт? Можно продолжить без аналитики.
-          <a href="privacy.html">Подробнее</a>
-        </p>
-      </div>
-      <div class="analytics-banner-actions">
-        <button class="button analytics-reject" type="button" id="analytics-reject">
-          Без аналитики
-        </button>
-        <button class="button button-primary" type="button" id="analytics-accept">Разрешить</button>
-      </div>
-    </section>
+    <footer class="shop-footer" id="footer">
+ <div class="wrap">
+  <span class="shop-caption">Вояж-СПб</span>
+  <a class="shop-address" href="index.html#contacts" aria-label="Санкт-Петербург, улица Маршала Говорова, 10. Показать на карте">
+   <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+   <span><span class="city">Санкт-Петербург</span> <strong>ул. Маршала Говорова, 10</strong></span>
+   <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+
+ </div>
+</footer>
+
+<nav class="mobile-contact-bar" aria-label="Связаться с магазином">
+  <div class="contacts dock">
+    <a class="call" href="tel:+79657745112"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.1 3.2 4.2 4c-1.6.4-1.8 2.8-1 5A21 21 0 0 0 15 20.8c2.4.9 4.6.7 5.1-1l.8-3a1.2 1.2 0 0 0-.8-1.3l-4.3-1.8a1.3 1.3 0 0 0-1.5.4l-1.6 1.7a16 16 0 0 1-4.6-4.6l1.8-1.6c.4-.4.5-1 .4-1.5L8.5 4c-.2-.6-.8-1-1.4-.8Z"/></svg> Позвонить</a>
+    <a class="max" href="https://max.ru/u/f9LHodD0cOIT0VccJN0rAumpwBpoOjVRFpXMM5znHhc2SBPJiB9pDtbRqnQ" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18a9 9 0 1 1 4 2.4L3 22Z"/><path d="M8 11.6h.2m3.7 0h.2m3.7 0h.2" stroke-width="2.6"/></svg><span>Написать в </span>MAX</a>
+  </div>
+</nav>
   </body>
 </html>

@@ -77,6 +77,7 @@ const {q: search, category} = form.elements;
 const clear = document.querySelector('#emptyQ');
 const title = document.querySelector('h1');
 const statusLine = document.querySelector('#catalog-status');
+const priceLabels = JSON.parse(document.querySelector('#price-labels').textContent);
 const prices = JSON.parse(document.querySelector('#price-index').textContent);
 const oils = JSON.parse(document.querySelector('#oil-index').textContent)
   .map(([name, type, volume, , slug, index]) => ({slug, index, keywords: oilKeywords(name, type, volume)}));
@@ -119,7 +120,7 @@ function showPrice(card, index, query) {
   }
   link.hash = 'price-' + index;
   const [name, price, from] = prices[slug][index];
-  caption.textContent = name.replace(/^(Аккумуляторы|Незамерзайка|Антифриз) /, '');
+  caption.textContent = priceLabels[name] || name.replace(/^(Аккумуляторы|Незамерзайка|Антифриз) /, '');
   const amount = document.createElement('strong');
   amount.className = 'money';
   if (from) {

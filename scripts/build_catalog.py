@@ -8,6 +8,7 @@ from pathlib import Path
 from string import Template
 
 import retail
+from factories import display
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "dist"
@@ -53,23 +54,13 @@ def replace_block(page, name, body):
     return f"{before}{start}\n{body}\n    {end}{after}"
 
 
-HEADER = re.compile(r"    <header\b.*?</header>", re.S)
-FOOTER = re.compile(r"    <footer\b.*?</footer>", re.S)
-
-
-def with_layout(page, header, footer):
-    """Разместить шапку и подвал главной на странице конфиденциальности."""
-    for pattern, part in [(HEADER, header), (FOOTER, footer)]:
-        page, count = pattern.subn(lambda _: part, page)
-        if count != 1:
-            raise ValueError("Проверьте шапку и подвал страницы")
-    return page
+CONTACTS = json.loads((DATA / "contacts.json").read_text())
 
 
 def assortment_labels(home):
     """Поиск учитывает названия, под которыми детали показаны на главной."""
     labels = {}
-    assortment = home.split('<div class="category-grid">')[1].split('<div class="catalog-help"')[0]
+    assortment = home.split('<div class="category-grid">')[1].split('</dialog>')[0]
     for path, name in re.findall(r'<a href="([^"]+)">([^<]+)</a>', assortment):
         labels.setdefault(path.split("#")[0], []).append(unescape(name))
     return labels
@@ -79,8 +70,8 @@ def manufacturer_sources(slugs):
     entries = []
     for slug in slugs:
         source = MANUFACTURER_LINKS[slug]
-        links = ' · '.join(f'<a href="{escape(url)}">{escape(label)}</a>' for label, url in source["links"])
-        entries.append(f'          <li><strong>{escape(source["brand"])}</strong> · {links}</li>')
+        links = ' · '.join(f'<a href="{escape(url)}">{escape(display(label))}</a>' for label, url in source["links"])
+        entries.append(f'          <li><strong>{escape(display(source["brand"]))}</strong> · {links}</li>')
     return "\n".join(entries)
 
 
@@ -116,7 +107,7 @@ def search_preview(slug, group):
 
 ICONS = json.loads((DATA / "icons.json").read_text())
 TEMPLATE = Template((DATA / "group.html").read_text())
-VERSION = "tree-20261229-5"
+VERSION = "store-20261229-1"
 MOTOR, GEAR = "motor-oils", "transmission-oils"
 GROUPS[KIT_ADVICE] = {
     "name": "Комплект для ТО",
@@ -165,7 +156,7 @@ def group_path(slug):
 
 
 def label(slug):
-    return escape(LABELS.get(slug, GROUPS[slug]["name"]))
+    return escape(display(LABELS.get(slug, GROUPS[slug]["name"])))
 
 
 def icon(key, size=18):
@@ -224,7 +215,7 @@ def card(slug, aliases, lazy):
         price = retail.money(value, multiple)
     return f'''          <a class="card" id="{slug}" href="{group_path(slug)}" data-sections="{' '.join(MEMBERSHIP[slug])}" data-example="{selected}" data-terms="{escape(' '.join(names))}">
             {photo(slug, lazy=lazy)}
-            <span class="item"><b>{label(slug)}</b><span class="sample">{escape(sample)}</span>{price}</span>
+            <span class="item"><b>{label(slug)}</b><span class="sample">{escape(display(sample))}</span>{price}</span>
             <span class="go">{icon("arrow")}</span>
           </a>'''
 
@@ -234,13 +225,14 @@ def section_link(root, department):
             f'{DEPARTMENTS[department]}</a>')
 
 
-def menu(slug, root):
+def menu(slug, root, *, mobile=False):
     """Одни и те же обычные ссылки в каталоге и на страницах цен."""
     current = MEMBERSHIP[slug][0] if slug else ""
     rows = []
     for key, name in DEPARTMENTS.items():
         expanded = " open" if key == current else ""
-        rows.append(f'          <details class="section" name="department" id="row-{key}"{expanded}>')
+        attributes = 'name="mobile-section"' if mobile else f'name="department" id="row-{key}"'
+        rows.append(f'          <details class="section" {attributes}{expanded}>')
         rows.append(f'            <summary class="dept" data-expand="{key}">'
                     f'{icon(key, 19)}<span>{name}</span>{icon("down", 16)}</summary>')
         rows.append('            <div class="children">')
@@ -255,8 +247,43 @@ def menu(slug, root):
     return "\n".join(rows)
 
 
+def layout(root="", *, home=False, privacy=False):
+    """Общая навигация, настройки аналитики и ссылки для страниц на обоих уровнях."""
+    options = "\n".join(f'<option value="{key}">{text}</option>'
+                        for key, text in {"": "Все разделы", **DEPARTMENTS}.items())
+    fields = dict(root=root, version=VERSION, options=options,
+                  address="#contacts" if home else root + "index.html#contacts",
+                  search_icon=icon("search", 21), clear_icon=icon("clear", 17),
+                  filter_icon=icon("filter", 17), down_icon=icon("down", 15),
+                  privacy_link="" if privacy else f'<a class="privacy-link" href="{root}privacy.html">Конфиденциальность</a>')
+    fields.update({key: escape(url) for key, url in CONTACTS.items()})
+    fields.update({"ico_" + name: icon(name, 20) for name in ICONS})
+    for part in ("header", "footer"):
+        fields[part] = Template((DATA / (part + ".html")).read_text()).substitute(fields).strip()
+    fields["site_assets"] = (f'<link rel="stylesheet" href="{root}shared.css?v={VERSION}" />\n    '
+                             f'<script src="{root}shared.js?v={VERSION}" defer></script>')
+    fields["analytics"] = (DATA / "analytics.html").read_text().replace('href="privacy.html"', f'href="{root}privacy.html"')
+    return fields
+
+
+def mobile_menu():
+    return ('<nav class="mobile-sections" aria-label="Разделы каталога">\n'
+            + menu("", "", mobile=True) + '\n        </nav>')
+
+
+def landing():
+    popular = [MOTOR, "brake-pads-discs", "accumulators", retail.COOLANT]
+    shortcuts = "\n".join(f'<a href="{group_path(key)}">{photo(key, lazy=True)}{label(key)}</a>'
+                          for key in popular)
+    sections = "\n".join(f'<a href="catalog.html?category={key}">{icon(key, 19)}{name}{icon("arrow", 20)}</a>'
+                         for key, name in DEPARTMENTS.items())
+    return Template((DATA / "home.html").read_text()).substitute(
+        layout(home=True), shortcuts=shortcuts, sections=sections, mobile_menu=mobile_menu())
+
+
 def listing(home):
     aliases = assortment_labels(home)
+    names = {name: display(name) for rows in PRICES.values() for name, *_ in rows if name != display(name)}
     cards = "\n".join(card(slug, aliases, i >= 6) for i, slug in enumerate(ORDER))
     return f'''        <section class="gridMain">
           <div class="title"><h1>Каталог автозапчастей</h1><span id="catalog-status" class="num" role="status">{len(GROUPS)} групп</span></div>
@@ -266,15 +293,17 @@ def listing(home):
             <button class="dark" id="search-all" type="button" hidden>Искать во всех разделах</button>
             <button class="dark" id="show-coolant" type="button" hidden>Все фасовки антифризов</button>
           </div>
+          {mobile_menu()}
           <div class="cards">
 {cards}
           </div>
           <p class="legend">Цены ориентировочные. Стоимость и наличие уточните перед поездкой.</p>
           <details class="tip" id="manufacturer-guides">
-            <summary>{icon("info")}Руководства ГАЗ, LADA и УАЗ{icon("down")}</summary>
+            <summary>{icon("info")}Руководства автозаводов{icon("down")}</summary>
             <ul>{manufacturer_sources(MANUFACTURER_LINKS)}</ul>
           </details>
         </section>
+      <script type="application/json" id="price-labels">{json_script(names)}</script>
       <script type="application/json" id="price-index">{json_script(PRICES)}</script>
       <script type="application/json" id="oil-index">{json_script(oil_index())}</script>'''
 
@@ -301,12 +330,12 @@ def guide(slug, root):
     if slug in MANUFACTURER_LINKS:
         extra = f'<ul>{manufacturer_sources([slug])}</ul>'
     elif slug in retail.OIL_PAGES | {retail.COOLANT, "accumulators", KIT_ADVICE}:
-        extra = f'<p><a href="{root}catalog.html#manufacturer-guides">Руководства ГАЗ, LADA и УАЗ</a></p>'
+        extra = f'<p><a href="{root}catalog.html#manufacturer-guides">Руководства автозаводов</a></p>'
     if slug == KIT_ADVICE:
-        extra += ('<p id="maintenance-vehicles">Для ВАЗ и LADA, ГАЗели и УАЗ проверим фильтры по двигателю и году выпуска. '
+        extra += ('<p id="maintenance-vehicles">Проверим фильтры по двигателю и году выпуска. '
                   'Масло, тормозные колодки и охлаждающую жидкость подбираем по перечню работ.</p>')
     if slug == "accumulators":
-        extra += ('<p id="battery-specs">Для ВАЗ и LADA, ГАЗели или УАЗ сверьте расположение клемм, '
+        extra += ('<p id="battery-specs">Сверьте расположение клемм, '
                   'ёмкость в А·ч и пусковой ток. Измерьте длину, ширину и высоту корпуса.</p>')
     if slug == "braking-system":
         extra += "<p>Если нужна тормозная жидкость, уточните спецификацию из руководства автомобиля.</p>"
@@ -322,7 +351,7 @@ def guide(slug, root):
 def selection(slug):
     lines = []
     for text in GROUPS[slug]["selection"]:
-        line = escape(text)
+        line = escape(display(text))
         if slug == "brake-pads-discs":
             for prefix in ("Для дисков", "Для колодок"):
                 if line.startswith(prefix):
@@ -333,8 +362,8 @@ def selection(slug):
 
 def detail(slug, root):
     department = MEMBERSHIP[slug][0]
-    heading = {KIT_ADVICE: "Комплект для ТО ВАЗ, ГАЗ и УАЗ",
-               "accumulators": "Аккумуляторы для ВАЗ, ГАЗ и УАЗ"}.get(slug, label(slug))
+    heading = {KIT_ADVICE: "Комплект для ТО отечественных автомобилей",
+               "accumulators": "Аккумуляторы для отечественных автомобилей"}.get(slug, label(slug))
     return f'''        <nav class="crumbs" aria-label="Путь к группе">
           <a data-catalog-return href="{root}catalog.html#{slug}"><span>Весь каталог</span></a>
           {icon("right", 14)}
@@ -344,7 +373,7 @@ def detail(slug, root):
           <figure>{photo(slug, root)}</figure>
           <div class="copy">
             <h1>{heading}</h1>
-            <p class="intro">{escape(GROUPS[slug]["intro"])}</p>
+            <p class="intro">{escape(display(GROUPS[slug]["intro"]))}</p>
             <section id="selection-advice" class="advice">
               <h2>Что уточнить при подборе</h2>
               <p>{selection(slug)}</p>
@@ -358,7 +387,7 @@ def detail(slug, root):
 {guide(slug, root)}'''
 
 
-def page(slug, home, contacts):
+def page(slug, home):
     index = not slug
     path = "catalog.html" if index else group_path(slug)
     root = "../" if path.startswith("catalog/") else ""
@@ -386,18 +415,13 @@ def page(slug, home, contacts):
         {"@type": "ListItem", "position": i, "name": item, "item": BASE + url}
         for i, (item, url) in enumerate(crumbs, 1)
     ]}
-    options = "\n".join(f'<option value="{key}">{text}</option>'
-                        for key, text in {"": "Все разделы", **DEPARTMENTS}.items())
     return TEMPLATE.substitute(
-        slug=slug, view="home" if index else "product", root=root, version=VERSION, scripts=scripts,
+        layout(root), slug=slug, view="home" if index else "product", scripts=scripts,
         name=escape(name), title=escape(title), meta=escape(meta), canonical=BASE + path, schema=json_script(schema),
-        search_icon=icon("search", 21), clear_icon=icon("clear", 17), filter_icon=icon("filter", 17),
-        down_icon=icon("down", 15), pin_icon=icon("pin", 20), options=options, contacts=contacts,
         view_class="overview" if index else "detail-view", menu=menu(slug, root), count=len(GROUPS),
         menu_icon=icon("menu", 19), grid_icon=icon("grid", 19), close_icon=icon("clear", 22),
         trail='<a href="catalog.html">Весь каталог</a>' if index else section_link(root, MEMBERSHIP[slug][0]),
         content=listing(home) if index else detail(slug, root),
-        analytics=(DATA / "analytics.html").read_text().replace('href="privacy.html"', f'href="{root}privacy.html"'),
     )
 
 
@@ -416,22 +440,14 @@ def build():
             raise ValueError(f"Отсутствует иллюстрация для {slug}")
         if any(other not in GROUPS or other == slug for other in group["related"]):
             raise ValueError(f"Проверьте связи группы {slug}")
-    home = (SITE / "index.html").read_text()
-    header = HEADER.search(home)[0].replace('href="#"', 'href="index.html"').replace('href="#', 'href="index.html#')
-    footer = FOOTER.search(home)[0].replace('href="#contacts"', 'href="index.html#contacts"')
-    privacy = SITE / "privacy.html"
-    privacy_footer = footer.replace('href="privacy.html">Конфиденциальность', 'href="index.html">На главную')
-    privacy.write_text(with_layout(privacy.read_text(), header, privacy_footer))
-    actions = home.split('<nav class="mobile-contact-bar"', 1)[1].split('</nav>', 1)[0]
-    phone = re.search(r'href="(tel:[^"]+)"', actions)[1]
-    messenger = re.search(r'href="(https://max\.ru/[^"]+)"', actions)[1]
-    contacts = (f'<a class="call" href="{phone}">{icon("phone")}Позвонить</a>'
-                f'<a class="max" href="{escape(messenger)}" target="_blank" rel="noopener">'
-                f'{icon("chat")}<span>Написать в </span>MAX</a>')
+    home = landing()
+    privacy = Template((DATA / "privacy.html").read_text()).substitute(layout(privacy=True))
+    (SITE / "index.html").write_text(home)
+    (SITE / "privacy.html").write_text(privacy)
     (SITE / "catalog").mkdir(exist_ok=True)
-    (SITE / "catalog.html").write_text(page("", home, contacts))
+    (SITE / "catalog.html").write_text(page("", home))
     for slug in GROUPS:
-        (SITE / group_path(slug)).write_text(page(slug, home, contacts))
+        (SITE / group_path(slug)).write_text(page(slug, home))
     sitemap = SITE / "sitemap.xml"
     sitemap.write_text(replace_block(sitemap.read_text(), "groups",
         "\n".join(f"  <url><loc>{BASE}{group_path(slug)}</loc></url>"

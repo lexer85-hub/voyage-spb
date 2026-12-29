@@ -2,6 +2,7 @@
 import json
 import re
 from html import escape, unescape
+from factories import display
 from pathlib import Path
 
 DATA = Path(__file__).parent / 'catalog'
@@ -109,7 +110,7 @@ def money(price, variants=True):
 
 
 def line(index, name, price, variants=True):
-    return f'<div data-price-index="{index}"><span>{escape(name)}</span>{money(price, variants)}</div>'
+    return f'<div data-price-index="{index}"><span>{escape(display(name))}</span>{money(price, variants)}</div>'
 
 
 def neat(kind):

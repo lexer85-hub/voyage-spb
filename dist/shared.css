@@ -2,7 +2,7 @@
 :root { --accent: #2cd0d5; --deep: #322040; --sea: #05757b; }
 .common { background: var(--deep); color: white; position: sticky; top: 0; z-index: 11; }
 .rail { background: #251830; }
-.rail .wrap, .open, .where, .console, .vmax, .vcat { display: flex; align-items: center; }
+.rail .wrap, .open, .where, .console, .vmax { display: flex; align-items: center; }
 .rail .wrap { min-height: 39px; font-size: 13px; gap: 26px; }
 .open { gap: 9px; font-weight: 800; color: #fff; white-space: nowrap; }
 .open i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
@@ -14,19 +14,17 @@
 .console { gap: 20px; min-height: 83px; }
 .vlogo { width: 184px; flex-shrink: 0; margin-right: 7px; }
 .vlogo img { width: 100%; height: auto; }
-.vcat, .vmax { justify-content: center; gap: 9px; font-size: 15px; font-weight: 800; white-space: nowrap; height: 47px; border-radius: 11px; }
-.vcat { background: var(--accent); color: #152832; padding: 0 21px; }
+.vmax { justify-content: center; gap: 9px; font-size: 15px; font-weight: 800; white-space: nowrap; height: 47px; border-radius: 11px; }
 .vmax { background: #ffffff0b; border: 1px solid #ffffff52; padding: 0 18px; }
 .vmax:hover { background: #ffffff21; }
 .common #searchBox { height: 47px; min-width: 0; margin: 0; order: 0; }
 .common #searchBox:focus-within { box-shadow: 0 0 0 2px var(--deep),0 0 0 4px var(--accent); }
 .common #searchBox input::placeholder { color: #645b70; }
 .common #searchBox .filter { flex-shrink: 0; max-width: 48%; }
-.vcat:hover { background: #75e4e6; }
 @media (max-width:1190px) {
   .console { gap: 13px; }
   .vlogo { width: 158px; }
-  .vcat, .vmax { padding-inline: 15px; }
+  .vmax { padding-inline: 15px; }
   .console #searchBox .filter span, .console #searchBox .filter svg:nth-of-type(2) { display: none; }
 }
 @media (max-width:990px) {
@@ -34,7 +32,6 @@
   .console { gap: 10px; }
   .vmax { padding: 0 12px; }
   .vmax svg { display: none; }
-  .vcat { padding-inline: 12px; }
   .rail .wrap { gap: 15px; }
   .where span { display: none; }
 }
@@ -43,8 +40,6 @@
   .vlogo { width: 161px; }
   .vmax { display: none; }
   .console { padding-block: 12px; display: grid; grid-template-columns: 1fr auto auto; gap: 11px; min-height: auto; }
-  .vcat { height: 44px; }
-  .vcat { padding: 0 14px; font-size: 15px; }
   .common #searchBox { height: 46px; grid-column: 1/-1; width: 100%; padding-left: 12px; }
   .common #searchBox .filter { padding-inline: 14px; }
 }
@@ -61,14 +56,12 @@
   .rail .wrap { font-size: 11.5px; }
   .where { letter-spacing: -.02em; }
   .open b { font-size: 11px; }
-  .vcat { padding-inline: 12px; }
 }
 @media (max-width:370px) {
   .rail .wrap { font-size: 10.7px; }
   .open { gap: 5px; }
   .open b { font-size: 10.7px; padding-left: 5px; }
-  .vcat svg, .where svg { display: none; }
-  .vcat { font-size: 14px; }
+  .where svg { display: none; }
   .console { gap: 8px; }
 }
 html { scroll-padding-top: calc(122px + 10px); }
@@ -90,8 +83,6 @@ html { scroll-padding-top: calc(122px + 10px); }
 .common .numbers a+a:before { position: absolute; content: ""; height: 33px; width: 1px; left: 0; background: #ffffff30; }
 .common .console { gap: clamp(15px,1.7vw,28px); }
 .common .console .vlogo { margin-right: 0; }
-.common .console #searchBox { max-width: 446px; }
-.common .console { justify-content: space-between; }
 .common .console .filter span, .common .console .filter svg:nth-of-type(2) { display: none; }
 .common .console .filter { padding: 0 15px; }
 @media (min-width:861px) and (max-width:1240px) {
@@ -100,7 +91,6 @@ html { scroll-padding-top: calc(122px + 10px); }
   .common .numbers a { font-size: 14.5px; gap: 5px; }
   .common .console { gap: 15px; }
   .common .vlogo { width: 150px; }
-  .common .vcat { padding-inline: 15px; }
   .common .console .filter { padding: 0 11px; }
 }
 @media (min-width:861px) and (max-width:1090px) {
@@ -108,7 +98,6 @@ html { scroll-padding-top: calc(122px + 10px); }
   .common .vmax { padding-inline: 11px; }
   .common .vmax svg { display: none; }
   .common .vlogo { width: 133px; }
-  .common .vcat { padding: 0 12px; font-size: 14px; gap: 7px; }
   .common .console { gap: 10px; }
   .common .numbers a { font-size: 14px; }
   .common #searchBox input { font-size: 14px; }
@@ -118,7 +107,7 @@ html { scroll-padding-top: calc(122px + 10px); }
   body::before { content: ""; display: block; flex: 0 0 68px; }
   html { scroll-padding-top: 68px; }
   .common { position: fixed; inset: 0 0 auto; height: 68px; }
-  .common .rail, .common .numbers, .common .vcat, .common .vmax { display: none; }
+  .common .rail, .common .numbers, .common .vmax { display: none; }
   html .common .console { height: 100%; position: relative; display: flex; align-items: center; gap: 12px; padding: 0; min-height: 0; }
   .common .vlogo { display: flex; align-items: center; width: clamp(100px,31vw,150px); height: 44px; flex-shrink: 0; }
   html .common .console #searchBox { position: relative; flex: 1; width: auto; height: 46px; min-width: 0; max-width: none; padding-left: 10px; gap: 6px; border-radius: 11px; }

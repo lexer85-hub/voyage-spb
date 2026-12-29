@@ -273,13 +273,13 @@ def mobile_menu():
 
 
 def landing():
-    popular = [MOTOR, "brake-pads-discs", "accumulators", retail.COOLANT]
-    shortcuts = "\n".join(f'<a href="{group_path(key)}">{photo(key, lazy=True)}{label(key)}</a>'
-                          for key in popular)
-    sections = "\n".join(f'<a href="catalog.html?category={key}">{icon(key, 19)}{name}{icon("arrow", 20)}</a>'
-                         for key, name in DEPARTMENTS.items())
-    return Template((DATA / "home.html").read_text()).substitute(
-        layout(home=True), shortcuts=shortcuts, sections=sections, mobile_menu=mobile_menu())
+    # Ссылки на марки уже размещены над карточками разделов.
+    sections = "\n".join(
+        f'<a href="catalog.html?category={key}">{photo(SECTIONS[key]["overview"], lazy=True)}'
+        f'<span>{escape(name)}</span></a>'
+        for key, name in DEPARTMENTS.items() if key != "brands"
+    )
+    return Template((DATA / "home.html").read_text()).substitute(layout(home=True), sections=sections)
 
 
 def listing(home):

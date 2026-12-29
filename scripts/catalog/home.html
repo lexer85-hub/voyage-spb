@@ -28,7 +28,7 @@
     />
     <link rel="stylesheet" href="catalog.css?v=$version" />
     $site_assets
-    <link rel="stylesheet" href="home.css?v=$version" />
+    <link rel="stylesheet" href="home.css?v=${version}-sections" />
     <script src="analytics.js?v=20261122-catalog-group-names" defer></script>
     <script src="script.js?v=$version" defer></script>
     <script type="application/ld+json">
@@ -94,10 +94,10 @@
  </div>
 </nav>
 <section id="assortment" class="wrap vb">
- <div class="vtit"><h2 id="assortment-title">Каталог запчастей</h2><a href="catalog.html">Все группы $ico_arrow</a></div>
- <div id="shortcuts">$shortcuts</div>
- <div id="sections">$sections</div>
- $mobile_menu
+ <div class="vtit" id="shortcuts"><h2 id="assortment-title">Каталог запчастей</h2><a href="catalog.html">Все группы $ico_arrow</a></div>
+ <nav id="sections" aria-labelledby="assortment-title">
+$sections
+ </nav>
 </section>
       <!-- О магазине: описание, преимущества и отзывы Яндекса -->
       <section class="section advantages" id="advantages" aria-labelledby="advantages-title">
@@ -206,9 +206,23 @@
  <div class="lastlinks"><a class="vlink" href="$city"><span class="phone-detail">$ico_phone</span>+7 (812) 747-26-70</a><a class="vlink" href="$whatsapp" target="_blank" rel="noopener noreferrer"><span class="phone-detail">$ico_max</span>WhatsApp</a></div></div>
  <img class="store" loading="lazy" decoding="async" src="assets/storefront.jpg" alt="Вход в магазин Вояж-СПб на улице Маршала Говорова, 10">
 </div></section>
-<section class="wrap vb" id="requisites"><div class="vtit"><h2 id="requisites-title">Реквизиты</h2><a href="downloads/voyazh-spb-requisites.pdf" target="_blank" rel="noopener noreferrer">Скачать PDF $ico_arrow</a></div><details id="org"><summary><span>ООО «Вояж-СПб»</span><span class="desktop-org"> · данные организации и ЭДО</span></summary>
-<div class="requisites-group">
-              <h3 class="visually-hidden">Общие сведения</h3>
+      <section class="section requisites" id="requisites" aria-labelledby="requisites-title">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">ООО «ВОЯЖ-СПБ»</span>
+              <h2 id="requisites-title">Реквизиты организации</h2>
+            </div>
+            <a class="button button-primary" href="downloads/voyazh-spb-requisites.pdf?v=2" download="">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+              </svg>
+              Скачать реквизиты · PDF
+            </a>
+          </div>
+          <div class="requisites-grid" id="org">
+            <div class="requisites-group">
+              <h3>Общие сведения</h3>
               <dl>
                 <div>
                   <dt>Полное наименование</dt>
@@ -224,7 +238,7 @@
               </dl>
             </div>
             <div class="requisites-group">
-              <h3 class="visually-hidden">Банковские реквизиты</h3>
+              <h3>Банковские реквизиты</h3>
               <dl>
                 <div><dt>Получатель</dt><dd>ООО «ВОЯЖ-СПБ»</dd></div>
                 <div><dt>Банк</dt><dd>Северо-Западный банк ПАО Сбербанк</dd></div>
@@ -233,8 +247,9 @@
                 <div><dt>Корреспондентский счёт</dt><dd>30101810500000000653</dd></div>
               </dl>
             </div>
-          <div class="requisites-edo">
-            <h3 class="visually-hidden">Идентификаторы ЭДО</h3>
+          </div>
+          <div class="requisites-edo" id="edo">
+            <h3>Идентификаторы ЭДО</h3>
             <dl>
               <div>
                 <dt>СБИС <span>Для обмена документами</span></dt>
@@ -246,7 +261,8 @@
               </div>
             </dl>
           </div>
-</details></section>
+        </div>
+      </section>
 </main>
 
 <dialog id="parts-picker" aria-labelledby="pick-title">

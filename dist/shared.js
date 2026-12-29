@@ -1,6 +1,10 @@
 'use strict';
 
 (() => {
+  document.querySelectorAll('[data-year]').forEach(year => {
+    year.textContent = String(new Date().getFullYear());
+  });
+
   const header = document.querySelector('.common');
   const mobile = matchMedia('(max-width: 860px)');
   const form = document.getElementById('searchBox');

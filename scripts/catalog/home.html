@@ -99,18 +99,87 @@
  <div id="sections">$sections</div>
  $mobile_menu
 </section>
-<section class="vwhite" id="advantages"><div class="wrap vb split">
- <div class="story">
-  <div class="sup">О магазине</div>
-  <h2 id="advantages-title">Работаем в Петербурге<br><span>с 1999 года</span></h2>
-  <p><span class="desktop-detail">Поможем подобрать запчасти для ремонта и обслуживания. </span>Перед поездкой позвоните или пришлите фото детали, чтобы уточнить наличие.</p>
-  <a class="vlink reviews" href="$reviews" target="_blank" rel="noopener noreferrer" id="reviews"><span class="phone-detail">$ico_review</span>Отзывы на Яндекс Картах $ico_arrow</a>
- </div>
- <div class="vfacts" id="store-advantages">
-  <div><span class="phone-detail">$ico_parcel</span><b>В наличии и под заказ</b><p>Предложим оригинал или аналог, уточним цену и срок поставки.</p></div>
-  <div><span class="phone-detail">$ico_payment</span><b>Оплата удобным способом</b><p>Наличными, картой, по QR-коду или по счёту.</p></div>
- </div>
-</div></section>
+      <!-- О магазине: описание, преимущества и отзывы Яндекса -->
+      <section class="section advantages" id="advantages" aria-labelledby="advantages-title">
+        <div class="container advantages-grid">
+          <div class="about-left">
+            <div class="story">
+              <span class="eyebrow">О МАГАЗИНЕ</span>
+              <h2 id="advantages-title">25 лет на рынке<br />Санкт-Петербурга</h2>
+              <p>
+                ООО «Вояж-СПб» — это компания, реализующая автозапчасти для отечественных
+                автомобилей производства Ульяновского, Горьковского и Волжского автозаводов.
+                Организованная в 1999 году, компания является розничным продавцом как оригинальных
+                автозапчастей и расходных материалов, так и их аналогов, производимых ведущими
+                отечественными и зарубежными фирмами.
+              </p>
+              <p>
+                У нас ищут детали для планового обслуживания и срочного ремонта. Если вы не уверены,
+                какая запчасть подойдёт, поможем разобраться в вариантах и уточним наличие перед
+                поездкой.
+              </p>
+            </div>
+            <div class="advantages-disclosure">
+              <button
+                class="advantages-toggle"
+                type="button"
+                aria-expanded="true"
+                aria-controls="store-advantages"
+                hidden
+              >
+                <span>Наши преимущества</span
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="M12 5v14" />
+                </svg>
+              </button>
+              <div class="advantage-list" id="store-advantages">
+                <article>
+                  <h3>Оригиналы и аналоги</h3>
+                  <p>Варианты под ваш автомобиль и бюджет.</p>
+                </article>
+                <article>
+                  <h3>Популярное — в наличии</h3>
+                  <p>Востребованные детали держим на складе.</p>
+                </article>
+                <article>
+                  <h3>Поможем с выбором</h3>
+                  <p>Подскажем по телефону и в магазине.</p>
+                </article>
+                <article>
+                  <h3>Удобная оплата</h3>
+                  <p>Наличные, карта, QR-код и оплата по счёту.</p>
+                </article>
+                <article>
+                  <h3>Низкие цены и большой ассортимент</h3>
+                  <p>Варианты для планового и срочного ремонта.</p>
+                </article>
+                <article>
+                  <h3>Детали под заказ</h3>
+                  <p>Уточним возможность заказа и срок поставки нужной детали.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+          <section class="about-reviews" id="reviews" aria-label="Отзывы на Яндекс Картах">
+            <div class="reviews-widget">
+              <iframe
+                title="Отзывы о магазине Вояж-СПб на Яндекс Картах"
+                src="$reviews"
+                loading="eager"
+                referrerpolicy="strict-origin-when-cross-origin"
+              ></iframe>
+              <a
+                class="reviews-widget-attribution"
+                href="https://yandex.ru/maps/org/voyazh_spb/1118968046/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Вояж-СПб на карте Санкт-Петербурга — Яндекс Карты</a
+              >
+            </div>
+          </section>
+        </div>
+      </section>
 <section id="business" class="wrap vb"><div class="b2b split">
  <div class="supply">
   <div class="sup">СТО, автопаркам и организациям</div>

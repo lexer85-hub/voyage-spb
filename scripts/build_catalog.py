@@ -107,7 +107,7 @@ def search_preview(slug, group):
 
 ICONS = json.loads((DATA / "icons.json").read_text())
 TEMPLATE = Template((DATA / "group.html").read_text())
-VERSION = "store-20261229-1"
+VERSION = "store-20261229-2"
 MOTOR, GEAR = "motor-oils", "transmission-oils"
 GROUPS[KIT_ADVICE] = {
     "name": "Комплект для ТО",
@@ -255,7 +255,8 @@ def layout(root="", *, home=False, privacy=False):
                   address="#contacts" if home else root + "index.html#contacts",
                   search_icon=icon("search", 21), clear_icon=icon("clear", 17),
                   filter_icon=icon("filter", 17), down_icon=icon("down", 15),
-                  privacy_link="" if privacy else f'<a class="privacy-link" href="{root}privacy.html">Конфиденциальность</a>')
+                  privacy_link=('<a href="index.html">На главную</a>' if privacy else
+                                f'<a href="{root}privacy.html">Конфиденциальность</a>'))
     fields.update({key: escape(url) for key, url in CONTACTS.items()})
     fields.update({"ico_" + name: icon(name, 20) for name in ICONS})
     for part in ("header", "footer"):

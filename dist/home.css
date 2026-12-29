@@ -63,9 +63,6 @@
 .split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 8%; }
 .sup { font-size: 12px; text-transform: uppercase; color: var(--sea); letter-spacing: .12em; font-weight: 800; margin-bottom: 18px; }
 .split p { line-height: 1.65; color: #554962; margin-block: 19px; font-size: 17px; }
-.vfacts b { font-size: 22px; letter-spacing: -.02em; }
-.vfacts div+div { padding-top: 22px; border-top: 1px solid var(--edge); }
-.vfacts p { margin-block: 8px 18px; }
 .b2b { background: var(--deep); color: white; border-radius: 24px; padding: 50px; grid-template-columns: 1.4fr 1fr; }
 .b2b .sup, .req .vlink { color: #76e5e9; }
 .b2b p { color: #f0ebf4; margin-bottom: 0; }
@@ -147,7 +144,6 @@ dialog .vbtn { min-height: 46px; font-size: 14px; }
   #shortcuts a { display: grid; gap: 2px; align-content: start; padding: 12px; font-size: 14px; line-height: 1.26; }
   #shortcuts img { width: 100%; height: 92px; }
   #sections { display: block; margin-top: 14px; }
-  .vfacts b { font-size: 19px; }
   .b2b { padding: 24px 19px; border-radius: 18px; }
   .sup { margin-bottom: 13px; font-size: 11px; }
   .metros div { font-size: 14px; gap: 6px; }
@@ -233,22 +229,8 @@ dialog .vbtn { min-height: 46px; font-size: 14px; }
   #content .vlink, #requisites .vtit a, dialog button.close { min-height: 44px; }
   #content :is(.vbtn,.vlink):active { filter: brightness(.93); }
   .split p, .introtext p { text-wrap: pretty; }
-  #advantages, #contacts { background-color: white; }
-  #advantages { background-image: url(assets/section-traces.svg); background-position: right top; background-size: min(65%,315px) auto; background-repeat: no-repeat; position: relative; overflow: hidden; }
-  #advantages .wrap { padding-block: 31px 30px; gap: 25px; }
-  .story .sup, .visit .sup { font-size: 11px; letter-spacing: .13em; margin-bottom: 12px; }
-  .story h2 { font-size: clamp(23px,6.65vw,34px); line-height: 1.13; }
-  .story h2 span { color: var(--sea); }
-  .story p { font-size: 16px; margin-block: 14px 19px; line-height: 1.52; max-width: 45ch; }
-  #content .story .reviews { width: 100%; padding: 12px 14px; min-height: 54px; gap: 11px; border: 1px solid #bee6e7; border-radius: 13px; font-size: clamp(13px,3.8vw,16px); color: #075b62; letter-spacing: -.012em; background: #ecfafa; }
-  .reviews .phone-detail svg { height: 24px; width: 24px; stroke-width: 1.6; }
-  .reviews>svg { margin-left: auto; transform: rotate(-45deg); width: 19px; flex-shrink: 0; }
-  .vfacts>div { display: grid; grid-template-columns: 24px 1fr; gap: 4px 13px; align-items: start; }
-  .vfacts>div+div { padding-top: 17px; margin-top: 17px; }
-  .vfacts .phone-detail { grid-row: 1/3; }
-  .vfacts .phone-detail svg { height: 23px; width: 23px; stroke-width: 1.65; }
-  .vfacts b { font-size: clamp(16px,4.35vw,19px); letter-spacing: -.022em; line-height: 1.34; }
-  .vfacts p { margin: 0; line-height: 1.46; font-size: 15px; max-width: 44ch; }
+  #contacts { background-color: white; }
+  .visit .sup { font-size: 11px; letter-spacing: .13em; margin-bottom: 12px; }
   #business { padding-block: 24px; }
   .b2b { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: relative; overflow: hidden; padding: 24px 21px 12px; border-radius: 19px; }
   .b2b:before { content: ""; position: absolute; inset: 0; pointer-events: none; background: url(assets/section-traces.svg) right top/175px auto no-repeat; filter: brightness(2.8); opacity: .48; mask-image: linear-gradient(to left,#000,transparent 35%); }
@@ -301,7 +283,6 @@ dialog .vbtn { min-height: 46px; font-size: 14px; }
   .makes .makesrow img { height: 42px; }
 }
 @media (max-width:359px) {
-  #content .story .reviews { gap: 8px; padding-inline: 10px; }
   .b2b { padding-inline: 16px; }
   .introtext h1 { font-size: 8.25vw; }
   .introtext .vbtn { gap: 5px; }
@@ -311,11 +292,183 @@ dialog .vbtn { min-height: 46px; font-size: 14px; }
   .lastlinks .phone-detail svg { width: 15px; }
 }
 @media (min-width:560px) and (max-width:860px) {
-  #content .story .reviews { max-width: 360px; }
-  .vfacts { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  .vfacts>div+div { border: 0; margin: 0; padding: 0; }
   .b2b { padding: 28px 30px 16px; }
   .req .vbtn { max-width: 340px; }
+}
+
+/* О магазине. Ширина колонок и типографика прежнего блока относятся только к нему. */
+.advantages {
+  --ink: #302639;
+  --muted: #6b6473;
+  --line: #ded9e4;
+  --purple: #634583;
+  --accent: #26cad3;
+  color: var(--ink);
+  font: 400 16px/1.65 Manrope, Arial, sans-serif;
+  font-variant-numeric: normal;
+  padding: 80px 0;
+  background: #fff;
+  border-block: 1px solid var(--line);
+}
+.advantages-grid {
+  display: grid;
+  width: min(1240px, calc(100% - 96px));
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(36px, 5vw, 80px);
+  align-items: stretch;
+}
+.about-left, .about-reviews { min-width: 0; }
+.about-reviews { display: flex; align-self: stretch; }
+.advantages .eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+.advantages h2 {
+  font-size: clamp(30px, 3.3vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -1.7px;
+  margin: 0 0 25px;
+  font-weight: 800;
+  text-wrap: balance;
+}
+.about-left .story > p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.85;
+  text-align: justify;
+}
+.about-left .story > p + p { margin-top: 18px; }
+.about-left .advantage-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
+  margin-top: 36px;
+}
+.advantage-list h3 {
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: -0.2px;
+  margin: 0 0 6px;
+}
+.advantage-list p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+}
+.reviews-widget {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  min-height: 560px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 16px 50px #35244314;
+}
+.reviews-widget iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+}
+.reviews-widget-attribution {
+  position: absolute;
+  bottom: 8px;
+  left: 16px;
+  right: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  color: #b3b3b3;
+  font-size: 10px;
+  line-height: 14px;
+}
+.reviews-widget-attribution:focus-visible { outline: 3px solid #087780; outline-offset: 5px; }
+@media (max-width: 1100px) {
+  .advantages-grid { width: calc(100% - 56px); }
+}
+@media (max-width: 960px) {
+  .advantages-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-reviews { max-width: 760px; width: 100%; margin-inline: auto; }
+  .reviews-widget { flex: none; height: 540px; min-height: 540px; }
+}
+@media (max-width: 800px) {
+  .advantages { padding: 60px 0; }
+  .advantages-grid { width: calc(100% - 40px); }
+  .advantages .eyebrow { font-size: 11px; }
+}
+@media (max-width: 540px) {
+  .advantages h2 { font-size: 32px; letter-spacing: -1.2px; }
+  .about-left .story > p { text-align: left; }
+  .reviews-widget { height: 520px; min-height: 520px; }
+}
+@media (max-width: 360px) {
+  .advantages-grid { width: max(300px, calc(100% - 16px)); max-width: 100%; }
+}
+.advantages-toggle[hidden],
+.about-left .advantage-list[hidden] {
+  display: none;
+}
+@media (max-width: 800px) {
+  .advantages-disclosure {
+    margin-top: 28px;
+    border: 1px solid #ded4e8;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fcfbfe;
+  }
+  .advantages-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 20px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+  }
+  .advantages-toggle svg {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    padding: 5px;
+    background: var(--purple);
+    border-radius: 50%;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+  .advantages-toggle[aria-expanded="true"] svg path:last-child {
+    display: none;
+  }
+  #advantages .advantages-toggle:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -4px;
+  }
+  .about-left .advantages-disclosure .advantage-list {
+    grid-template-columns: 1fr;
+    margin: 0;
+    padding: 0 20px 22px;
+    gap: 20px;
+  }
 }
 
 /* Реквизиты, помощь в подборе и политика конфиденциальности */
@@ -335,7 +488,7 @@ dialog .vbtn { min-height: 46px; font-size: 14px; }
 #parts-picker details[open] summary::after { content: "−"; }
 #parts-picker ul { margin: 0 0 12px; padding: 0; list-style: none; }
 #parts-picker li a { display: block; padding-block: 11px; color: var(--sea); }
-#parts-picker li a:hover, .req p a:hover, .lastlinks a:hover, .reviews:hover { text-decoration: underline; }
+#parts-picker li a:hover, .req p a:hover, .lastlinks a:hover { text-decoration: underline; }
 #parts-picker a[href="#catalog-help"]::after { content: " · уточнить"; font-size: 13px; }
 body:has(#parts-picker[open]) { overflow: hidden; }
 @media (max-width: 460px) {

@@ -1,5 +1,30 @@
 'use strict';
 
+const COMPACT_STORE_QUERY = "(max-width: 800px)";
+
+/** На телефоне преимущества свёрнуты, на компьютере видны все шесть. */
+function initAdvantages() {
+  const toggle = document.querySelector(".advantages-toggle");
+  const content = document.querySelector("#store-advantages");
+  if (!toggle || !content) return;
+
+  const compact = window.matchMedia(COMPACT_STORE_QUERY);
+  let expanded = false;
+
+  function sync() {
+    toggle.hidden = !compact.matches;
+    content.hidden = compact.matches && !expanded;
+    toggle.setAttribute("aria-expanded", String(!content.hidden));
+  }
+
+  toggle.addEventListener("click", () => {
+    expanded = !expanded;
+    sync();
+  });
+  compact.addEventListener("change", sync);
+  sync();
+}
+
 /** Текст ID остаётся доступным для выделения и без доступа к буферу обмена. */
 function initEdoCopy() {
   if (!navigator.clipboard?.writeText) return;
@@ -33,6 +58,7 @@ function initEdoCopy() {
   }
 }
 
+initAdvantages();
 initEdoCopy();
 
 (() => {

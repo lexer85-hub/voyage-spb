@@ -306,19 +306,22 @@ details[open] > summary svg:last-child { transform: rotate(180deg); }
   font-size: 16px;
 }
 .variants > div + div { border-top: 1px solid #efecf2; }
-.pricetable .variants > div:hover { background: #f6fcfb; }
 .variants > div > span { overflow-wrap: anywhere; }
 .variants > div > .money { font-size: 18px; }
-.variants > div.picked, .matrix td.picked { background: var(--pale); }
-.variants > div.picked { box-shadow: inset 4px 0 var(--teal); }
-.matrix td.picked { box-shadow: inset 0 0 0 2px var(--teal); }
+/* Поиск, касание и наведение выделяют строку целиком без сдвига цены. */
+.pricetable { --row-highlight: #e8fafa; }
+.pricetable .picked { background: var(--row-highlight); }
+@media (hover: hover) {
+  .pricetable:not(:has(.picked)) :is(.variants > div, .matrix tbody tr):hover {
+    background: var(--row-highlight);
+  }
+}
 .tip { margin: 22px 0 0; overflow: hidden; }
 .tip summary svg:first-child { color: var(--teal); }
 .tip p { max-width: 74ch; line-height: 1.55; padding: 5px 22px 21px; color: #554b62; }
 .blank { margin: 22px 0; }
 
 /* Фасовки масел и охлаждающих жидкостей */
-.matrix tbody tr:hover { background: #e8fafa; }
 .mobileMatrix .grade {
   display: grid;
   grid-template-columns: 38% minmax(0, 1fr);
@@ -545,9 +548,6 @@ details[open] > summary svg:last-child { transform: rotate(180deg); }
 .tip ul { padding: 0 25px 0 40px; }
 .tip li { margin-bottom: 12px; }
 .tip a, .note a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
-.variants > div.picked { box-shadow: inset 4px 0 var(--teal); color: var(--teal); font-weight: 800; }
-.grade .variants > div.picked { padding-inline-start: 12px; }
-.picked .money { color: var(--teal); }
 #searchBox .find { min-height: 44px; }
 @media (max-width: 760px) {
   .tip ul { padding-inline: 30px 14px; }

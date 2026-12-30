@@ -60,7 +60,38 @@ form.addEventListener('submit', event => {
   location.assign(url.href);
 });
 
+const priceTable = document.getElementById('retail-prices');
+let highlightedRow;
+let highlightTimer;
+
+function clearHighlight() {
+  clearTimeout(highlightTimer);
+  highlightedRow?.classList.remove('picked');
+  highlightedRow = null;
+}
+
+function highlightRow(row) {
+  clearHighlight();
+  highlightedRow = row;
+  row.classList.add('picked');
+  highlightTimer = setTimeout(clearHighlight, 3000);
+}
+
+// На компьютере после первого движения в таблице работает обычное наведение.
+// На сенсорном экране даём такую же краткую подсветку только после касания.
+priceTable.addEventListener('pointermove', event => {
+  if (highlightedRow && event.pointerType === 'mouse') clearHighlight();
+});
+document.addEventListener('pointerdown', clearHighlight);
+priceTable.addEventListener('pointerup', event => {
+  if (event.pointerType === 'mouse') return;
+  const row = event.target.closest('.variants > div, .matrix tbody tr');
+  if (row) highlightRow(row);
+});
+window.addEventListener('pagehide', clearHighlight);
+
 function openSelection() {
+  clearHighlight();
   const fragment = location.hash.slice(1);
   // Сохранённые ссылки на прежнюю общую таблицу масел.
   if (document.body.dataset.slug === 'oils-coolant-brake-fluid') {
@@ -82,16 +113,15 @@ function openSelection() {
   }
   const found = /^price-(\d+)$/.exec(fragment);
   if (!found) return;
-  const rows = [...document.querySelectorAll('[data-price-index="' + found[1] + '"]')];
-  if (!rows.length) return;
-  // У антифризов ссылка из поиска только прокручивает страницу до нужной фасовки.
-  if (document.body.dataset.slug !== 'antifreeze-and-coolant') {
-    document.querySelectorAll('.picked').forEach(node => node.classList.remove('picked'));
-    rows.forEach(row => row.classList.add('picked'));
-  }
-  const visible = rows.find(row => row.getClientRects().length);
-  if (visible && visible.getBoundingClientRect().bottom > innerHeight - 80) {
-    visible.scrollIntoView({block: 'center'});
+  const cells = priceTable.querySelectorAll('[data-price-index="' + found[1] + '"]');
+  const visible = [...cells].find(cell => cell.getClientRects().length);
+  if (!visible) return;
+  const row = visible.closest('tr') || visible;
+  highlightRow(row);
+  const rect = row.getBoundingClientRect();
+  const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  if (rect.top < top || rect.bottom > innerHeight - 80) {
+    row.scrollIntoView({block: 'center'});
   }
 }
 window.addEventListener('hashchange', openSelection);

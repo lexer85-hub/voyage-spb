@@ -88,10 +88,31 @@ initEdoCopy();
     window.addEventListener('hashchange', () => { if (location.hash === '#catalog-help') open(); });
   }
 
+  // Оставляем размеры виджетов и прямые ссылки, откладываем сетевые запросы.
+  const widgets = document.querySelectorAll('iframe[data-src]');
+  function loadWidget(frame) {
+    if (!frame.dataset.src) return;
+    frame.src = frame.dataset.src;
+    delete frame.dataset.src;
+  }
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        loadWidget(entry.target);
+      }
+    }, {rootMargin: '360px 0px'});
+    widgets.forEach(widget => observer.observe(widget));
+  } else {
+    widgets.forEach(loadWidget);
+  }
+
   const map = document.querySelector('.address-map');
   const frame = map.querySelector('iframe');
   const button = map.querySelector('.map-switch');
   function activate(on) {
+    if (on) loadWidget(frame);
     frame.inert = !on;
     map.classList.toggle('using-map', on);
     button.setAttribute('aria-pressed', String(on));

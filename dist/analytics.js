@@ -90,6 +90,7 @@ function initAnalyticsConsent(counterId = VOYAGE_METRIKA_ID) {
 
   function applyChoice(choice) {
     allowed = choice === "accepted";
+    if (!allowed) clearTimeout(emptyTimer);
     if (allowed) startAnalytics();
     else if (initialized) {
       window.ym(counterId, "destruct");
@@ -125,15 +126,41 @@ function initAnalyticsConsent(counterId = VOYAGE_METRIKA_ID) {
     });
   });
 
+  // Общие параметры визита. Цель каталога по-прежнему передаёт группу и адрес.
   window.addEventListener("click", (event) => {
-    if (!allowed || !initialized || !document.documentElement.classList.contains("catalog-root")) return;
-    const phone = event.target.closest('a[href^="tel:"]');
-    if (!phone) return;
-    window.ym(counterId, "reachGoal", "catalog_phone_click", {
-      "Страница каталога": {
+    if (!allowed || !initialized) return;
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+    if (link.matches(".visit a")) {
+      window.ym(counterId, "params", {"Построить маршрут": "Контакты"});
+      return;
+    }
+    if (link.protocol !== "tel:") return;
+    const place = link.closest("header") ? "Шапка" :
+      link.closest(".mobile-contact-bar") ? "Панель телефона" :
+      link.closest("footer") ? "Подвал" :
+      link.closest("dialog") ? "Подбор" : "Контакты";
+    const line = link.href.startsWith("tel:+7812") ? "Городской" : "Мобильный";
+    const details = {"Кнопка звонка": {[place]: line}};
+    if (document.documentElement.classList.contains("catalog-root")) {
+      details["Страница каталога"] = {
         [location.pathname]: document.documentElement.dataset.catalogGroup,
-      },
-    });
+      };
+      window.ym(counterId, "reachGoal", "catalog_phone_click", details);
+    } else {
+      window.ym(counterId, "params", details);
+    }
+  });
+
+  // Не передаём в параметры текст, введённый покупателем. Не считаем набор по буквам.
+  let emptyTimer;
+  document.addEventListener("catalog:results", ({detail}) => {
+    clearTimeout(emptyTimer);
+    if (!allowed || !detail.hasQuery || detail.count) return;
+    const section = document.querySelector("#category").selectedOptions[0].textContent;
+    emptyTimer = setTimeout(() => {
+      if (allowed && initialized) window.ym(counterId, "params", {"Поиск без результатов": section});
+    }, 1400);
   });
 
   // Смена выбора в другой вкладке останавливает счётчик и здесь.

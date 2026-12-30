@@ -39,6 +39,7 @@ function page({ value = null, id = 12345, storageBlocked = false, catalog = true
   const reject = element("#analytics-reject");
   const settings = element(".analytics-settings");
   const document = {
+    addEventListener(name, fn) { events[name] = fn; },
     querySelector: (name) => elements.get(name) || null,
     querySelectorAll: () => [settings],
     createElement: () => element(`script-${scripts.length}`),
@@ -64,6 +65,7 @@ function page({ value = null, id = 12345, storageBlocked = false, catalog = true
   // Первый запуск без разметки; затем вызываем ту же функцию с тестовым номером.
   const context = vm.createContext({
     window,
+    setTimeout, clearTimeout,
     localStorage,
     location: { pathname: "/catalog/brake-pads-discs.html" },
     document: {
@@ -83,7 +85,8 @@ function page({ value = null, id = 12345, storageBlocked = false, catalog = true
     scripts,
     calls,
     clickPhone(phone = true) {
-      events.click({ target: { closest: () => phone ? {} : null } });
+      const link = { href: "tel:+78127472670", protocol: "tel:", matches: () => false, closest: s => s === "header" };
+      events.click({ target: { closest: () => phone ? link : null } });
     },
     stored: () => stored,
     focused: () => focused,
@@ -172,6 +175,7 @@ p.clickPhone();
 assert.equal(p.calls.at(-1)[1], "reachGoal");
 assert.equal(p.calls.at(-1)[2], "catalog_phone_click");
 assert.equal(p.calls.at(-1)[3]["Страница каталога"]["/catalog/brake-pads-discs.html"], "Тормозные колодки и диски");
+assert.equal(p.calls.at(-1)[3]["Кнопка звонка"]["Шапка"], "Городской");
 p.reject.click();
 const afterReject = p.calls.length;
 p.clickPhone();
@@ -179,5 +183,7 @@ assert.equal(p.calls.length, afterReject, "После отзыва соглас�
 p = page({ value: saved("accepted"), catalog: false });
 p.load();
 p.clickPhone();
-assert.equal(p.calls.length, 1, "Главная не попадает в отчёт каталога");
+assert.equal(p.calls.length, 2);
+assert.equal(p.calls.at(-1)[1], "params", "Главная не попадает в цель каталога");
+assert.equal(p.calls.at(-1)[2]["Кнопка звонка"]["Шапка"], "Городской");
 console.log("OK: телефонная цель с адресом страницы, согласие и фильтр каталога");

@@ -183,16 +183,18 @@ node scripts/check_analytics.cjs
 ```sh
 python3 scripts/check_site.py
 python3 scripts/check_prices.py
+python3 scripts/check_seo.py
 ```
 
 Проверка на стандартной библиотеке Python ищет отсутствующие локальные файлы,
 битые якоря, повторные ID, неверные ARIA-ссылки, изображения без `alt`, iframe
 без названия и ошибки JSON-LD. Она не заменяет браузерную проверку.
 
-Для проверки поиска по всему прайсу масел и синтаксиса скриптов нужен Node.js.
+Проверка SEO сверяет карту сайта, основные адреса, заголовки, описания, картинки для публикации ссылок и переходы между группами. Для проверки поиска по маркам, моделям и фасовкам и синтаксиса скриптов нужен Node.js.
 
 ```sh
 node scripts/check_oil_search.cjs
+node scripts/check_catalog_search.cjs
 node --check dist/script.js
 node --check dist/shared.js
 node --check dist/catalog-menu.js

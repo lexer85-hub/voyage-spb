@@ -3,13 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Вояж-СПб — автозапчасти ВАЗ, ГАЗ, УАЗ круглосуточно в СПб</title>
+    <title>Автозапчасти 24 часа в СПб для ВАЗ, ГАЗ и УАЗ | Вояж-СПб</title>
     <meta
       name="description"
-      content="Автозапчасти для ВАЗ, ГАЗ и УАЗ, автотовары и аксессуары в Санкт-Петербурге. Круглосуточно, в наличии и под заказ. Поможем подобрать деталь и уточнить наличие. Маршала Говорова, 10."
+      content="Запчасти для ВАЗ, ГАЗ и УАЗ, масла и расходники для ТО в Санкт-Петербурге. Подбор по модели и VIN, цены в каталоге. Маршала Говорова, 10. Открыто 24/7."
     />
     <meta name="theme-color" content="#322040" />
     <link rel="canonical" href="https://xn----btbbq3bin3i.xn--p1ai/" />
+    <meta property="og:site_name" content="Вояж-СПб" />
+    <meta property="og:image" content="https://xn----btbbq3bin3i.xn--p1ai/assets/storefront.jpg" />
+    <meta property="og:image:alt" content="Вход в магазин Вояж-СПб на Маршала Говорова, 10" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:title" content="Вояж-СПб. За запчастями — в любое время" />
@@ -29,7 +32,7 @@
     <link rel="stylesheet" href="catalog.css?v=$version" />
     $site_assets
     <link rel="stylesheet" href="home.css?v=${version}-sections" />
-    <script src="analytics.js?v=20261122-catalog-group-names" defer></script>
+    <script src="analytics.js?v=$version" defer></script>
     <script src="script.js?v=$version" defer></script>
     <script type="application/ld+json">
       {
@@ -38,6 +41,7 @@
         "name": "Вояж-СПб",
         "legalName": "Общество с ограниченной ответственностью «ВОЯЖ-СПБ»",
         "url": "https://xn----btbbq3bin3i.xn--p1ai/",
+        "image": "https://xn----btbbq3bin3i.xn--p1ai/assets/storefront.jpg",
         "telephone": ["+7-812-747-26-70", "+7-965-774-51-12"],
         "email": "voyage-spb@mail.ru",
         "address": {
@@ -77,7 +81,7 @@
  <div class="wrap introbox">
   <div class="introtext">
    <h1 id="hero-title">За запчастями —<br>в любое <em>время.</em></h1>
-   <p>Запчасти для отечественных автомобилей.<br class="big"> Оригиналы и аналоги в наличии и под заказ.</p>
+   <p>Автозапчасти круглосуточно.<br> Санкт-Петербург, Маршала Говорова, 10.</p>
    <div class="quick">
     <a class="vbtn solid" href="catalog.html" id="pick" aria-haspopup="dialog" aria-controls="parts-picker">Подобрать деталь $ico_arrow</a>
     <a class="vbtn outline" href="#contacts">$ico_route Как добраться</a>
@@ -165,8 +169,7 @@ $sections
             <div class="reviews-widget">
               <iframe
                 title="Отзывы о магазине Вояж-СПб на Яндекс Картах"
-                src="$reviews"
-                loading="eager"
+                data-src="$reviews"
                 referrerpolicy="strict-origin-when-cross-origin"
               ></iframe>
               <a
@@ -194,11 +197,11 @@ $sections
 </div></section>
 <section id="contacts" class="vwhite"><div class="wrap vb split locationbox">
  <div class="visit"><div class="sup">Как добраться</div><h2 id="contacts-title">Маршала Говорова, 10</h2>
- <p>Санкт-Петербург · Открыто круглосуточно</p>
+ <p>Вход под козырьком с вывеской «Автозапчасти 24 часа». Перед ночной поездкой уточните наличие.</p>
  <a class="vbtn solid" href="$route" target="_blank" rel="noopener noreferrer">$ico_route Построить маршрут</a>
  </div>
  <div class="address-map">
-   <iframe class="ymap" src="$map_url" loading="lazy" allowfullscreen referrerpolicy="no-referrer" title="Вояж-СПб на Яндекс Картах, Маршала Говорова, 10" inert></iframe>
+   <iframe class="ymap" data-src="$map_url" allowfullscreen referrerpolicy="no-referrer" title="Вояж-СПб на Яндекс Картах, Маршала Говорова, 10" inert></iframe>
    <button class="map-switch" type="button" aria-pressed="false"><span>Управлять картой</span></button>
  </div>
  <div class="walk">

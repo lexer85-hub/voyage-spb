@@ -8,7 +8,7 @@ from pathlib import Path
 from string import Template
 
 import retail
-from factories import display
+from factories import GENITIVE, display
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "dist"
@@ -76,46 +76,32 @@ def manufacturer_sources(slugs):
 
 
 def search_preview(slug, group):
-    """Заголовок и описание основаны на открытых ценах этой страницы."""
-    names = {
-        "gaz-parts": "Запчасти для ГАЗели и ГАЗ",
-        "vaz-parts": "Запчасти ВАЗ и LADA",
-        "uaz-parts": "Запчасти УАЗ",
-        "automotive-chemicals": "Незамерзайка и автохимия",
-        "heater-cores": "Радиаторы печки",
-        "cylinder-heads": "Головки блока цилиндров (ГБЦ)",
-        "clutch-components": "Комплекты и диски сцепления",
-    }
-    label = names.get(slug, group.get("page_heading", group["name"]))
-    rows = retail.prices_for(slug)
-    if slug == retail.COOLANT:
-        return ("Антифриз G11, G12, G12+, G13 и тосол в СПб — цены | Вояж-СПб",
-                "Сравните цены на антифриз и тосол по классу и массе канистры. Подбор охлаждающей жидкости для ВАЗ, ГАЗ и УАЗ. Маршала Говорова, 10, круглосуточно.")
+    """Цена в сниппете относится к конкретной строке того же открытого прайса."""
+    rows = PRICES[slug]
+    title = group["seo_title"] + (" в СПб — цены" if rows else " в Санкт-Петербурге") + " | Вояж-СПб"
+    summary = group["seo_summary"]
     if not rows:
-        return (f"{label} в Санкт-Петербурге — Вояж-СПб",
-                group["description"] + " Уточните цену и наличие в «Вояж-СПб» на Маршала Говорова, 10.")
-    title = f"{label} в СПб — цены | Вояж-СПб"
-    offers = []
-    for name, price, multiple in rows[:2]:
+        return title, f"{summary} Уточните цену и наличие в «Вояж-СПб» на Маршала Говорова, 10."
+    # У комплекта стоимость отдельных позиций, а не цена всего набора.
+    example = {"motor-oils": "5W-30, 4 л", "transmission-oils": "75W-90, 1 л",
+               "accumulators": "Аккумуляторы 60 А·ч", retail.COOLANT: "Антифриз G12, 5 кг"}
+    if slug != KIT_ADVICE:
+        chosen = next((row for row in rows if row[0] == example.get(slug)), rows[0])
+        name, price, multiple = chosen
         amount = f"{price:,}".replace(",", " ")
-        offers.append(f"{name} {'от ' if multiple else '— '}{amount} ₽.")
-    place = "Круглосуточный магазин автозапчастей в Санкт-Петербурге, ул. Маршала Говорова, 10."
-    if len(" ".join(offers)) > 82:
-        place = "Санкт-Петербург, Маршала Говорова, 10. Открыто 24/7."
-    return title, " ".join([*offers, place])
+        offer = f"{name} {'от ' if multiple else '— '}{amount} ₽."
+        if len(summary) + len(offer) <= 120:
+            summary += " " + offer
+    place = ("Санкт-Петербург, Маршала Говорова, 10. Открыто 24/7."
+             if len(summary) <= 105 else "СПб, Маршала Говорова, 10. 24/7.")
+    return title, f"{summary} {place}"
 
 
 ICONS = json.loads((DATA / "icons.json").read_text())
 TEMPLATE = Template((DATA / "group.html").read_text())
-VERSION = "store-20261230-1"
+VERSION = "store-20261230-2"
 MOTOR, GEAR = "motor-oils", "transmission-oils"
-GROUPS[KIT_ADVICE] = {
-    "name": "Комплект для ТО",
-    "description": "Подбор масла и расходников для технического обслуживания ВАЗ, ГАЗ и УАЗ.",
-    "intro": "Цены на отдельные расходники для ТО — масляные, воздушные, салонные и топливные фильтры, а также свечи зажигания.",
-    "selection": ["Пришлите VIN, пробег и список работ.", "Если VIN нет под рукой, укажите модель, год и двигатель."],
-    "related": [MOTOR, "oil-and-air-filters", "air-ducts-cabin-filters", "ignition-and-glow-plugs", "brake-pads-discs"],
-}
+GROUPS[KIT_ADVICE] = json.loads((DATA / "maintenance-kit.json").read_text())
 DEPARTMENTS = {
     "car-care": "Автохимия", "engine": "Двигатель", "maintenance": "Расходники и ТО",
     "gearbox": "Трансмиссия", "electrical": "Электрика", "brakes": "Тормоза",
@@ -145,7 +131,7 @@ LABELS = {
     "suspension": "Рулевое управление", "body-parts": "Детали кузова",
     "transmission": "КПП, сцепление и мосты", "braking-system": "Тормозные цилиндры и тросы",
     "cooling-system": "Термостаты и бачки", "climate-system": "Детали печки",
-    "exhaust-system": "Выхлопные трубы и коллекторы",
+    "exhaust-system": "Выхлопные трубы и коллекторы", "catalytic-converters": "Катализаторы и крепления",
 }
 PICTURES = {MOTOR: OILS, KIT_ADVICE: "oil-and-air-filters"}
 PRICES = {slug: retail.prices_for(slug) for slug in GROUPS}
@@ -252,10 +238,10 @@ def layout(root="", *, home=False, privacy=False):
     options = "\n".join(f'<option value="{key}">{text}</option>'
                         for key, text in {"": "Все разделы", **DEPARTMENTS}.items())
     fields = dict(root=root, version=VERSION, options=options,
-                  address="#contacts" if home else root + "index.html#contacts",
+                  address="#contacts" if home else "/#contacts",
                   search_icon=icon("search", 21), clear_icon=icon("clear", 17),
                   filter_icon=icon("filter", 17), down_icon=icon("down", 15),
-                  privacy_link=('<a href="index.html">На главную</a>' if privacy else
+                  privacy_link=('<a href="/">На главную</a>' if privacy else
                                 f'<a href="{root}privacy.html">Конфиденциальность</a>'))
     fields.update({key: escape(url) for key, url in CONTACTS.items()})
     fields.update({"ico_" + name: icon(name, 20) for name in ICONS})
@@ -326,15 +312,15 @@ def stamp(slug):
 
 
 def guide(slug, root):
-    _, advice = ADVICE[slug]
+    heading, advice = ADVICE[slug]
     extra = ""
     if slug in MANUFACTURER_LINKS:
         extra = f'<ul>{manufacturer_sources([slug])}</ul>'
     elif slug in retail.OIL_PAGES | {retail.COOLANT, "accumulators", KIT_ADVICE}:
         extra = f'<p><a href="{root}catalog.html#manufacturer-guides">Руководства автозаводов</a></p>'
     if slug == KIT_ADVICE:
-        extra += ('<p id="maintenance-vehicles">Проверим фильтры по двигателю и году выпуска. '
-                  'Масло, тормозные колодки и охлаждающую жидкость подбираем по перечню работ.</p>')
+        extra += ('<p id="maintenance-vehicles">Цены указаны за отдельные позиции. '
+                  'Для расчёта стоимости комплекта уточните количество фильтров, свечей и канистр масла.</p>')
     if slug == "accumulators":
         extra += ('<p id="battery-specs">Сверьте расположение клемм, '
                   'ёмкость в А·ч и пусковой ток. Измерьте длину, ширину и высоту корпуса.</p>')
@@ -342,11 +328,19 @@ def guide(slug, root):
         extra += "<p>Если нужна тормозная жидкость, уточните спецификацию из руководства автомобиля.</p>"
     if slug == "gaz-parts":
         extra += (DATA / "gaz-parts-details.html").read_text().strip()
+    links = "".join(
+        f'<a href="{root}{group_path(other)}"><span>{label(other)}</span>{icon("right", 17)}</a>'
+        for other in GROUPS[slug]["related"]
+    )
     return f'''        <section class="note">
-          <h2>Перед покупкой</h2>
+          <h2>{escape(heading)}</h2>
           <p>{escape(advice)}</p>
 {extra}
-        </section>'''
+        </section>
+        <nav class="related" aria-labelledby="related-title">
+          <h2 id="related-title">Другие группы каталога</h2>
+          <div>{links}</div>
+        </nav>'''
 
 
 def selection(slug):
@@ -365,6 +359,12 @@ def detail(slug, root):
     department = MEMBERSHIP[slug][0]
     heading = {KIT_ADVICE: "Комплект для ТО отечественных автомобилей",
                "accumulators": "Аккумуляторы для отечественных автомобилей"}.get(slug, label(slug))
+    if slug in MANUFACTURER_LINKS:
+        factory = {"vaz-parts": "ВАЗ", "gaz-parts": "ГАЗ", "uaz-parts": "УАЗ"}[slug]
+        heading = "Запчасти для моделей " + GENITIVE[factory]
+    intro = escape(display(GROUPS[slug]["intro"]))
+    if slug == KIT_ADVICE:
+        intro += f' <a href="{root}{group_path(MOTOR)}">Подобрать моторное масло по вязкости и объёму</a>.'
     return f'''        <nav class="crumbs" aria-label="Путь к группе">
           <a data-catalog-return href="{root}catalog.html#{slug}"><span>Весь каталог</span></a>
           {icon("right", 14)}
@@ -374,7 +374,7 @@ def detail(slug, root):
           <figure>{photo(slug, root)}</figure>
           <div class="copy">
             <h1>{heading}</h1>
-            <p class="intro">{escape(display(GROUPS[slug]["intro"]))}</p>
+            <p class="intro">{intro}</p>
             <section id="selection-advice" class="advice">
               <h2>Что уточнить при подборе</h2>
               <p>{selection(slug)}</p>
@@ -398,19 +398,13 @@ def page(slug, home):
         title = "Запчасти ВАЗ, ГАЗ и УАЗ в СПб — каталог и цены | Вояж-СПб"
         meta = ("Каталог автозапчастей и цены на масла, аккумуляторы, фильтры и антифриз для ВАЗ, ГАЗ и УАЗ. "
                 "Санкт-Петербург, Маршала Говорова, 10. Открыто 24/7.")
-        scripts = '<script src="oil-search.js?v=2" defer></script>\n    '
+        scripts = f'<script src="oil-search.js?v={VERSION}" defer></script>\n    '
         scripts += f'<script src="catalog.js?v={VERSION}" defer></script>'
     else:
         group = GROUPS[slug]
-        name = group["name"]
         title, meta = search_preview(slug, group)
-        if slug in ("accumulators", KIT_ADVICE):
-            title = f"{name} для ВАЗ, ГАЗ и УАЗ в СПб — цены | Вояж-СПб"
-        if slug == KIT_ADVICE:
-            meta = "Фильтры, свечи и моторное масло для ТО ВАЗ, ГАЗ и УАЗ. Цены на отдельные расходники и подбор комплекта по двигателю и пробегу в Санкт-Петербурге."
-        if slug in retail.OIL_PAGES:
-            meta = group["description"] + " Минимальные цены по объёму упаковки. Вояж-СПб, Маршала Говорова, 10. Круглосуточно."
-        crumbs.append((name, path))
+        name = group["name"]
+        crumbs.append((unescape(label(slug)), path))
         scripts = f'<script src="{root}group.js?v={VERSION}" defer></script>'
     schema = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i, "name": item, "item": BASE + url}
@@ -418,7 +412,9 @@ def page(slug, home):
     ]}
     return TEMPLATE.substitute(
         layout(root), slug=slug, view="home" if index else "product", scripts=scripts,
-        name=escape(name), title=escape(title), meta=escape(meta), canonical=BASE + path, schema=json_script(schema),
+        social_image=BASE + ("assets/storefront.jpg" if index else f"assets/catalog/{PICTURES.get(slug, slug)}.jpg"),
+        name=escape(name), image_alt=escape(name) if index else label(slug),
+        title=escape(title), meta=escape(meta), canonical=BASE + path, schema=json_script(schema),
         view_class="overview" if index else "detail-view", menu=menu(slug, root), count=len(GROUPS),
         menu_icon=icon("menu", 19), grid_icon=icon("grid", 19), close_icon=icon("clear", 22),
         trail='<a href="catalog.html">Весь каталог</a>' if index else section_link(root, MEMBERSHIP[slug][0]),
@@ -439,7 +435,7 @@ def build():
             raise ValueError(f"Нет описания или рекомендаций для группы {slug}")
         if not (SITE / "assets/catalog" / (PICTURES.get(slug, slug) + ".jpg")).is_file():
             raise ValueError(f"Отсутствует иллюстрация для {slug}")
-        if any(other not in GROUPS or other == slug for other in group["related"]):
+        if len(set(group["related"])) < 3 or any(other not in GROUPS or other == slug for other in group["related"]):
             raise ValueError(f"Проверьте связи группы {slug}")
     home = landing()
     privacy = Template((DATA / "privacy.html").read_text()).substitute(layout(privacy=True))

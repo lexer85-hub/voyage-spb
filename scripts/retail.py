@@ -99,7 +99,7 @@ def prices_for(slug):
                               'spark-plugs-filters', 'ignition-and-glow-plugs')
                 for r in GROUPS.get(key, []) if re.search('фильтр|свечи зажигания', r[0], re.I)]
     if slug == 'spark-plugs-filters':
-        return GROUPS.get(slug, []) + [r for r in GROUPS['ignition-and-glow-plugs'] if 'зажигания' in r[0]]
+        return GROUPS.get(slug, []) + [r for r in GROUPS['ignition-and-glow-plugs'] if r[0].startswith(('Свечи зажигания', 'Катушки зажигания', 'Высоковольтные провода'))]
     return GROUPS.get(slug, [])
 
 

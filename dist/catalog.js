@@ -47,10 +47,34 @@ function words(text) {
   });
 }
 
-const vazWords = new Set(words('ВАЗ Лада LADA'));
 const brands = ['vaz-parts', 'gaz-parts', 'uaz-parts'];
-const brandTerms = brands.map((id, i) => words(['ВАЗ', 'ГАЗ', 'УАЗ'][i] + ' ' + aliases[id]));
-const vehicleWords = new Set(words(['ВАЗ ГАЗ УАЗ', aliases['vaz-parts'], aliases['gaz-parts'], aliases['uaz-parts']].join(' ')));
+const vehicles = new Map();
+for (const [i, id] of brands.entries()) {
+  for (const word of words(['ВАЗ', 'ГАЗ', 'УАЗ'][i] + ' ' + aliases[id])) vehicles.set(word, id);
+}
+
+function normalizeQuery(value) {
+  return value.toLowerCase().replaceAll('ё', 'е')
+    .replace(/(?:автомобилей\s+)?волжского автомобильного завода/g, 'ваз')
+    .replace(/(?:автомобилей\s+)?ульяновского автомобильного завода/g, 'уаз')
+    .replace(/(?:автомобилей\s+)?горьковского автомобильного завода/g, 'газ')
+    .replace(/некст/g, 'next')
+    .replace(/акумулятор/g, 'аккумулятор')
+    .replace(/(\d+)\s*(?:литр(?:а|ов)?|l)(?![a-zа-я])/g, '$1 л')
+    .replace(/(\d+)\s*(?:а[·./\s]?ч|ah|ампер(?:ов)?)(?![a-zа-я])/g, '$1 ач')
+    .replace(/лампочк[а-я]*/g, 'лампа').replace(/н([147])\b/g, 'h$1');
+}
+
+// Эти позиции из ассортимента на главной уточняют у продавца, цены в прайсе нет.
+function helpFor(terms) {
+  const has = word => terms.includes(word);
+  if ((has('тормозн') && has('жидкост')) || has('dot') || has('дот')) return ['braking-system', 'Тормозная жидкость'];
+  if (has('штуцер')) return ['brake-hoses', 'Штуцеры тормозных трубок'];
+  if (has('гофр') && (has('выхлопн') || has('глушител'))) return ['exhaust-system', 'Гофры выхлопной системы'];
+  if (has('кпп') && !has('ремкомплект') && (has('подшипник') || has('сальник'))) return ['transmission', 'Подшипники и сальники КПП'];
+  if (has('отбойник') || (has('пыльник') && has('амортизатор'))) return ['shocks-and-struts', 'Пыльники и отбойники амортизаторов'];
+  return [];
+}
 
 // В выдаче показываем цену подходящего вида товара с указанием объёма или ёмкости.
 function priceWords(value) {
@@ -87,7 +111,11 @@ const cards = Array.from(document.querySelectorAll('.card'), link => ({
   slug: link.id,
   sections: link.dataset.sections.split(' '),
   terms: words([link.querySelector('b').textContent, link.dataset.terms, aliases[link.id]].join(' ')),
-  entries: prices[link.id].map(([name]) => priceWords(name)),
+  href: link.getAttribute('href'),
+  entries: prices[link.id].map(([name], index) => {
+    const keywords = priceWords(name);
+    return {index, keywords, vehicle: keywords.find(word => vehicles.has(word))};
+  }),
   original: link.querySelector('.item').cloneNode(true)
 }));
 
@@ -99,13 +127,13 @@ function groupCount(n) {
   return n + ' ' + ({one: 'группа', few: 'группы', many: 'групп', other: 'группы'})[oilPlural.select(n)];
 }
 
-function showPrice(card, index, query) {
+function showPrice(card, index, query, help) {
   const {link, slug, original} = card;
   if (query === card.lastQuery) return;
   card.lastQuery = query;
   const item = original.cloneNode(true);
   link.querySelector('.item').replaceWith(item);
-  link.hash = '';
+  link.setAttribute('href', card.href);
   if (!query) {
     if (link.dataset.example !== '' && link.dataset.example !== '0') {
       link.hash = 'price-' + link.dataset.example;
@@ -114,6 +142,12 @@ function showPrice(card, index, query) {
   }
   item.querySelector('.money, .pricehint')?.remove();
   const caption = item.querySelector('.sample');
+  if (help) {
+    item.querySelector('b').textContent = help;
+    caption.textContent = 'Уточнить цену и наличие';
+    link.href = '/#catalog-help';
+    return;
+  }
   if (index === undefined) {
     if (prices[slug].length) caption.textContent = 'Посмотреть варианты';
     return;
@@ -135,18 +169,34 @@ function showPrice(card, index, query) {
   item.append(amount);
 }
 
+// Марка в прайсе важнее порядка строк. Не обещаем совместимость, если
+// у покупателя другая модель или не хватает уточнений для выбора строки.
+function choosePrice(rows, requestedBrands, tokens) {
+  if (!requestedBrands.size) return rows[0]?.index;
+  if (!rows.some(row => row.vehicle)) return rows.length === 1 ? rows[0].index : undefined;
+  return rows.find(({vehicle, keywords}) => {
+    if (!requestedBrands.has(vehicles.get(vehicle))) return false;
+    if (vehicle === 'газел' && (tokens.includes('волг') || tokens.includes('собол'))) return false;
+    return !(tokens.includes('бизнес') && keywords.includes('next'));
+  })?.index;
+}
+
 function filterCatalog() {
-  const query = search.value.trim();
+  const query = normalizeQuery(search.value.trim());
   const section = category.value;
   const tokens = words(query);
-  const vaz = tokens.some(w => vazWords.has(w));
-  const requestedBrands = brands.filter((id, i) => tokens.some(t => brandTerms[i].includes(t)));
-  const parts = tokens.filter(w => !vehicleWords.has(w) && !(vaz && /^2[1-3]\d{2,3}$/.test(w)));
-  const terms = parts.length ? parts : tokens;
-  const rowTerms = priceWords(query).filter(w => !vehicleWords.has(w) && !(vaz && /^2[1-3]\d{2,3}$/.test(w)));
-  const oilQuery = oilTerms(query);
+  const requestedBrands = new Set(tokens.map(t => vehicles.get(t)).filter(Boolean));
+  const vazModel = word => /^21(?:0[1-9]|1[0-5]|21|23|31)$/.test(word);
+  if (!requestedBrands.size && tokens.some(vazModel)) requestedBrands.add('vaz-parts');
+  const part = word => !vehicles.has(word)
+    && !(requestedBrands.has('vaz-parts') && (/^2[1-3]\d{2,3}$/.test(word) || word === 'шеврол'))
+    && !(requestedBrands.has('gaz-parts') && ['бизнес', 'next'].includes(word));
+  const terms = tokens.filter(part);
+  const rowTerms = priceWords(query).filter(part);
+  const [helpSlug, helpTitle] = helpFor(rowTerms);
+  const oilQuery = oilTerms(query).filter(w => part(words(w)[0]) && !omittedWords.has(w));
   const oilHits = new Map();
-  if (query && oilQuery.some(t => t.length >= 2 && t !== 'то' && !vehicleWords.has(t))) {
+  if (query && oilQuery.some(t => t.length >= 2 && t !== 'то')) {
     for (const {slug, index, keywords} of oils) {
       if (!matchesOil(keywords, oilQuery)) continue;
       const prev = oilHits.get(slug);
@@ -156,20 +206,23 @@ function filterCatalog() {
   let count = 0;
   for (const card of cards) {
     const {link, slug, entries} = card;
-    let index;
+    let index, hasRows = false;
     if (query && rowTerms.length) {
       if (oilPages.has(slug)) index = oilHits.get(slug);
       else {
-        const i = entries.findIndex(entry => matches(entry, rowTerms));
-        if (i !== -1) index = i;
+        const rows = entries.filter(row => matches(row.keywords, rowTerms));
+        hasRows = rows.length > 0;
+        index = choosePrice(rows, requestedBrands, tokens);
       }
     }
-    const wrongBrand = requestedBrands.length && brands.includes(slug) && !requestedBrands.includes(slug);
-    const match = !wrongBrand && (index !== undefined || matches(card.terms, terms));
+    const wrongBrand = requestedBrands.size && brands.includes(slug) && !requestedBrands.has(slug);
+    let match = !wrongBrand && (hasRows || index !== undefined || matches(card.terms, terms));
+    if (requestedBrands.size && !terms.length) match = requestedBrands.has(slug);
+    if (helpSlug) match = slug === helpSlug;
     link.hidden = (section && !card.sections.includes(section)) || !match;
     if (link.hidden) continue;
     count++;
-    showPrice(card, index, query);
+    showPrice(card, index, query, helpTitle);
   }
   catalogMenu.select(section, !!query);
   const name = category.selectedOptions[0].textContent;
@@ -187,6 +240,7 @@ function filterCatalog() {
   const reset = document.querySelector('#reset-filters');
   reset.hidden = !(query || section);
   reset.textContent = section ? name + ' ×' : 'Сбросить поиск';
+  document.dispatchEvent(new CustomEvent('catalog:results', {detail: {count, section, hasQuery: !!query}}));
 }
 
 function restoreSearch() {

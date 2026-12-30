@@ -6,11 +6,19 @@
     <title>$title</title>
     <meta name="description" content="$meta" />
     <link rel="canonical" href="$canonical" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="Вояж-СПб" />
+    <meta property="og:title" content="$title" />
+    <meta property="og:description" content="$meta" />
+    <meta property="og:url" content="$canonical" />
+    <meta property="og:image" content="$social_image" />
+    <meta property="og:image:alt" content="$image_alt" />
     <link rel="icon" type="image/svg+xml" href="${root}assets/favicon.svg?v=single-cyan" />
     <link rel="preload" href="${root}assets/manrope-extrabold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="${root}catalog.css?v=$version" />
     $site_assets
-    <script src="${root}analytics.js?v=20261122-catalog-group-names" defer></script>
+    <script src="${root}analytics.js?v=$version" defer></script>
     <script src="${root}catalog-menu.js?v=$version" defer></script>
     $scripts
     <script type="application/ld+json">$schema</script>

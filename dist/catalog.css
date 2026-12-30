@@ -546,6 +546,7 @@ details[open] > summary svg:last-child { transform: rotate(180deg); }
 .tip li { margin-bottom: 12px; }
 .tip a, .note a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
 .variants > div.picked { box-shadow: inset 4px 0 var(--teal); color: var(--teal); font-weight: 800; }
+.grade .variants > div.picked { padding-inline-start: 12px; }
 .picked .money { color: var(--teal); }
 #searchBox .find { min-height: 44px; }
 @media (max-width: 760px) {
@@ -830,4 +831,23 @@ h1 { font-size: clamp(32px,3vw,42px); line-height: 1.14; overflow-wrap: anywhere
   #out { padding-bottom: 0; grid-template-rows: 1fr auto; row-gap: 0; }
   #panel { grid-row: 1 / 3; }
   #content { padding-bottom: 32px; }
+}
+
+/* Переход к смежной группе без повторения карточек и цен. */
+.intro a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+.related { margin: 20px 0 34px; }
+.related h2 { font-size: 17px; margin-bottom: 12px; letter-spacing: -.018em; }
+.related > div { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(204px,100%),1fr)); gap: 10px; }
+.related a {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 54px; padding: 11px 15px; border: 1px solid var(--edge);
+  background: #fff; border-radius: 12px; color: var(--ink); font-size: 14px; font-weight: 800;
+}
+.related svg { flex: none; color: var(--teal); }
+.related a:hover,.related a:focus-visible { color: var(--teal); border-color: var(--teal); }
+@media (max-width:760px) {
+  .related { margin: 14px 0 22px; }
+  .related h2 { font-size: 15px; margin-bottom: 9px; }
+  .related > div { gap: 6px; grid-template-columns: 1fr; }
+  .related a { min-height: 45px; font-size: 13px; padding: 10px 12px; }
 }

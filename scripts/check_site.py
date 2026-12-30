@@ -55,7 +55,7 @@ def check_reference(reference, source):
     if url.scheme or url.netloc:
         return
     if url.path:
-        path = SITE / unquote(url.path.lstrip("/"))
+        path = SITE / (unquote(url.path.lstrip("/")) or "index.html")
         if not path.is_file():
             errors.append(f"{source}: отсутствует {url.path}")
     elif url.fragment and unquote(url.fragment) not in parser.ids:
